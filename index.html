@@ -184,6 +184,70 @@ td .strong{font-weight:500}
 .pay-opt{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--cream);margin-bottom:8px;font-size:13px;font-weight:500}
 .pay-opt .amt{font-variant-numeric:tabular-nums}
 
+/* POS v2 */
+.pos-wrap{display:grid;grid-template-columns:1.55fr .85fr;gap:20px;align-items:start}
+.pos-catalog{padding:20px}
+.pos-search{position:relative;margin-bottom:14px}
+.pos-search input{padding-left:40px;height:44px;font-size:15px}
+.pos-search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-50)}
+.pos-tools{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.pos-tools .chips{margin-bottom:0}
+.pos-grid-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.pos-tile{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:10px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;position:relative;text-align:left;border:none;font-family:inherit;color:inherit}
+.pos-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,46,46,.09)}
+.pos-tile .pi{height:64px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#F1E7E1,#E6EFE7);margin-bottom:9px}
+.pos-tile .pi svg{width:28px;height:28px;color:var(--sage);opacity:.75}
+.pos-tile.rose .pi{background:linear-gradient(135deg,#F7E6EC,#F2ECE3)}
+.pos-tile.rose .pi svg{color:var(--rose)}
+.pos-tile.amber .pi{background:linear-gradient(135deg,#F8EEDC,#EFE9DC)}
+.pos-tile.amber .pi svg{color:var(--amber)}
+.pos-tile .pt-name{font-size:13px;font-weight:500;line-height:1.25;color:var(--ink);margin-bottom:2px}
+.pos-tile .pt-desc{font-size:11px;color:var(--ink-50);margin-bottom:6px}
+.pos-tile .pt-price{font-size:14px;font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums}
+.pos-tile .pt-add{position:absolute;right:10px;bottom:10px;width:26px;height:26px;border-radius:50%;background:var(--sage-10);color:var(--sage);display:grid;place-items:center}
+.pos-tile .pt-add .icon{width:15px;height:15px}
+.pos-tile.custom{border:1.5px dashed rgba(201,127,150,.55);box-shadow:none;background:rgba(201,127,150,.05);display:flex;flex-direction:column;justify-content:center}
+.pos-tile.custom .pi{background:var(--rose-12)}
+.pos-tile.custom .pi svg{color:var(--rose);opacity:1}
+.pos-ticket{position:sticky;top:86px;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pos-ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px 22px 12px}
+.pos-ticket-head h3{font-size:20px}
+.pos-customer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px 14px;border-bottom:1px solid var(--line)}
+.pos-customer .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-50);display:block;margin-bottom:2px}
+.pos-customer .nm{font-size:14px;font-weight:500}
+.pos-customer select{width:auto;max-width:180px;padding:7px 9px;font-size:13px}
+.pos-lines{padding:6px 22px;max-height:300px;overflow-y:auto}
+.cart-line{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(46,46,46,.05)}
+.cart-line:last-child{border-bottom:none}
+.cart-line .cl-name{font-size:14px;font-weight:500;line-height:1.2}
+.cart-line .cl-meta{font-size:11px;color:var(--ink-50)}
+.cart-line .cl-price{font-size:14px;font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
+.qty{display:inline-flex;align-items:center;gap:2px;background:var(--cream);border-radius:999px;padding:2px}
+.qty button{width:24px;height:24px;border-radius:50%;border:none;background:transparent;color:var(--ink-60);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.qty button:hover{background:var(--white);color:var(--forest)}
+.qty span{min-width:20px;text-align:center;font-size:13px;font-weight:500}
+.cart-empty{padding:26px 6px;text-align:center;color:var(--ink-50);font-size:13px}
+.pos-totals{padding:12px 22px 14px;border-top:1px solid var(--line);background:rgba(251,248,243,.6)}
+.pos-totals .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--ink-60)}
+.pos-totals .row.total{font-size:14px;color:var(--ink);border-top:1px solid var(--line);margin-top:6px;padding-top:10px;align-items:baseline}
+.pos-total-amount{font-family:var(--font-serif);font-size:32px;color:var(--forest);font-weight:500}
+.pos-pay{padding:14px 22px 20px}
+.pos-pay .pay-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-50);margin-bottom:8px;font-weight:600}
+.pay-methods{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pay-methods button{font-size:12px;font-weight:500;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-60);cursor:pointer;transition:all .15s ease;font-family:inherit}
+.pay-methods button:hover{border-color:var(--sage);color:var(--sage)}
+.pay-methods button.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.pay-box{background:var(--cream);border-radius:10px;padding:12px;margin-bottom:14px}
+.pay-box label{font-size:12px;color:var(--ink-60);display:block;margin-bottom:4px}
+.pay-box input{height:40px;font-size:16px;font-weight:500}
+.pay-change{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:13px;color:var(--ink-60)}
+.pay-change strong{font-family:var(--font-serif);font-size:20px;color:var(--green);font-weight:500}
+.quick-cash{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick-cash button{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink-60);font-family:inherit}
+.quick-cash button:hover{border-color:var(--sage);color:var(--sage)}
+.pos-pay .btn-cobrar{width:100%;padding:14px;font-size:16px;margin-top:2px}
+.pos-pay .muted{font-size:11px;margin-top:8px}
+
 /* Stepper */
 .stepper{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
 .step{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(46,46,46,.5);font-weight:500}
@@ -355,6 +419,9 @@ td .strong{font-weight:500}
   .content{padding:20px 18px 40px}
   .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
   .pos-grid{grid-template-columns:1fr}
+  .pos-wrap{grid-template-columns:1fr}
+  .pos-ticket{position:static}
+  .pos-grid-products{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
   .kanban{grid-template-columns:1fr}
   .delivery-grid,.crm-grid{grid-template-columns:1fr}
   .report-grid{grid-template-columns:repeat(2,1fr)}
@@ -597,102 +664,72 @@ td .strong{font-weight:500}
       <section class="screen" id="s2" data-screen="2">
         <div class="page-head">
           <div>
-            <h1>POS · Venta rápida</h1>
+            <h1>Punto de venta</h1>
             <p class="sub">Caja #T-118 abierta · Cajero: María Fernanda López</p>
           </div>
           <div class="actions">
             <span class="badge b-green">Caja abierta</span>
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Cotización guardada (demo)')">Guardar cotización</button>
+            <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo personalizado</button>
           </div>
         </div>
 
-        <div class="pos-grid">
-          <div class="card catalog">
-            <div class="search">
+        <div class="pos-wrap">
+          <div class="card pos-catalog">
+            <div class="pos-search">
               <svg class="icon"><use href="#i-search"/></svg>
-              <input placeholder="Buscar arreglo, flor o extra…">
+              <input id="posSearch" placeholder="Buscar producto, flor o extra…" oninput="posRenderProducts()">
             </div>
-            <div class="chips">
-              <span class="chip active">Todos</span>
-              <span class="chip">Ramos</span>
-              <span class="chip">Arreglos</span>
-              <span class="chip">Plantas</span>
-              <span class="chip">Extras</span>
-            </div>
-            <div class="product-grid">
-              <div class="product" onclick="showToast('Ramo Eterno agregado al ticket (demo)')">
-                <div class="ph rose"><svg class="icon"><use href="#i-flower"/></svg></div>
-                <div class="name">Ramo Eterno · 24 rosas</div>
-                <div class="price">$1,250</div>
-              </div>
-              <div class="product" onclick="showToast('Arreglo Primaveral agregado (demo)')">
-                <div class="ph"><svg class="icon"><use href="#i-tulip"/></svg></div>
-                <div class="name">Arreglo Primaveral</div>
-                <div class="price">$890</div>
-              </div>
-              <div class="product" onclick="showToast('Caja de Rosas agregada (demo)')">
-                <div class="ph rose"><svg class="icon"><use href="#i-flower"/></svg></div>
-                <div class="name">Caja de Rosas Premium</div>
-                <div class="price">$1,690</div>
-              </div>
-              <div class="product" onclick="showToast('Tulipanes agregados (demo)')">
-                <div class="ph amber"><svg class="icon"><use href="#i-tulip"/></svg></div>
-                <div class="name">Tulipanes Holanda</div>
-                <div class="price">$760</div>
-              </div>
-              <div class="product" onclick="showToast('Orquídea agregada (demo)')">
-                <div class="ph"><svg class="icon"><use href="#i-leaf"/></svg></div>
-                <div class="name">Orquídea en maceta</div>
-                <div class="price">$980</div>
-              </div>
-              <div class="product" onclick="showToast('Globo corazón agregado (demo)')">
-                <div class="ph rose"><svg class="icon"><use href="#i-heart"/></svg></div>
-                <div class="name">Globo corazón</div>
-                <div class="price">$60</div>
+            <div class="pos-tools">
+              <div class="chips" id="posCats" style="margin-bottom:0">
+                <span class="chip active" data-cat="Todos" onclick="posCategory(this)">Todos</span>
+                <span class="chip" data-cat="Ramos" onclick="posCategory(this)">Ramos</span>
+                <span class="chip" data-cat="Arreglos" onclick="posCategory(this)">Arreglos</span>
+                <span class="chip" data-cat="Plantas" onclick="posCategory(this)">Plantas</span>
+                <span class="chip" data-cat="Extras" onclick="posCategory(this)">Extras</span>
               </div>
             </div>
+            <div class="pos-grid-products" id="posProducts"></div>
           </div>
 
-          <div class="card">
-            <h3>Ticket</h3>
-            <p class="muted" style="margin-bottom:12px">Cliente: <strong style="color:var(--ink)">María Fernanda López</strong></p>
-            <div class="ticket-item">
-              <div><div>Ramo Eterno · 24 rosas</div><div class="n">Grande · rojo · kraft</div></div>
-              <div class="mono">$1,610.00</div>
+          <div class="card pos-ticket">
+            <div class="pos-ticket-head">
+              <div>
+                <h3>Ticket</h3>
+                <p class="muted" id="posItemCount">0 artículos</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="posClear()">Vaciar</button>
             </div>
-            <div class="ticket-item">
-              <div>Globo corazón</div>
-              <div class="mono">$60.00</div>
+            <div class="pos-customer">
+              <div>
+                <span class="lbl">Cliente</span>
+                <span class="nm" id="posCustomerName">María Fernanda López</span>
+              </div>
+              <select id="posCustomer" onchange="posCustomerChange()">
+                <option>María Fernanda López</option>
+                <option>Público general</option>
+                <option>+ Nuevo cliente…</option>
+              </select>
             </div>
-            <div class="ticket-item">
-              <div>Chocolate Ferrero x6</div>
-              <div class="mono">$120.00</div>
+            <div class="pos-lines" id="posCart"></div>
+            <div class="pos-totals">
+              <div class="row"><span>Subtotal</span><span class="mono" id="posSubtotal">$0.00</span></div>
+              <div class="row"><span>Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
+              <div class="row"><span>IVA (16%)</span><span class="mono" id="posIva">$0.00</span></div>
+              <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="posTotal">$0.00</span></div>
             </div>
-            <div class="totals">
-              <div class="row"><span>Subtotal</span><span class="mono">$1,790.00</span></div>
-              <div class="row"><span>Descuento</span><span class="mono">-$0.00</span></div>
-              <div class="row"><span>IVA (16%)</span><span class="mono">$286.40</span></div>
-              <div class="row total"><span>Total</span><span class="mono">$2,076.40</span></div>
+            <div class="pos-pay">
+              <p class="pay-label">Método de pago</p>
+              <div class="pay-methods" id="posMethods">
+                <button class="on" data-method="efectivo" onclick="posMethod('efectivo')">Efectivo</button>
+                <button data-method="tarjeta" onclick="posMethod('tarjeta')">Tarjeta</button>
+                <button data-method="transferencia" onclick="posMethod('transferencia')">Transferencia</button>
+                <button data-method="gift" onclick="posMethod('gift')">Gift card</button>
+                <button data-method="mixto" onclick="posMethod('mixto')">Mixto</button>
+              </div>
+              <div id="posPayArea"></div>
+              <button class="btn btn-primary btn-cobrar" id="posCobrar" onclick="posCharge()">Cobrar $0.00</button>
+              <p class="muted">En modo offline la venta se guarda y se sincroniza al reconectar.</p>
             </div>
-            <div style="display:flex;gap:8px;margin-top:14px">
-              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openModal('payModal')">Pago mixto</button>
-              <button class="btn btn-ghost btn-sm" style="flex:1" onclick="showToast('Gift card GC-0098 aplicada: saldo $500 (demo)')">Gift card</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Pago</h3>
-            <div class="field" style="margin-top:10px">
-              <label>Cliente</label>
-              <input value="María Fernanda López">
-            </div>
-            <div class="pay-opt"><span>Efectivo</span><span class="amt">$1,000.00</span></div>
-            <div class="pay-opt"><span>Tarjeta</span><span class="amt">$1,076.40</span></div>
-            <div class="pay-opt"><span>Gift card GC-0098</span><span class="amt">$0.00</span></div>
-            <div class="summary-row"><span>Anticipo</span><span class="mono">$0.00</span></div>
-            <div class="summary-row total"><span>Total a cobrar</span><span class="mono">$2,076.40</span></div>
-            <button class="btn btn-primary btn-block needs-net" style="margin-top:14px" onclick="showToast('Venta cobrada · inventario y caja actualizados (demo)')">Cobrar $2,076.40</button>
-            <p class="muted" style="margin-top:10px;font-size:12px">Pago mixto: efectivo + tarjeta. En offline se guarda y sincroniza al reconectar.</p>
           </div>
         </div>
       </section>
@@ -1452,7 +1489,7 @@ td .strong{font-weight:500}
 
 <script>
 const SCREEN_TITLES = {
-  1:'Dashboard del dueño', 2:'POS · Venta rápida', 3:'Arreglo y cotización',
+  1:'Dashboard del dueño', 2:'Punto de venta', 3:'Arreglo y cotización',
   4:'Inventario por lotes', 5:'Producción y pedidos', 6:'Checklist de armado',
   7:'Entregas y rutas', 8:'CRM y recurrencia', 9:'Compras y proveedores', 10:'Finanzas y reportes'
 };
@@ -1647,6 +1684,206 @@ document.addEventListener('DOMContentLoaded', () => {
     if (off){ off.checked = true; document.body.classList.add('is-offline'); }
   }
   if (params.get('modal')) openModal(params.get('modal'));
+});
+</script>
+
+<script>
+/* ===== POS v2 ===== */
+const POS_PRODUCTS = [
+  {id:'ramo', name:'Ramo Eterno', desc:'24 rosas rojas', price:1250, cat:'Ramos', icon:'i-flower', tone:'rose'},
+  {id:'primaveral', name:'Arreglo Primaveral', desc:'Tulipán y follaje', price:890, cat:'Arreglos', icon:'i-tulip', tone:''},
+  {id:'caja', name:'Caja de Rosas Premium', desc:'Rosas + chocolates', price:1690, cat:'Arreglos', icon:'i-flower', tone:'rose'},
+  {id:'tulipanes', name:'Tulipanes Holanda', desc:'Ramo de 12', price:760, cat:'Ramos', icon:'i-tulip', tone:'amber'},
+  {id:'orquidea', name:'Orquídea en maceta', desc:'Phalaenopsis', price:980, cat:'Plantas', icon:'i-leaf', tone:''},
+  {id:'personalizacion', name:'Personalización color', desc:'Color a elección', price:180, cat:'Extras', icon:'i-flower', tone:'rose'},
+  {id:'globo', name:'Globo corazón', desc:'Helio incluido', price:60, cat:'Extras', icon:'i-heart', tone:'rose'},
+  {id:'chocolate', name:'Chocolate Ferrero x6', desc:'Caja de 6', price:120, cat:'Extras', icon:'i-box', tone:'amber'},
+  {id:'tarjeta', name:'Tarjeta dedicatoria', desc:'Mensaje impreso', price:35, cat:'Extras', icon:'i-check-square', tone:''},
+  {id:'envoltura', name:'Envoltura premium', desc:'Caja o papel', price:120, cat:'Extras', icon:'i-box', tone:''}
+];
+
+const posState = {
+  cat: 'Todos',
+  method: 'efectivo',
+  cart: [
+    {id:'ramo', qty:1},
+    {id:'personalizacion', qty:1},
+    {id:'globo', qty:1},
+    {id:'chocolate', qty:1}
+  ]
+};
+
+function posMoney(n){
+  return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function posFind(id){ return POS_PRODUCTS.find(function(p){ return p.id === id; }); }
+
+function posRenderProducts(){
+  const grid = document.getElementById('posProducts');
+  if (!grid) return;
+  const q = (document.getElementById('posSearch').value || '').trim().toLowerCase();
+  const cat = posState.cat;
+  let html = '';
+  const showCustom = (cat === 'Todos' || cat === 'Arreglos') && (!q || 'arreglo personalizado'.indexOf(q) !== -1);
+  if (showCustom){
+    html += '<button class="pos-tile custom" onclick="showScreen(3)">'
+      + '<div class="pi"><svg class="icon"><use href="#i-plus"></use></svg></div>'
+      + '<div class="pt-name">Arreglo personalizado</div>'
+      + '<div class="pt-desc">Tamaño, color y flores</div>'
+      + '<div class="pt-price" style="color:var(--rose)">Cotizar →</div>'
+      + '</button>';
+  }
+  const items = POS_PRODUCTS.filter(function(p){
+    return (cat === 'Todos' || p.cat === cat) && (!q || (p.name + ' ' + p.desc).toLowerCase().indexOf(q) !== -1);
+  });
+  items.forEach(function(p){
+    html += '<button class="pos-tile ' + (p.tone || '') + '" onclick="posAdd(\'' + p.id + '\')">'
+      + '<div class="pi"><svg class="icon"><use href="#' + p.icon + '"></use></svg></div>'
+      + '<div class="pt-name">' + p.name + '</div>'
+      + '<div class="pt-desc">' + p.desc + '</div>'
+      + '<div class="pt-price">' + posMoney(p.price) + '</div>'
+      + '<span class="pt-add"><svg class="icon"><use href="#i-plus"></use></svg></span>'
+      + '</button>';
+  });
+  grid.innerHTML = html || '<div class="empty" style="grid-column:1/-1"><strong>Sin productos</strong>Prueba con otro término.</div>';
+}
+
+function posCategory(el){
+  document.querySelectorAll('#posCats .chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  posState.cat = el.dataset.cat;
+  posRenderProducts();
+}
+
+function posAdd(id){
+  const line = posState.cart.find(function(l){ return l.id === id; });
+  if (line) line.qty += 1;
+  else posState.cart.push({id:id, qty:1});
+  posRender();
+}
+
+function posQty(id, delta){
+  const idx = posState.cart.findIndex(function(l){ return l.id === id; });
+  if (idx < 0) return;
+  posState.cart[idx].qty += delta;
+  if (posState.cart[idx].qty <= 0) posState.cart.splice(idx, 1);
+  posRender();
+}
+
+function posClear(){
+  posState.cart = [];
+  posRender();
+  showToast('Ticket vaciado (demo)');
+}
+
+function posCustomerChange(){
+  const sel = document.getElementById('posCustomer');
+  const name = sel.value.replace('+ ', '').replace('…', '').trim();
+  document.getElementById('posCustomerName').textContent = name || 'Público general';
+  if (sel.value.indexOf('Nuevo') !== -1) showToast('Alta rápida de cliente (demo)');
+}
+
+function posTotals(){
+  const subtotal = posState.cart.reduce(function(s, l){ return s + (posFind(l.id).price * l.qty); }, 0);
+  const discount = 0;
+  const iva = Math.round((subtotal - discount) * 0.16 * 100) / 100;
+  const total = subtotal - discount + iva;
+  return {subtotal: subtotal, discount: discount, iva: iva, total: total};
+}
+
+function posRender(){
+  const cartEl = document.getElementById('posCart');
+  if (!cartEl) return;
+  if (!posState.cart.length){
+    cartEl.innerHTML = '<div class="cart-empty">Agrega productos para comenzar</div>';
+  } else {
+    cartEl.innerHTML = posState.cart.map(function(l){
+      const p = posFind(l.id);
+      return '<div class="cart-line">'
+        + '<div><div class="cl-name">' + p.name + '</div><div class="cl-meta">' + p.desc + '</div></div>'
+        + '<div class="qty"><button onclick="posQty(\'' + p.id + '\',-1)">−</button><span>' + l.qty + '</span><button onclick="posQty(\'' + p.id + '\',1)">+</button></div>'
+        + '<div class="cl-price">' + posMoney(p.price * l.qty) + '</div>'
+        + '</div>';
+    }).join('');
+  }
+  const count = posState.cart.reduce(function(s, l){ return s + l.qty; }, 0);
+  document.getElementById('posItemCount').textContent = count + (count === 1 ? ' artículo' : ' artículos');
+  const t = posTotals();
+  document.getElementById('posSubtotal').textContent = posMoney(t.subtotal);
+  document.getElementById('posDiscount').textContent = '-' + posMoney(t.discount);
+  document.getElementById('posIva').textContent = posMoney(t.iva);
+  document.getElementById('posTotal').textContent = posMoney(t.total);
+  const btn = document.getElementById('posCobrar');
+  btn.textContent = 'Cobrar ' + posMoney(t.total);
+  btn.disabled = posState.cart.length === 0;
+  posRenderPay();
+}
+
+function posMethod(m){
+  posState.method = m;
+  document.querySelectorAll('#posMethods button').forEach(function(b){ b.classList.toggle('on', b.dataset.method === m); });
+  posRenderPay();
+}
+
+function posRenderPay(){
+  const area = document.getElementById('posPayArea');
+  if (!area) return;
+  const total = posTotals().total;
+  const defCash = total ? Math.max(2000, Math.ceil(total / 100) * 100) : 0;
+  if (posState.method === 'efectivo'){
+    area.innerHTML = '<div class="pay-box">'
+      + '<label>Efectivo recibido</label>'
+      + '<input id="posCash" type="number" min="0" step="0.01" value="' + defCash + '" oninput="posCalcChange()">'
+      + '<div class="quick-cash">'
+      + '<button onclick="posSetCash(500)">$500</button>'
+      + '<button onclick="posSetCash(1000)">$1,000</button>'
+      + '<button onclick="posSetCash(2000)">$2,000</button>'
+      + '<button onclick="posSetCashExact()">Exacto</button>'
+      + '</div>'
+      + '<div class="pay-change"><span>Cambio</span><strong id="posChange">$0.00</strong></div>'
+      + '</div>';
+    posCalcChange();
+  } else if (posState.method === 'tarjeta'){
+    area.innerHTML = '<div class="pay-box"><div style="display:flex;justify-content:space-between;align-items:center"><span>Terminal lista</span><span class="badge b-sage">Conectada</span></div><p class="muted" style="margin-top:8px;font-size:12px">Acerca la tarjeta del cliente para cobrar ' + posMoney(total) + '.</p></div>';
+  } else if (posState.method === 'transferencia'){
+    area.innerHTML = '<div class="pay-box"><label>Referencia / folio</label><input placeholder="Ej. SPEI 4821"><p class="muted" style="margin-top:8px;font-size:12px">Confirma la transferencia de ' + posMoney(total) + ' antes de cobrar.</p></div>';
+  } else if (posState.method === 'gift'){
+    area.innerHTML = '<div class="pay-box"><label>Código de gift card</label><input placeholder="GC-0098"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="muted" style="font-size:12px">Saldo disponible</span><strong class="mono" style="font-size:14px">$500.00</strong></div></div>';
+  } else {
+    area.innerHTML = '<div class="pay-box"><label>Efectivo</label><input id="posMixCash" type="number" value="1000" min="0" step="0.01"><label style="margin-top:10px">Tarjeta</label><input id="posMixCard" type="number" value="' + Math.max(0, total - 1000).toFixed(2) + '" min="0" step="0.01"><p class="muted" style="margin-top:8px;font-size:12px">El total debe cuadrar con ' + posMoney(total) + '.</p></div>';
+  }
+}
+
+function posCalcChange(){
+  const input = document.getElementById('posCash');
+  const out = document.getElementById('posChange');
+  if (!input || !out) return;
+  const total = posTotals().total;
+  const cash = parseFloat(input.value) || 0;
+  out.textContent = posMoney(Math.max(0, cash - total));
+}
+
+function posSetCash(v){
+  const input = document.getElementById('posCash');
+  if (input){ input.value = v; posCalcChange(); }
+}
+function posSetCashExact(){
+  posSetCash(posTotals().total.toFixed(2));
+}
+
+function posCharge(){
+  const t = posTotals();
+  if (!posState.cart.length){ showToast('Agrega al menos un producto para cobrar'); return; }
+  showToast('Venta cobrada por ' + posMoney(t.total) + ' · inventario y caja actualizados (demo)');
+  posState.cart = [];
+  posState.method = 'efectivo';
+  document.querySelectorAll('#posMethods button').forEach(function(b){ b.classList.toggle('on', b.dataset.method === 'efectivo'); });
+  posRender();
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  posRenderProducts();
+  posRender();
 });
 </script>
 </body>
