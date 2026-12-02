@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Casa de las Flores · Propuesta de software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --cream:#FAF7F2; --white:#FFFFFF; --sage:#6B8F71; --sage-dark:#5A7A5F;
+  --rose:#D98CA6; --amber:#E9A23B; --red:#C0453F; --green:#3E8E5A; --ink:#2E2E2E;
+  --sage-10:rgba(107,143,113,.10); --sage-12:rgba(107,143,113,.12);
+  --rose-12:rgba(217,140,166,.12); --amber-15:rgba(233,162,59,.15); --red-12:rgba(192,69,63,.12);
+  --shadow:0 4px 12px rgba(46,46,46,.06); --radius:12px;
+}
+html,body{margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:600;letter-spacing:.02em;margin:0}
+h1{font-size:26px}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:252px;flex:0 0 252px;background:var(--white);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--sage-10);display:grid;place-items:center;color:var(--sage);flex:0 0 auto}
+.brand-mark .icon{width:22px;height:22px}
+.brand-name{font-weight:600;font-size:14px;letter-spacing:.02em;line-height:1.15}
+.brand-sub{font-size:11px;color:rgba(46,46,46,.55);margin-top:2px}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(46,46,46,.45);padding:14px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:rgba(46,46,46,.7);font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid transparent;transition:background .2s ease,color .2s ease}
+.nav-item:hover{background:rgba(107,143,113,.06);color:var(--ink)}
+.nav-item.active{background:var(--sage-10);color:var(--sage);border-left-color:var(--sage)}
+.nav-item .icon{width:19px;height:19px}
+.nav-item[hidden]{display:none}
+.demo-panel{margin-top:auto;background:var(--cream);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.demo-panel .t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(46,46,46,.5)}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.demo-row select{width:auto;padding:7px 9px;font-size:13px}
+
+/* Forms */
+select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid rgba(46,46,46,.12);border-radius:10px;padding:9px 11px;outline:none;transition:border .2s ease,box-shadow .2s ease;width:100%}
+select:focus,input:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(107,143,113,.15)}
+textarea{resize:vertical;min-height:70px}
+
+/* Switch */
+.switch{position:relative;width:42px;height:24px;flex:0 0 auto;cursor:pointer;display:inline-block}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{position:absolute;inset:0;background:rgba(46,46,46,.2);border-radius:999px;transition:.2s}
+.switch .thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:var(--amber)}
+.switch input:checked + .track .thumb{transform:translateX(18px)}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.9);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;padding:15px 28px;border-bottom:1px solid rgba(46,46,46,.05)}
+.crumb{font-size:14px;color:rgba(46,46,46,.6);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb strong{color:var(--ink)}
+.topbar .spacer{flex:1}
+.branch-select{width:auto;min-width:170px;background:var(--white);padding:8px 10px;font-size:13px}
+.period-select{width:auto;padding:8px 10px;font-size:13px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:none;background:var(--white);display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);position:relative;flex:0 0 auto}
+.icon-btn:hover{color:var(--sage)}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;letter-spacing:.02em;flex:0 0 auto}
+.role-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--sage-10);color:var(--sage);white-space:nowrap}
+
+/* Offline */
+.offline-banner{display:none;align-items:center;gap:10px;background:var(--amber-15);color:#8a5a12;padding:11px 28px;font-size:13px;font-weight:500;border-bottom:1px solid rgba(233,162,59,.25)}
+.offline-banner .icon{width:18px;height:18px}
+body.is-offline .offline-banner{display:flex}
+body.is-offline .needs-net{opacity:.45;pointer-events:none}
+
+/* Content */
+.content{padding:26px 28px 48px;max-width:1440px;width:100%;margin:0 auto}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.page-head p.sub{font-size:14px;color:rgba(46,46,46,.6);margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Cards */
+.card{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:22px}
+.card.tight{padding:16px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .muted{font-size:13px;color:rgba(46,46,46,.55)}
+.section-gap{margin-bottom:18px}
+
+/* Grids */
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.kpi-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+
+/* KPI */
+.kpi{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px}
+.kpi .label{font-size:12px;color:rgba(46,46,46,.55);font-weight:500;letter-spacing:.02em}
+.kpi .value{font-size:26px;font-weight:600;letter-spacing:.01em;margin:6px 0 4px}
+.kpi .foot{font-size:12px;color:rgba(46,46,46,.55)}
+.trend{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.trend.up{color:var(--green);background:rgba(62,142,90,.12)}
+.trend.down{color:var(--red);background:var(--red-12)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.b-sage{background:var(--sage-12);color:var(--sage)}
+.b-rose{background:var(--rose-12);color:#b2607e}
+.b-amber{background:var(--amber-15);color:#a06a10}
+.b-red{background:var(--red-12);color:var(--red)}
+.b-green{background:rgba(62,142,90,.12);color:var(--green)}
+.b-muted{background:rgba(46,46,46,.07);color:rgba(46,46,46,.65)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:none;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s ease;white-space:nowrap;background:none}
+.btn .icon{width:17px;height:17px}
+.btn-primary{background:var(--sage);color:#fff}
+.btn-primary:hover{background:var(--sage-dark)}
+.btn-secondary{background:transparent;border:1px solid var(--sage);color:var(--sage)}
+.btn-secondary:hover{background:var(--sage-10)}
+.btn-ghost{background:rgba(46,46,46,.05);color:var(--ink)}
+.btn-ghost:hover{background:rgba(46,46,46,.09)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Banner */
+.banner{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:12px;margin-bottom:20px;font-size:14px}
+.banner .icon{width:22px;height:22px;flex:0 0 auto}
+.banner-amber{background:var(--amber-15);color:#8a5a12}
+.banner-rose{background:var(--rose-12);color:#9c4f6c}
+.banner .grow{flex:1}
+
+/* Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:rgba(46,46,46,.5);font-weight:600;padding:10px 12px;white-space:nowrap}
+td{padding:13px 12px;border-top:1px solid rgba(46,46,46,.06);vertical-align:middle}
+tbody tr:hover{background:var(--cream)}
+td .strong{font-weight:500}
+.mono{font-variant-numeric:tabular-nums}
+.right{text-align:right}
+
+/* Products */
+.pos-grid{display:grid;grid-template-columns:1.6fr 1fr 1.05fr;gap:18px;align-items:start}
+.search{position:relative;margin-bottom:14px}
+.search input{padding-left:38px}
+.search .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:rgba(46,46,46,.4)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-size:13px;padding:6px 14px;border-radius:999px;background:var(--white);box-shadow:var(--shadow);cursor:pointer;color:rgba(46,46,46,.7);border:1px solid transparent}
+.chip.active{background:var(--sage-10);color:var(--sage);border-color:rgba(107,143,113,.3)}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:10px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.product:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,46,46,.09)}
+.product .name{font-size:13px;font-weight:500;margin:9px 2px 2px}
+.product .price{font-size:13px;color:var(--sage);font-weight:600;margin:0 2px 4px}
+.ph{aspect-ratio:4/3;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#F1E7E1,#E6EFE7);overflow:hidden}
+.ph svg{width:40%;height:40%;color:var(--sage);opacity:.55}
+.ph.rose{background:linear-gradient(135deg,#F7E6EC,#F2ECE3)}
+.ph.rose svg{color:var(--rose);opacity:.7}
+.ph.amber{background:linear-gradient(135deg,#F8EEDC,#EFE9DC)}
+.ph.amber svg{color:var(--amber);opacity:.8}
+.ph.lg{aspect-ratio:1/1}
+.ph.sm{aspect-ratio:4/3}
+
+/* Ticket */
+.ticket-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(46,46,46,.05)}
+.ticket-item .n{color:rgba(46,46,46,.6);font-size:12px}
+.totals{font-size:14px;margin-top:10px}
+.totals .row{display:flex;justify-content:space-between;padding:4px 0}
+.totals .row.total{font-weight:600;font-size:17px;border-top:1px solid rgba(46,46,46,.1);margin-top:6px;padding-top:10px}
+.pay-opt{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--cream);margin-bottom:8px;font-size:13px;font-weight:500}
+.pay-opt .amt{font-variant-numeric:tabular-nums}
+
+/* Stepper */
+.stepper{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(46,46,46,.5);font-weight:500}
+.step .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--white);box-shadow:var(--shadow);font-size:12px}
+.step.active{color:var(--sage)}
+.step.active .num{background:var(--sage);color:#fff}
+.step.done .num{background:var(--sage-12);color:var(--sage)}
+.step-line{width:26px;height:1px;background:rgba(46,46,46,.15)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{background:var(--white);border-radius:10px;box-shadow:var(--shadow);padding:11px 13px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.opt.sel{outline:2px solid var(--sage);outline-offset:1px}
+.opt .p{color:var(--sage);font-weight:600}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:rgba(46,46,46,.7)}
+.summary-row.total{font-weight:600;color:var(--ink);font-size:16px;border-top:1px solid rgba(46,46,46,.1);margin-top:6px;padding-top:10px}
+
+/* Kanban */
+.capacity{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.progress{flex:1;min-width:180px;height:10px;border-radius:999px;background:rgba(46,46,46,.08);overflow:hidden}
+.progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sage),#8FB39A)}
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
+.kcol{background:rgba(255,255,255,.5);border-radius:12px;padding:10px}
+.kcol-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;font-size:13px;font-weight:600}
+.kcard{background:var(--white);border-radius:10px;box-shadow:var(--shadow);padding:12px;margin-bottom:10px;font-size:13px;cursor:grab}
+.kcard .id{font-size:11px;color:rgba(46,46,46,.45);font-weight:500}
+.kcard .who{font-weight:500;margin:2px 0 6px}
+.kcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(46,46,46,.55);margin-top:8px;gap:6px}
+
+/* Checklist */
+.check{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:10px;background:var(--cream);margin-bottom:8px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--sage);flex:0 0 auto;cursor:pointer}
+.check.done span{text-decoration:line-through;color:rgba(46,46,46,.45)}
+.progress-line{height:8px;border-radius:999px;background:rgba(46,46,46,.08);overflow:hidden;margin:6px 0 14px}
+.progress-line span{display:block;height:100%;background:var(--sage);border-radius:999px;transition:width .25s ease}
+
+/* Delivery */
+.delivery-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.map{height:300px;border-radius:12px;background:linear-gradient(135deg,#EAF0E9,#F3ECE4);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--white);box-shadow:var(--shadow);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--sage)}
+.pin.p1{top:24%;left:20%}.pin.p2{top:50%;left:46%}.pin.p3{top:70%;left:71%}
+.phone{width:290px;max-width:100%;border-radius:28px;background:var(--white);box-shadow:0 10px 30px rgba(46,46,46,.12);padding:14px;margin:0 auto}
+.phone .notch{width:90px;height:6px;border-radius:999px;background:rgba(46,46,46,.12);margin:0 auto 12px}
+.phone .screen-inner{background:var(--cream);border-radius:18px;padding:14px}
+.sig-box{height:96px;border-radius:10px;background:var(--white);border:1px dashed rgba(46,46,46,.2);display:grid;place-items:center;font-size:12px;color:rgba(46,46,46,.4);margin-bottom:10px}
+#sigCanvas{width:100%;height:120px;border-radius:10px;background:var(--cream);display:block;touch-action:none;cursor:crosshair}
+
+/* CRM */
+.crm-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:start}
+.client{display:flex;align-items:center;gap:11px;padding:11px;border-radius:10px;cursor:pointer}
+.client:hover{background:var(--cream)}
+.client.active{background:var(--sage-10)}
+.client .av{width:38px;height:38px;border-radius:50%;background:var(--rose-12);color:#b2607e;display:grid;place-items:center;font-weight:600;font-size:13px;flex:0 0 auto}
+.client .nm{font-size:14px;font-weight:500}
+.client .sm{font-size:12px;color:rgba(46,46,46,.5)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 16px 22px;font-size:13px;color:rgba(46,46,46,.7)}
+.timeline li::before{content:"";position:absolute;left:4px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.timeline li::after{content:"";position:absolute;left:7px;top:14px;bottom:0;width:1px;background:rgba(46,46,46,.12)}
+.timeline li:last-child::after{display:none}
+.timeline li strong{color:var(--ink)}
+.pref{display:inline-flex;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--cream);color:rgba(46,46,46,.7);margin:0 6px 6px 0}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(46,46,46,.06);font-size:13px}
+.list-row:first-child{border-top:none}
+
+/* Purchases */
+.compare td .best{color:var(--green);font-weight:600}
+
+/* Finance */
+.arqueo td{padding:11px 8px}
+.diff-neg{color:var(--red);font-weight:600}
+.diff-pos{color:var(--green);font-weight:600}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.report-btn{display:flex;align-items:center;gap:11px;padding:14px;border-radius:10px;background:var(--cream);font-size:13px;font-weight:500;cursor:pointer;transition:background .2s ease}
+.report-btn:hover{background:var(--sage-10)}
+.report-btn .icon{color:var(--sage)}
+
+/* Empty */
+.empty{text-align:center;padding:36px 20px;color:rgba(46,46,46,.55)}
+.empty .icon{width:44px;height:44px;color:var(--sage);opacity:.5;margin-bottom:10px}
+.empty strong{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+
+/* Charts */
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:16px;padding-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#8FB39A,#6B8F71)}
+.bar-col .d{font-size:11px;color:rgba(46,46,46,.5)}
+.bar-col .v{font-size:11px;color:rgba(46,46,46,.6);font-weight:500}
+.donut-wrap{display:flex;align-items:center;gap:24px;margin-top:18px;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;flex:0 0 auto;position:relative}
+.donut::after{content:"";position:absolute;inset:26px;background:var(--white);border-radius:50%}
+.donut .center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:13px;font-weight:600;text-align:center;line-height:1.2}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.legend li{display:flex;align-items:center;gap:8px;color:rgba(46,46,46,.7)}
+.legend .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(46,46,46,.35)}
+.modal.open{display:flex}
+.modal-card{background:var(--white);border-radius:16px;box-shadow:0 20px 50px rgba(46,46,46,.2);padding:24px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modal-head h3{font-size:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:rgba(46,46,46,.75)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* Toast */
+#toasts{position:fixed;right:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 8px 20px rgba(46,46,46,.25);animation:toastIn .25s ease;max-width:320px}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media(max-width:1200px){.pos-grid{grid-template-columns:1fr 1fr}.pos-grid .catalog{grid-column:1/-1}.kanban{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:980px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:column}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+  .nav-item{justify-content:flex-start;border-left:none;border-bottom:none;font-size:13px;padding:9px 10px}
+  .nav-item.active{border-left:none;background:var(--sage-10)}
+  .nav-label{grid-column:1/-1;width:auto;padding-left:12px}
+  .demo-panel{margin-top:12px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .demo-panel .t{width:100%}
+  .topbar{padding:14px 18px;flex-wrap:wrap;gap:8px}
+  .crumb{flex:1 1 100%;white-space:normal}
+  .topbar .spacer{display:none}
+  .branch-select{flex:1 1 140px;min-width:0}
+  .period-select{flex:0 0 auto}
+  .content{padding:20px 18px 40px}
+  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+  .pos-grid{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr}
+  .delivery-grid,.crm-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:repeat(2,1fr)}
+  .step-line{display:none}
+}
+@media(max-width:560px){
+  .product-grid{grid-template-columns:1fr}
+  .opt-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr}
+  .branch-select,.period-select{min-width:0;flex:1}
+  .role-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 6.5 10.5 5 8.7 5.6 7 6.2 7 8.8 9 9.9"/><path d="M14.5 12c3 0 4.5-1.5 3.9-3.3-.6-1.7-3.2-1.7-4.3.3"/><path d="M12 14.5c0 3 1.5 4.5 3.3 3.9 1.7-.6 1.7-3.2-.3-4.3"/><path d="M9.5 12c-3 0-4.5 1.5-3.9 3.3.6 1.7 3.2 1.7 4.3-.3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C13 20 19 15 19 5 9 5 4 11 5 19Z"/><path d="M5 19c2-4 5-7 9-9"/></symbol>
+  <symbol id="i-tulip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3 0-5-2-5-5V8c1.5 0 2.5 1 2.5 2.5C9.5 9 10.5 8 12 8s2.5 1 2.5 2.5C14.5 9 15.5 8 17 8v8c0 3-2 5-5 5Z"/><path d="M12 21v-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3A3.7 3.7 0 0 1 12 7a3.7 3.7 0 0 1 7 3.7C19 15.7 12 20 12 20Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7Z"/><path d="M10.5 20a1.8 1.8 0 0 0 3 0"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 3-1.9"/><path d="M16 10.6a10 10 0 0 1 3 1.9"/><path d="M2 8.8a15 15 0 0 1 4-2.3"/><path d="M18 6.5a15 15 0 0 1 4 2.3"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon"><use href="#i-flower"/></svg></div>
+      <div>
+        <div class="brand-name">La Casa de las Flores</div>
+        <div class="brand-sub">Tamazula de Gordiano, Jal.</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Módulos</div>
+      <a class="nav-item active" data-goto="1" data-roles="dueno"><svg class="icon"><use href="#i-grid"/></svg>Dashboard</a>
+      <a class="nav-item" data-goto="2" data-roles="cajero,dueno"><svg class="icon"><use href="#i-cart"/></svg>POS y ventas</a>
+      <a class="nav-item" data-goto="3" data-roles="cajero,dueno"><svg class="icon"><use href="#i-flower"/></svg>Arreglo y cotización</a>
+      <a class="nav-item" data-goto="4" data-roles="dueno,florista"><svg class="icon"><use href="#i-leaf"/></svg>Inventario por lotes</a>
+      <a class="nav-item" data-goto="5" data-roles="dueno,florista"><svg class="icon"><use href="#i-columns"/></svg>Producción y pedidos</a>
+      <a class="nav-item" data-goto="6" data-roles="dueno,florista"><svg class="icon"><use href="#i-check-square"/></svg>Checklist de armado</a>
+      <a class="nav-item" data-goto="7" data-roles="dueno,repartidor"><svg class="icon"><use href="#i-truck"/></svg>Entregas y rutas</a>
+      <a class="nav-item" data-goto="8" data-roles="dueno,cajero"><svg class="icon"><use href="#i-heart"/></svg>CRM y recurrencia</a>
+      <a class="nav-item" data-goto="9" data-roles="dueno"><svg class="icon"><use href="#i-bag"/></svg>Compras y proveedores</a>
+      <a class="nav-item" data-goto="10" data-roles="dueno,cajero"><svg class="icon"><use href="#i-chart"/></svg>Finanzas y reportes</a>
+    </nav>
+
+    <div class="demo-panel">
+      <div class="t">Modo demo</div>
+      <div class="demo-row">
+        <span>Rol</span>
+        <select id="roleSelect">
+          <option value="dueno">Dueño</option>
+          <option value="cajero">Cajero</option>
+          <option value="florista">Florista</option>
+          <option value="repartidor">Repartidor</option>
+        </select>
+      </div>
+      <div class="demo-row">
+        <span>Sin conexión</span>
+        <label class="switch"><input type="checkbox" id="offlineToggle"><span class="track"><span class="thumb"></span></span></label>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">La Casa de las Flores · <strong id="screenTitle">Dashboard del dueño</strong></div>
+      <div class="spacer"></div>
+      <select class="branch-select" id="branchSelect" title="Sucursal">
+        <option value="matriz">Matriz Tamazula</option>
+        <option value="__add">+ Agregar sucursal…</option>
+      </select>
+      <select class="period-select" id="periodSelect" title="Periodo">
+        <option>Hoy</option>
+        <option>Esta semana</option>
+        <option>Este mes</option>
+      </select>
+      <button class="icon-btn" onclick="showToast('3 alertas: 4 lotes por caducar, 1 entrega fallida, capacidad al 72%')" title="Alertas">
+        <svg class="icon"><use href="#i-bell"/></svg><span class="dot"></span>
+      </button>
+      <span class="role-pill" id="rolePill">Dueño</span>
+      <div class="avatar" id="avatar">RM</div>
+    </header>
+
+    <div class="offline-banner">
+      <svg class="icon"><use href="#i-wifi-off"/></svg>
+      <span><strong>Trabajando sin conexión.</strong> Los cambios se guardan y se sincronizarán al reconectar. Últimos datos: hoy 10:42 a.m.</span>
+    </div>
+
+    <main class="content">
+
+      <!-- ===================== 1. DASHBOARD ===================== -->
+      <section class="screen active" id="s1" data-screen="1">
+        <div class="page-head">
+          <div>
+            <h1>Dashboard del dueño</h1>
+            <p class="sub">La Casa de las Flores · Matriz Tamazula · Hoy, 1 de diciembre</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Exportación PDF generada (demo)')">Exportar PDF</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Reporte del día generado (demo)')">Generar reporte</button>
+          </div>
+        </div>
+
+        <div class="banner banner-amber">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <div class="grow"><strong>4 lotes próximos a caducar.</strong> Rosas rojas L-ROS-0234 vence en 3 días · 24 tallos reservados.</div>
+          <button class="btn btn-sm btn-secondary" data-goto="4">Ver inventario</button>
+        </div>
+
+        <div class="kpi-grid section-gap">
+          <div class="kpi"><div class="label">Ventas hoy</div><div class="value">$18,450</div><div class="foot"><span class="trend up">+12%</span> vs. ayer</div></div>
+          <div class="kpi"><div class="label">Ticket promedio</div><div class="value">$742</div><div class="foot"><span class="trend up">+4%</span> vs. ayer</div></div>
+          <div class="kpi"><div class="label">Margen bruto</div><div class="value">52.3%</div><div class="foot">Meta 50% · <span class="trend up">+2.3 pts</span></div></div>
+          <div class="kpi"><div class="label">Merma del día</div><div class="value">$680</div><div class="foot"><span class="trend down">3.2%</span> de la venta</div></div>
+          <div class="kpi"><div class="label">Cumplimiento entregas</div><div class="value">96%</div><div class="foot">24 de 25 entregadas</div></div>
+          <div class="kpi"><div class="label">Pedidos en producción</div><div class="value">12</div><div class="foot">Capacidad 18/25 (72%)</div></div>
+        </div>
+
+        <div class="grid grid-2 section-gap">
+          <div class="card">
+            <h3>Ventas por día</h3>
+            <p class="muted">Últimos 7 días · MXN</p>
+            <div class="bars">
+              <div class="bar-col"><span class="v">12.4k</span><div class="bar" style="height:42%"></div><span class="d">Lun</span></div>
+              <div class="bar-col"><span class="v">15.1k</span><div class="bar" style="height:55%"></div><span class="d">Mar</span></div>
+              <div class="bar-col"><span class="v">13.8k</span><div class="bar" style="height:48%"></div><span class="d">Mié</span></div>
+              <div class="bar-col"><span class="v">19.2k</span><div class="bar" style="height:70%"></div><span class="d">Jue</span></div>
+              <div class="bar-col"><span class="v">17.0k</span><div class="bar" style="height:62%"></div><span class="d">Vie</span></div>
+              <div class="bar-col"><span class="v">23.5k</span><div class="bar" style="height:85%"></div><span class="d">Sáb</span></div>
+              <div class="bar-col"><span class="v">18.4k</span><div class="bar" style="height:66%"></div><span class="d">Dom</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Ventas por ocasión</h3>
+            <p class="muted">Distribución del mes</p>
+            <div class="donut-wrap">
+              <div class="donut" style="background:conic-gradient(#6B8F71 0 34%, #D98CA6 34% 56%, #E9A23B 56% 74%, #8FB39A 74% 86%, #D9C7B8 86% 100%)">
+                <div class="center">$182k<br><span style="font-weight:400;font-size:11px;color:rgba(46,46,46,.55)">del mes</span></div>
+              </div>
+              <ul class="legend">
+                <li><span class="sw" style="background:#6B8F71"></span>Amor y amistad · 34%</li>
+                <li><span class="sw" style="background:#D98CA6"></span>Cumpleaños · 22%</li>
+                <li><span class="sw" style="background:#E9A23B"></span>Condolencias · 18%</li>
+                <li><span class="sw" style="background:#8FB39A"></span>Bodas · 12%</li>
+                <li><span class="sw" style="background:#D9C7B8"></span>Otros · 14%</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Productos más rentables</h3>
+            <p class="muted" style="margin-bottom:8px">Margen por arreglo</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Producto</th><th class="right">Ventas</th><th class="right">Margen</th></tr></thead>
+                <tbody>
+                  <tr><td class="strong">Ramo Eterno · 24 rosas</td><td class="right mono">$42,500</td><td class="right"><span class="badge b-green">58%</span></td></tr>
+                  <tr><td class="strong">Caja de Rosas Premium</td><td class="right mono">$33,800</td><td class="right"><span class="badge b-green">55%</span></td></tr>
+                  <tr><td class="strong">Orquídea en maceta</td><td class="right mono">$21,600</td><td class="right"><span class="badge b-sage">49%</span></td></tr>
+                  <tr><td class="strong">Tulipanes Holanda</td><td class="right mono">$15,200</td><td class="right"><span class="badge b-amber">38%</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Entregas del día</h3>
+            <p class="muted" style="margin-bottom:10px">25 programadas · 24 completadas</p>
+            <div class="list-row"><span><span class="badge b-green">Entregada</span> #PED-1042 · María F. López</span><span class="mono">15:40</span></div>
+            <div class="list-row"><span><span class="badge b-green">Entregada</span> #PED-1039 · Roberto Díaz</span><span class="mono">16:10</span></div>
+            <div class="list-row"><span><span class="badge b-red">Fallida</span> #PED-1035 · Ana Sofía Ramírez</span><span class="mono">17:05</span></div>
+            <div class="list-row"><span><span class="badge b-sage">En ruta</span> #PED-1044 · Corporativo Jardines</span><span class="mono">17:30</span></div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button class="btn btn-secondary btn-sm" data-goto="7">Ver entregas</button>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Reporte de entregas exportado (demo)')">Exportar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 2. POS ===================== -->
+      <section class="screen" id="s2" data-screen="2">
+        <div class="page-head">
+          <div>
+            <h1>POS · Venta rápida</h1>
+            <p class="sub">Caja #T-118 abierta · Cajero: María Fernanda López</p>
+          </div>
+          <div class="actions">
+            <span class="badge b-green">Caja abierta</span>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Cotización guardada (demo)')">Guardar cotización</button>
+          </div>
+        </div>
+
+        <div class="pos-grid">
+          <div class="card catalog">
+            <div class="search">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input placeholder="Buscar arreglo, flor o extra…">
+            </div>
+            <div class="chips">
+              <span class="chip active">Todos</span>
+              <span class="chip">Ramos</span>
+              <span class="chip">Arreglos</span>
+              <span class="chip">Plantas</span>
+              <span class="chip">Extras</span>
+            </div>
+            <div class="product-grid">
+              <div class="product" onclick="showToast('Ramo Eterno agregado al ticket (demo)')">
+                <div class="ph rose"><svg class="icon"><use href="#i-flower"/></svg></div>
+                <div class="name">Ramo Eterno · 24 rosas</div>
+                <div class="price">$1,250</div>
+              </div>
+              <div class="product" onclick="showToast('Arreglo Primaveral agregado (demo)')">
+                <div class="ph"><svg class="icon"><use href="#i-tulip"/></svg></div>
+                <div class="name">Arreglo Primaveral</div>
+                <div class="price">$890</div>
+              </div>
+              <div class="product" onclick="showToast('Caja de Rosas agregada (demo)')">
+                <div class="ph rose"><svg class="icon"><use href="#i-flower"/></svg></div>
+                <div class="name">Caja de Rosas Premium</div>
+                <div class="price">$1,690</div>
+              </div>
+              <div class="product" onclick="showToast('Tulipanes agregados (demo)')">
+                <div class="ph amber"><svg class="icon"><use href="#i-tulip"/></svg></div>
+                <div class="name">Tulipanes Holanda</div>
+                <div class="price">$760</div>
+              </div>
+              <div class="product" onclick="showToast('Orquídea agregada (demo)')">
+                <div class="ph"><svg class="icon"><use href="#i-leaf"/></svg></div>
+                <div class="name">Orquídea en maceta</div>
+                <div class="price">$980</div>
+              </div>
+              <div class="product" onclick="showToast('Globo corazón agregado (demo)')">
+                <div class="ph rose"><svg class="icon"><use href="#i-heart"/></svg></div>
+                <div class="name">Globo corazón</div>
+                <div class="price">$60</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Ticket</h3>
+            <p class="muted" style="margin-bottom:12px">Cliente: <strong style="color:var(--ink)">María Fernanda López</strong></p>
+            <div class="ticket-item">
+              <div><div>Ramo Eterno · 24 rosas</div><div class="n">Grande · rojo · kraft</div></div>
+              <div class="mono">$1,610.00</div>
+            </div>
+            <div class="ticket-item">
+              <div>Globo corazón</div>
+              <div class="mono">$60.00</div>
+            </div>
+            <div class="ticket-item">
+              <div>Chocolate Ferrero x6</div>
+              <div class="mono">$120.00</div>
+            </div>
+            <div class="totals">
+              <div class="row"><span>Subtotal</span><span class="mono">$1,790.00</span></div>
+              <div class="row"><span>Descuento</span><span class="mono">-$0.00</span></div>
+              <div class="row"><span>IVA (16%)</span><span class="mono">$286.40</span></div>
+              <div class="row total"><span>Total</span><span class="mono">$2,076.40</span></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openModal('payModal')">Pago mixto</button>
+              <button class="btn btn-ghost btn-sm" style="flex:1" onclick="showToast('Gift card GC-0098 aplicada: saldo $500 (demo)')">Gift card</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Pago</h3>
+            <div class="field" style="margin-top:10px">
+              <label>Cliente</label>
+              <input value="María Fernanda López">
+            </div>
+            <div class="pay-opt"><span>Efectivo</span><span class="amt">$1,000.00</span></div>
+            <div class="pay-opt"><span>Tarjeta</span><span class="amt">$1,076.40</span></div>
+            <div class="pay-opt"><span>Gift card GC-0098</span><span class="amt">$0.00</span></div>
+            <div class="summary-row"><span>Anticipo</span><span class="mono">$0.00</span></div>
+            <div class="summary-row total"><span>Total a cobrar</span><span class="mono">$2,076.40</span></div>
+            <button class="btn btn-primary btn-block needs-net" style="margin-top:14px" onclick="showToast('Venta cobrada · inventario y caja actualizados (demo)')">Cobrar $2,076.40</button>
+            <p class="muted" style="margin-top:10px;font-size:12px">Pago mixto: efectivo + tarjeta. En offline se guarda y sincroniza al reconectar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 3. COTIZACIÓN ===================== -->
+      <section class="screen" id="s3" data-screen="3">
+        <div class="page-head">
+          <div>
+            <h1>Arreglo personalizado · Cotización</h1>
+            <p class="sub">Cotización #COT-512 · Cliente: María Fernanda López · Vigencia 7 días</p>
+          </div>
+          <div class="actions">
+            <span class="badge b-amber">Lote sugerido: 3 días</span>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Cotización guardada (demo)')">Guardar cotización</button>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step done"><span class="num">1</span>Tamaño</div><span class="step-line"></span>
+          <div class="step done"><span class="num">2</span>Color</div><span class="step-line"></span>
+          <div class="step active"><span class="num">3</span>Flores</div><span class="step-line"></span>
+          <div class="step"><span class="num">4</span>Envoltura</div><span class="step-line"></span>
+          <div class="step"><span class="num">5</span>Tarjeta</div><span class="step-line"></span>
+          <div class="step"><span class="num">6</span>Extras</div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Flores</h3>
+            <p class="muted" style="margin-bottom:12px">Elige la composición del arreglo</p>
+            <div class="opt-grid">
+              <div class="opt sel" onclick="showToast('Composición 24 rosas rojas seleccionada (demo)')"><span>24 rosas rojas</span><span class="p">$1,250</span></div>
+              <div class="opt" onclick="showToast('Composición 18 rosas + gypsophila (demo)')"><span>18 rosas + gypsophila</span><span class="p">$980</span></div>
+              <div class="opt" onclick="showToast('Composición 12 rosas + follaje (demo)')"><span>12 rosas + follaje</span><span class="p">$760</span></div>
+              <div class="opt" onclick="showToast('Composición mixta primaveral (demo)')"><span>Mixto primaveral</span><span class="p">$890</span></div>
+            </div>
+            <h3 style="margin-top:18px;margin-bottom:10px">Envoltura</h3>
+            <div class="chips" style="margin-bottom:0">
+              <span class="chip active">Kraft</span>
+              <span class="chip">Rosa</span>
+              <span class="chip">Blanca</span>
+              <span class="chip">Caja premium +$120</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Vista previa</h3>
+            <p class="muted" style="margin-bottom:12px">Ramo Eterno · 24 rosas rojas</p>
+            <div class="ph rose lg"><svg class="icon"><use href="#i-flower"/></svg></div>
+            <div class="banner banner-amber" style="margin:14px 0 0;padding:12px 14px;font-size:13px">
+              <svg class="icon"><use href="#i-alert"/></svg>
+              <span>El lote L-ROS-0234 vence en 3 días. Prioriza su rotación.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Resumen</h3>
+            <p class="muted" style="margin-bottom:10px">Cliente: María Fernanda López</p>
+            <div class="summary-row"><span>Ramo Eterno (Grande)</span><span class="mono">$1,250.00</span></div>
+            <div class="summary-row"><span>Personalización color rojo</span><span class="mono">$180.00</span></div>
+            <div class="summary-row"><span>Envoltura kraft</span><span class="mono">$0.00</span></div>
+            <div class="summary-row"><span>Globo corazón</span><span class="mono">$60.00</span></div>
+            <div class="summary-row"><span>Chocolate Ferrero x6</span><span class="mono">$120.00</span></div>
+            <div class="summary-row"><span>Subtotal</span><span class="mono">$1,610.00</span></div>
+            <div class="summary-row"><span>IVA (16%)</span><span class="mono">$257.60</span></div>
+            <div class="summary-row total"><span>Total</span><span class="mono">$1,867.60</span></div>
+            <div class="summary-row" style="margin-top:6px"><span>Anticipo 50%</span><span class="mono">$933.80</span></div>
+            <div class="summary-row"><span>Saldo</span><span class="mono">$933.80</span></div>
+            <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="showToast('Pedido #PED-1042 creado · inventario reservado (demo)')">Convertir a pedido</button>
+            <button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="showToast('Anticipo de $933.80 registrado (demo)')">Cobrar anticipo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 4. INVENTARIO ===================== -->
+      <section class="screen" id="s4" data-screen="4">
+        <div class="page-head">
+          <div>
+            <h1>Inventario perecedero por lotes</h1>
+            <p class="sub">Matriz Tamazula · Control de vida útil, reservas y merma</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Conteo físico iniciado (demo)')">Conteo físico</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Ajuste de inventario registrado (demo)')">Ajuste</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid section-gap">
+          <div class="kpi"><div class="label">Lotes activos</div><div class="value">42</div><div class="foot">Flores e insumos</div></div>
+          <div class="kpi"><div class="label">Por caducar</div><div class="value">4</div><div class="foot">Próximos 3 días</div></div>
+          <div class="kpi"><div class="label">Reservado</div><div class="value">128</div><div class="foot">tallos en pedidos</div></div>
+          <div class="kpi"><div class="label">Merma del mes</div><div class="value">$3,240</div><div class="foot"><span class="trend down">2.8%</span> de la venta</div></div>
+        </div>
+
+        <div class="banner banner-amber">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <div class="grow"><strong>Alerta de caducidad:</strong> L-ROS-0234 (3 días) y L-GYP-0210 (2 días) requieren rotación o merma.</div>
+          <button class="btn btn-sm btn-secondary" onclick="showToast('Sugerencia: usar rosas en arreglo del día (demo)')">Ver sugerencia</button>
+        </div>
+
+        <div class="card section-gap">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Lote</th><th>Insumo</th><th>Ingreso</th><th>Vida útil</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Proveedor</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="strong mono">L-ROS-0234</td><td>Rosa roja</td><td>12 feb</td><td>12 d</td>
+                  <td class="right mono">120</td><td class="right mono">24</td><td class="right mono">96</td><td>Jardines MX</td>
+                  <td><span class="badge b-amber">3 días</span></td>
+                </tr>
+                <tr>
+                  <td class="strong mono">L-GYP-0210</td><td>Gypsophila</td><td>10 feb</td><td>14 d</td>
+                  <td class="right mono">60</td><td class="right mono">12</td><td class="right mono">48</td><td>Jardines MX</td>
+                  <td><span class="badge b-red">2 días</span></td>
+                </tr>
+                <tr>
+                  <td class="strong mono">L-TUL-0198</td><td>Tulipán</td><td>14 feb</td><td>10 d</td>
+                  <td class="right mono">80</td><td class="right mono">0</td><td class="right mono">80</td><td>FlorAndes</td>
+                  <td><span class="badge b-sage">6 días</span></td>
+                </tr>
+                <tr>
+                  <td class="strong mono">L-ORQ-0142</td><td>Orquídea</td><td>08 feb</td><td>30 d</td>
+                  <td class="right mono">30</td><td class="right mono">6</td><td class="right mono">24</td><td>Orquídeas Jalisco</td>
+                  <td><span class="badge b-green">24 días</span></td>
+                </tr>
+                <tr>
+                  <td class="strong mono">L-CAR-0119</td><td>Cartón / insumo</td><td>01 feb</td><td>—</td>
+                  <td class="right mono">200</td><td class="right mono">0</td><td class="right mono">200</td><td>Distribuidora Sur</td>
+                  <td><span class="badge b-muted">No perecedero</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Detalle de lote · L-ROS-0234</h3>
+            <p class="muted" style="margin-bottom:10px">Rosa roja · Jardines MX · Ingreso 12 feb</p>
+            <div class="summary-row"><span>Stock total</span><span class="mono">120 tallos</span></div>
+            <div class="summary-row"><span>Reservado (#PED-1042)</span><span class="mono">24 tallos</span></div>
+            <div class="summary-row"><span>Disponible</span><span class="mono">96 tallos</span></div>
+            <div class="summary-row"><span>Costo unitario</span><span class="mono">$24.00</span></div>
+            <div class="summary-row total"><span>Días restantes</span><span class="mono" style="color:var(--amber)">3 días</span></div>
+          </div>
+          <div class="card">
+            <h3>Reservas activas</h3>
+            <p class="muted" style="margin-bottom:10px">Inventario comprometido en pedidos confirmados</p>
+            <div class="list-row"><span><strong>#PED-1042</strong> · María F. López</span><span class="badge b-sage">24 tallos</span></div>
+            <div class="list-row"><span><strong>#PED-1044</strong> · Corporativo Jardines</span><span class="badge b-sage">36 tallos</span></div>
+            <div class="list-row"><span><strong>#PED-1041</strong> · Ana Sofía Ramírez</span><span class="badge b-sage">18 tallos</span></div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Reservas exportadas (demo)')">Exportar reservas</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 5. PIPELINE ===================== -->
+      <section class="screen" id="s5" data-screen="5">
+        <div class="page-head">
+          <div>
+            <h1>Pipeline de producción y pedidos</h1>
+            <p class="sub">Matriz Tamazula · Hoy, 1 de diciembre</p>
+          </div>
+          <div class="actions">
+            <span class="badge b-sage">12 pedidos activos</span>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Nuevo pedido creado (demo)')">Nuevo pedido</button>
+          </div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="capacity">
+            <strong style="font-size:14px">Capacidad del día</strong>
+            <div class="progress"><span style="width:72%"></span></div>
+            <span class="badge b-amber">18 / 25 · 72%</span>
+            <span class="muted">Quedan 7 cupos</span>
+          </div>
+        </div>
+
+        <div class="kanban">
+          <div class="kcol">
+            <div class="kcol-head"><span>Cotizado</span><span class="badge b-muted">2</span></div>
+            <div class="kcard">
+              <div class="id">#PED-1045</div><div class="who">Laura Gómez</div>
+              <div class="meta"><span>Ramo 12 rosas</span><span class="badge b-muted">$760</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1046</div><div class="who">Corporativo Jardines</div>
+              <div class="meta"><span>Centro de mesa</span><span class="badge b-muted">$2,400</span></div>
+            </div>
+          </div>
+
+          <div class="kcol">
+            <div class="kcol-head"><span>Confirmado</span><span class="badge b-sage">3</span></div>
+            <div class="kcard">
+              <div class="id">#PED-1043</div><div class="who">Roberto Díaz</div>
+              <div class="meta"><span>15:00–18:00</span><span class="badge b-sage">Anticipo</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1044</div><div class="who">Corporativo Jardines</div>
+              <div class="meta"><span>17:30</span><span class="badge b-sage">Anticipo</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1041</div><div class="who">Ana Sofía Ramírez</div>
+              <div class="meta"><span>Boda · 14:00</span><span class="badge b-sage">Anticipo</span></div>
+            </div>
+          </div>
+
+          <div class="kcol">
+            <div class="kcol-head"><span>En producción</span><span class="badge b-sage">5</span></div>
+            <div class="kcard">
+              <div class="id">#PED-1042</div><div class="who">María F. López</div>
+              <div class="meta"><span>Ana Ruiz · 15:00–18:00</span><span class="badge b-sage">En producción</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1040</div><div class="who">Luis Hernández</div>
+              <div class="meta"><span>Ana Ruiz · 16:00</span><span class="badge b-sage">En producción</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1039</div><div class="who">Roberto Díaz</div>
+              <div class="meta"><span>Karla Soto · 16:10</span><span class="badge b-amber">Atrasado</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1038</div><div class="who">Sofía Torres</div>
+              <div class="meta"><span>Ana Ruiz · 17:00</span><span class="badge b-sage">En producción</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1037</div><div class="who">Jorge Medina</div>
+              <div class="meta"><span>Karla Soto · 17:30</span><span class="badge b-sage">En producción</span></div>
+            </div>
+          </div>
+
+          <div class="kcol">
+            <div class="kcol-head"><span>Listo</span><span class="badge b-green">4</span></div>
+            <div class="kcard">
+              <div class="id">#PED-1036</div><div class="who">Paola Ríos</div>
+              <div class="meta"><span>Listo 14:40</span><span class="badge b-green">Listo</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1034</div><div class="who">Carlos Vega</div>
+              <div class="meta"><span>Listo 14:10</span><span class="badge b-green">Listo</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1033</div><div class="who">Marta Lozano</div>
+              <div class="meta"><span>Listo 13:50</span><span class="badge b-green">Listo</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1032</div><div class="who">Iván Castro</div>
+              <div class="meta"><span>Listo 13:20</span><span class="badge b-green">Listo</span></div>
+            </div>
+          </div>
+
+          <div class="kcol">
+            <div class="kcol-head"><span>Entregado</span><span class="badge b-muted">8</span></div>
+            <div class="kcard">
+              <div class="id">#PED-1031</div><div class="who">Rosa Martínez</div>
+              <div class="meta"><span>12:30</span><span class="badge b-muted">Entregado</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1030</div><div class="who">Diego Núñez</div>
+              <div class="meta"><span>12:00</span><span class="badge b-muted">Entregado</span></div>
+            </div>
+            <div class="kcard">
+              <div class="id">#PED-1029</div><div class="who">Elena Vargas</div>
+              <div class="meta"><span>11:30</span><span class="badge b-muted">Entregado</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 6. CHECKLIST ===================== -->
+      <section class="screen" id="s6" data-screen="6">
+        <div class="page-head">
+          <div>
+            <h1>Checklist de armado</h1>
+            <p class="sub">Pedido #PED-1042 · Entrega hoy 15:00–18:00</p>
+          </div>
+          <div class="actions">
+            <span class="badge b-sage" id="chkBadge">En producción</span>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <div class="card section-gap">
+              <h3>Detalle del pedido</h3>
+              <p class="muted" style="margin-bottom:12px">Cliente: María Fernanda López · +52 55 1234 5678</p>
+              <div class="summary-row"><span>Arreglo</span><span>Ramo Eterno · 24 rosas rojas</span></div>
+              <div class="summary-row"><span>Tamaño / color</span><span>Grande · rojo</span></div>
+              <div class="summary-row"><span>Envoltura</span><span>Kraft</span></div>
+              <div class="summary-row"><span>Tarjeta</span><span>“Para ti, con amor”</span></div>
+              <div class="summary-row"><span>Extras</span><span>Globo corazón + chocolates</span></div>
+              <div class="summary-row"><span>Entrega</span><span>Zona Norte · 15:00–18:00</span></div>
+              <div class="summary-row"><span>Lote asignado</span><span class="mono">L-ROS-0234</span></div>
+            </div>
+
+            <div class="card">
+              <h3>Asignación</h3>
+              <div class="field" style="margin-top:10px">
+                <label>Florista</label>
+                <select>
+                  <option>Ana Ruiz</option>
+                  <option>Karla Soto</option>
+                  <option>Mariana Pérez</option>
+                </select>
+              </div>
+              <div class="banner banner-amber" style="margin:0;padding:12px 14px;font-size:13px">
+                <svg class="icon"><use href="#i-alert"/></svg>
+                <span>El lote L-ROS-0234 vence en 3 días. Confirma la calidad antes de armar.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <h3>Checklist de armado</h3>
+              <span class="badge b-sage"><span id="chkCount">4/6</span> · <span id="chkPct">67%</span></span>
+            </div>
+            <div class="progress-line"><span id="chkBar" style="width:67%"></span></div>
+            <div id="checklist">
+              <label class="check done"><input type="checkbox" checked><span>Seleccionar 24 rosas rojas (lote L-ROS-0234)</span></label>
+              <label class="check done"><input type="checkbox" checked><span>Hidratar y limpiar tallos</span></label>
+              <label class="check done"><input type="checkbox" checked><span>Armar ramo y envoltura kraft</span></label>
+              <label class="check done"><input type="checkbox" checked><span>Colocar tarjeta “Para ti, con amor”</span></label>
+              <label class="check"><input type="checkbox"><span>Agregar globo corazón + chocolates</span></label>
+              <label class="check"><input type="checkbox"><span>Foto de control de calidad</span></label>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <label>Notas</label>
+              <textarea placeholder="Observaciones del armado…"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" onclick="showToast('Foto adjunta al pedido (demo)')"><svg class="icon"><use href="#i-camera"/></svg>Adjuntar foto</button>
+              <button class="btn btn-primary btn-sm" id="markReady" style="margin-left:auto" disabled onclick="showToast('Pedido #PED-1042 marcado como Listo (demo)')">Marcar listo</button>
+            </div>
+            <p class="muted" style="margin-top:10px;font-size:12px">“Marcar listo” se habilita al completar los 6 ítems del checklist.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 7. ENTREGAS ===================== -->
+      <section class="screen" id="s7" data-screen="7">
+        <div class="page-head">
+          <div>
+            <h1>Entregas, rutas y prueba de entrega</h1>
+            <p class="sub">Matriz Tamazula · Ruta de hoy · Repartidor: Luis Méndez</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Notificación WhatsApp enviada a 3 clientes (demo)')">Notificar WhatsApp</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Ruta optimizada para hoy (demo)')">Optimizar ruta</button>
+          </div>
+        </div>
+
+        <div class="delivery-grid">
+          <div>
+            <div class="card section-gap">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+                <h3>Ruta de hoy</h3>
+                <select style="width:auto">
+                  <option>Luis Méndez</option>
+                  <option>Carlos Ortiz</option>
+                </select>
+              </div>
+              <div class="map">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+                  <path d="M90 80 C 160 90, 180 150, 200 160 S 270 210, 300 220" fill="none" stroke="#6B8F71" stroke-width="2.5" stroke-dasharray="7 7" opacity=".55"/>
+                </svg>
+                <div class="pin p1">1</div>
+                <div class="pin p2">2</div>
+                <div class="pin p3">3</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Entregas asignadas</h3>
+              <p class="muted" style="margin-bottom:10px">3 paradas · Zona Norte y Centro</p>
+              <div class="list-row">
+                <span><strong>#PED-1042</strong> · María F. López<br><span class="muted" style="font-size:12px">Zona Norte · $80 · 15:00–18:00</span></span>
+                <span class="badge b-sage">Notificado</span>
+              </div>
+              <div class="list-row">
+                <span><strong>#PED-1039</strong> · Roberto Díaz<br><span class="muted" style="font-size:12px">Zona Centro · $50 · 16:00–18:00</span></span>
+                <span class="badge b-amber">En ruta</span>
+              </div>
+              <div class="list-row">
+                <span><strong>#PED-1035</strong> · Ana Sofía Ramírez<br><span class="muted" style="font-size:12px">Zona Sur · $70 · 17:00–19:00</span></span>
+                <span class="badge b-muted">Pendiente</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" onclick="openModal('proofModal')">Prueba de entrega</button>
+                <button class="btn btn-ghost btn-sm" onclick="openModal('failModal')">Reportar fallida</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Vista del repartidor</h3>
+            <p class="muted" style="margin-bottom:14px">Prueba de entrega en móvil</p>
+            <div class="phone">
+              <div class="notch"></div>
+              <div class="screen-inner">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong style="font-size:14px">#PED-1042</strong>
+                  <span class="badge b-sage" style="font-size:11px">En ruta</span>
+                </div>
+                <p class="muted" style="font-size:12px;margin-bottom:10px">María F. López · Zona Norte<br>Calle Juárez 145, Tamazula de Gordiano</p>
+                <div class="ph sm" style="margin-bottom:10px"><svg class="icon"><use href="#i-camera"/></svg></div>
+                <div class="sig-box">Firma del cliente</div>
+                <div class="field" style="margin-bottom:10px">
+                  <textarea placeholder="Comentario de entrega…" style="min-height:52px;font-size:12px"></textarea>
+                </div>
+                <button class="btn btn-primary btn-sm btn-block" onclick="openModal('proofModal')">Confirmar entrega</button>
+                <button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" onclick="openModal('failModal')">Entrega fallida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 8. CRM ===================== -->
+      <section class="screen" id="s8" data-screen="8">
+        <div class="page-head">
+          <div>
+            <h1>CRM · Fechas importantes y recordatorios</h1>
+            <p class="sub">Matriz Tamazula · Recurrencia y campañas</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Recordatorio creado para el 12 de marzo (demo)')">Nuevo recordatorio</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Campaña creada en borrador (demo)')">Nueva campaña</button>
+          </div>
+        </div>
+
+        <div class="crm-grid">
+          <div class="card">
+            <h3>Clientes</h3>
+            <p class="muted" style="margin-bottom:10px">Segmentos: recurrentes, corporativos, bodas</p>
+            <div class="chips" style="margin-bottom:10px">
+              <span class="chip active">Todos</span>
+              <span class="chip">Recurrentes</span>
+              <span class="chip">Corporativos</span>
+              <span class="chip">Bodas</span>
+            </div>
+            <div class="client active">
+              <div class="av">MF</div>
+              <div><div class="nm">María Fernanda López</div><div class="sm">5 pedidos · recurrente</div></div>
+            </div>
+            <div class="client">
+              <div class="av">CJ</div>
+              <div><div class="nm">Corporativo Jardines</div><div class="sm">12 pedidos · corporativo</div></div>
+            </div>
+            <div class="client">
+              <div class="av">AR</div>
+              <div><div class="nm">Ana Sofía Ramírez</div><div class="sm">3 pedidos · boda</div></div>
+            </div>
+            <div class="client">
+              <div class="av">RD</div>
+              <div><div class="nm">Roberto Díaz</div><div class="sm">2 pedidos · nuevo</div></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:18px">
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <div class="client" style="padding:0">
+                  <div class="av" style="width:52px;height:52px;font-size:16px">MF</div>
+                </div>
+                <div style="flex:1;min-width:180px">
+                  <h3 style="margin-bottom:2px">María Fernanda López</h3>
+                  <p class="muted">+52 55 1234 5678 · maria.lopez@correo.com</p>
+                </div>
+                <span class="badge b-rose">Recurrente</span>
+              </div>
+              <div style="margin-top:14px">
+                <span class="pref">Prefiere rosas rojas</span>
+                <span class="pref">Envoltura kraft</span>
+                <span class="pref">Entrega en casa</span>
+              </div>
+              <p class="muted" style="margin-top:10px;font-size:13px">Dirección: Calle Juárez 145, Col. Centro, Tamazula de Gordiano, Jal.</p>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="card">
+                <h3>Fechas importantes</h3>
+                <div class="list-row" style="margin-top:8px"><span>Cumpleaños</span><span><strong>12 de marzo</strong> <span class="badge b-amber">en 7 días</span></span></div>
+                <div class="list-row"><span>Aniversario</span><span><strong>20 de abril</strong></span></div>
+                <div class="list-row"><span>Día de las Madres</span><span><strong>10 de mayo</strong></span></div>
+              </div>
+              <div class="card">
+                <h3>Recordatorios</h3>
+                <div class="list-row" style="margin-top:8px"><span>Cumpleaños · 7 días antes</span><span class="badge b-sage">WhatsApp</span></div>
+                <div class="list-row"><span>Aniversario · 3 días antes</span><span class="badge b-sage">WhatsApp</span></div>
+                <div class="list-row"><span>Reposición de flores · mensual</span><span class="badge b-muted">Email</span></div>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="card">
+                <h3>Historial de pedidos</h3>
+                <ul class="timeline" style="margin-top:10px">
+                  <li><strong>#PED-1042</strong> · Ramo Eterno · $1,867.60 <br><span class="muted" style="font-size:12px">Hoy · en producción</span></li>
+                  <li><strong>#PED-0987</strong> · Arreglo Primaveral · $890.00 <br><span class="muted" style="font-size:12px">12 nov · entregado</span></li>
+                  <li><strong>#PED-0912</strong> · Caja de Rosas · $1,690.00 <br><span class="muted" style="font-size:12px">20 sep · entregado</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Campañas</h3>
+                <div class="list-row" style="margin-top:8px"><span>Día de las Madres</span><span class="badge b-sage">Programada</span></div>
+                <div class="list-row"><span>San Valentín</span><span class="badge b-green">Enviada</span></div>
+                <div class="list-row"><span>Clientes corporativos</span><span class="badge b-muted">Borrador</span></div>
+                <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Campaña de cumpleaños programada (demo)')">Programar campaña</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 9. COMPRAS ===================== -->
+      <section class="screen" id="s9" data-screen="9">
+        <div class="page-head">
+          <div>
+            <h1>Compras y proveedores</h1>
+            <p class="sub">Matriz Tamazula · Órdenes, recepción y cuentas por pagar</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Comparación de precios actualizada (demo)')">Comparar precios</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Orden de compra #OC-339 creada (demo)')">Nueva orden</button>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-bottom:18px">
+          <span class="chip active">Órdenes de compra</span>
+          <span class="chip">Recepción</span>
+          <span class="chip">Comparación</span>
+          <span class="chip">Cuentas por pagar</span>
+        </div>
+
+        <div class="grid grid-2 section-gap" style="align-items:start">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div><h3>OC #OC-338</h3><p class="muted">Proveedor: Jardines MX</p></div>
+              <span class="badge b-amber">Pendiente de recepción</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Insumo</th><th class="right">Cant.</th><th class="right">Costo</th><th class="right">Importe</th></tr></thead>
+                <tbody>
+                  <tr><td>Rosa roja</td><td class="right mono">200</td><td class="right mono">$24.00</td><td class="right mono">$4,800.00</td></tr>
+                  <tr><td>Gypsophila</td><td class="right mono">50</td><td class="right mono">$18.00</td><td class="right mono">$900.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="summary-row total" style="margin-top:12px"><span>Total OC</span><span class="mono">$5,700.00</span></div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="openModal('receiveModal')">Recibir mercancía</button>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('Pago registrado para OC-338 (demo)')">Registrar pago</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Comparación de precios</h3>
+            <p class="muted" style="margin-bottom:10px">Rosa roja · costo por tallo</p>
+            <div class="table-wrap">
+              <table class="compare">
+                <thead><tr><th>Proveedor</th><th class="right">Costo/tallo</th><th>Calidad</th></tr></thead>
+                <tbody>
+                  <tr><td>FlorAndes</td><td class="right best mono">$22.00</td><td><span class="badge b-green">Mejor precio</span></td></tr>
+                  <tr><td>Jardines MX</td><td class="right mono">$24.00</td><td><span class="badge b-sage">Actual</span></td></tr>
+                  <tr><td>Rosa de Jalisco</td><td class="right mono">$25.00</td><td><span class="badge b-muted">Alterno</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 style="margin-top:18px;margin-bottom:10px">Cuentas por pagar</h3>
+            <div class="list-row"><span><strong>OC-338</strong> · Jardines MX<br><span class="muted" style="font-size:12px">Vence 28 feb</span></span><span class="badge b-amber">$5,700</span></div>
+            <div class="list-row"><span><strong>OC-331</strong> · FlorAndes<br><span class="muted" style="font-size:12px">Vence 20 feb</span></span><span class="badge b-green">Pagada</span></div>
+            <div class="list-row"><span><strong>OC-329</strong> · Orquídeas Jalisco<br><span class="muted" style="font-size:12px">Vence 18 feb</span></span><span class="badge b-red">Vencida</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Proveedores frecuentes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Proveedor</th><th>Producto principal</th><th class="right">Último costo</th><th>Contacto</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">Jardines MX</td><td>Rosa roja</td><td class="right mono">$24.00</td><td>+52 33 1122 3344</td><td><span class="badge b-sage">Activo</span></td></tr>
+                <tr><td class="strong">FlorAndes</td><td>Tulipán</td><td class="right mono">$22.00</td><td>+52 33 5566 7788</td><td><span class="badge b-sage">Activo</span></td></tr>
+                <tr><td class="strong">Orquídeas Jalisco</td><td>Orquídea</td><td class="right mono">$95.00</td><td>+52 33 9900 1122</td><td><span class="badge b-amber">Por revisar</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 10. FINANZAS ===================== -->
+      <section class="screen" id="s10" data-screen="10">
+        <div class="page-head">
+          <div>
+            <h1>Finanzas, caja y reportes</h1>
+            <p class="sub">Matriz Tamazula · Turno #T-118 · Hoy, 1 de diciembre</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Reporte financiero exportado (demo)')">Exportar</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Turno cerrado y guardado (demo)')">Cerrar turno</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3 section-gap">
+          <div class="card">
+            <h3>Turno #T-118</h3>
+            <p class="muted" style="margin-bottom:10px">Abierto 9:00 a.m. · Cajero: María F. López</p>
+            <div class="summary-row"><span>Ventas efectivo</span><span class="mono">$6,200.00</span></div>
+            <div class="summary-row"><span>Ventas tarjeta</span><span class="mono">$8,900.00</span></div>
+            <div class="summary-row"><span>Gift cards</span><span class="mono">$500.00</span></div>
+            <div class="summary-row"><span>Fondo de caja</span><span class="mono">$500.00</span></div>
+            <div class="summary-row total"><span>Ventas del turno</span><span class="mono">$15,600.00</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Arqueo de caja</h3>
+            <p class="muted" style="margin-bottom:8px">Efectivo esperado vs. contado</p>
+            <table class="arqueo">
+              <tbody>
+                <tr><td>Fondo</td><td class="right mono">$500.00</td></tr>
+                <tr><td>Ventas efectivo</td><td class="right mono">$6,200.00</td></tr>
+                <tr><td>Gastos</td><td class="right mono">-$420.00</td></tr>
+                <tr><td><strong>Esperado</strong></td><td class="right mono"><strong>$6,280.00</strong></td></tr>
+                <tr><td>Contado</td><td class="right mono">$6,230.00</td></tr>
+              </tbody>
+            </table>
+            <div class="summary-row total"><span>Diferencia</span><span class="mono diff-neg">-$50.00</span></div>
+            <p class="muted" style="margin-top:8px;font-size:12px">Se solicitará justificación al cerrar el turno.</p>
+          </div>
+
+          <div class="card">
+            <h3>Gastos del día</h3>
+            <p class="muted" style="margin-bottom:10px">Salidas de caja registradas</p>
+            <div class="list-row"><span>Flete de flores</span><span class="mono">$250.00</span></div>
+            <div class="list-row"><span>Insumos de envoltura</span><span class="mono">$120.00</span></div>
+            <div class="list-row"><span>Agua y hielo</span><span class="mono">$50.00</span></div>
+            <div class="summary-row total"><span>Total gastos</span><span class="mono">$420.00</span></div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Gasto registrado (demo)')">Registrar gasto</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <h3>Reportes del dueño</h3>
+              <p class="muted">Visión de rentabilidad, no solo de caja</p>
+            </div>
+            <span class="badge b-sage">Margen actual 52.3%</span>
+          </div>
+          <div class="report-grid">
+            <div class="report-btn" onclick="showToast('Reporte: margen por producto (demo)')"><svg class="icon"><use href="#i-chart"/></svg>Margen por producto</div>
+            <div class="report-btn" onclick="showToast('Reporte: ventas por día y ocasión (demo)')"><svg class="icon"><use href="#i-grid"/></svg>Ventas por día/ocasión</div>
+            <div class="report-btn" onclick="showToast('Reporte: ticket promedio (demo)')"><svg class="icon"><use href="#i-cart"/></svg>Ticket promedio</div>
+            <div class="report-btn" onclick="showToast('Reporte: merma (demo)')"><svg class="icon"><use href="#i-leaf"/></svg>Merma y producto más rentable</div>
+            <div class="report-btn" onclick="showToast('Reporte: cumplimiento de entregas (demo)')"><svg class="icon"><use href="#i-truck"/></svg>Cumplimiento de entregas</div>
+            <div class="report-btn" onclick="showToast('Reporte: margen por canal (demo)')"><svg class="icon"><use href="#i-heart"/></svg>Margen por canal</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODALES ===================== -->
+<div class="modal" id="branchModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Agregar sucursal</h3><button class="icon-btn" style="box-shadow:none" data-close="branchModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>Nombre de la sucursal</label><input id="branchName" placeholder="Ej. Sucursal Norte"></div>
+    <div class="field"><label>Dirección</label><input id="branchAddr" placeholder="Calle, número, colonia, ciudad"></div>
+    <div class="field"><label>Tipo</label><select><option>Punto de venta</option><option>Almacén</option><option>Producción</option></select></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="branchModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="addBranch()">Agregar sucursal</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="payModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Pago mixto</h3><button class="icon-btn" style="box-shadow:none" data-close="payModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="summary-row total" style="margin-bottom:14px"><span>Total a cobrar</span><span class="mono">$2,076.40</span></div>
+    <div class="field"><label>Efectivo</label><input value="$1,000.00"></div>
+    <div class="field"><label>Tarjeta</label><input value="$1,076.40"></div>
+    <div class="field"><label>Gift card</label><input value="$0.00"></div>
+    <div class="field"><label>Anticipo / lealtad</label><input value="$0.00"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="payModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('payModal');showToast('Pago mixto aplicado (demo)')">Aplicar pago</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="proofModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Prueba de entrega</h3><button class="icon-btn" style="box-shadow:none" data-close="proofModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">#PED-1042 · María F. López · Zona Norte</p>
+    <div class="field"><label>Foto de entrega</label><div class="ph sm"><svg class="icon"><use href="#i-camera"/></svg></div></div>
+    <div class="field"><label>Firma del cliente</label><canvas id="sigCanvas"></canvas></div>
+    <div class="field"><label>Comentario</label><textarea placeholder="Ej. Entregado en recepción del edificio"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="proofModal">Cancelar</button>
+      <button class="btn btn-secondary" onclick="clearSig()">Limpiar firma</button>
+      <button class="btn btn-primary" onclick="closeModal('proofModal');showToast('Entrega confirmada · foto y firma guardadas (demo)')">Confirmar entrega</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="failModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Entrega fallida</h3><button class="icon-btn" style="box-shadow:none" data-close="failModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">#PED-1035 · Ana Sofía Ramírez · Zona Sur</p>
+    <div class="field"><label>Motivo</label><select><option>Nadie en el domicilio</option><option>Dirección incorrecta</option><option>Cliente rechazó el pedido</option><option>Problema con el arreglo</option></select></div>
+    <div class="field"><label>Reprogramar para</label><input type="date" value="2026-12-02"></div>
+    <div class="field"><label>Nota</label><textarea placeholder="Detalle de la entrega fallida…"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="failModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('failModal');showToast('Entrega reportada como fallida y reprogramada (demo)')">Reportar fallida</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="receiveModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Recepción de mercancía</h3><button class="icon-btn" style="box-shadow:none" data-close="receiveModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">OC #OC-338 · Jardines MX</p>
+    <div class="field"><label>Rosa roja · pedido 200</label><input value="200 tallos"></div>
+    <div class="field"><label>Gypsophila · pedido 50</label><input value="50 tallos"></div>
+    <div class="field"><label>Vida útil (días)</label><input value="12"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="receiveModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('receiveModal');showToast('Mercancía recibida · lote creado (demo)')">Generar lote</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+const SCREEN_TITLES = {
+  1:'Dashboard del dueño', 2:'POS · Venta rápida', 3:'Arreglo y cotización',
+  4:'Inventario por lotes', 5:'Producción y pedidos', 6:'Checklist de armado',
+  7:'Entregas y rutas', 8:'CRM y recurrencia', 9:'Compras y proveedores', 10:'Finanzas y reportes'
+};
+const ROLE_LABEL = {dueno:'Dueño', cajero:'Cajero', florista:'Florista', repartidor:'Repartidor'};
+const ROLE_INITIALS = {dueno:'RM', cajero:'MF', florista:'AR', repartidor:'LM'};
+let currentRole = 'dueno';
+let currentScreen = 1;
+
+function navItems(){ return Array.from(document.querySelectorAll('.nav-item')); }
+
+function allowedScreens(role){
+  return navItems().filter(el => (el.dataset.roles || '').split(',').includes(role)).map(el => Number(el.dataset.goto));
+}
+
+function showScreen(n){
+  currentScreen = n;
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', Number(s.dataset.screen) === n));
+  navItems().forEach(el => el.classList.toggle('active', Number(el.dataset.goto) === n));
+  const title = document.getElementById('screenTitle');
+  if (title) title.textContent = SCREEN_TITLES[n] || '';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setRole(role, silent){
+  currentRole = role;
+  navItems().forEach(el => {
+    el.hidden = !(el.dataset.roles || '').split(',').includes(role);
+  });
+  const pill = document.getElementById('rolePill');
+  const avatar = document.getElementById('avatar');
+  if (pill) pill.textContent = ROLE_LABEL[role];
+  if (avatar) avatar.textContent = ROLE_INITIALS[role];
+  const allowed = allowedScreens(role);
+  if (!allowed.includes(currentScreen) && allowed.length) showScreen(allowed[0]);
+  if (!silent) showToast('Vista cambiada a ' + ROLE_LABEL[role] + ' (demo)');
+}
+
+function openModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  if (id === 'proofModal') requestAnimationFrame(resizeCanvas);
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+
+function showToast(msg){
+  const wrap = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; }, 3000);
+  setTimeout(() => t.remove(), 3400);
+}
+
+function addBranch(){
+  const name = (document.getElementById('branchName').value || '').trim() || 'Sucursal Nueva';
+  const sel = document.getElementById('branchSelect');
+  const opt = document.createElement('option');
+  opt.value = 'suc-' + Date.now();
+  opt.textContent = name;
+  sel.appendChild(opt);
+  sel.value = opt.value;
+  document.getElementById('branchName').value = '';
+  document.getElementById('branchAddr').value = '';
+  closeModal('branchModal');
+  showToast('Sucursal “' + name + '” agregada (demo)');
+}
+
+/* Signature pad */
+let sigCtx = null;
+function resizeCanvas(){
+  const canvas = document.getElementById('sigCanvas');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return;
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+  sigCtx = canvas.getContext('2d');
+  sigCtx.lineWidth = 2;
+  sigCtx.lineCap = 'round';
+  sigCtx.lineJoin = 'round';
+  sigCtx.strokeStyle = '#2E2E2E';
+}
+function clearSig(){
+  const canvas = document.getElementById('sigCanvas');
+  if (canvas && sigCtx) sigCtx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+/* Checklist */
+function updateChecklist(){
+  const checks = Array.from(document.querySelectorAll('#checklist input[type="checkbox"]'));
+  if (!checks.length) return;
+  const done = checks.filter(c => c.checked).length;
+  const pct = Math.round(done / checks.length * 100);
+  const bar = document.getElementById('chkBar');
+  const count = document.getElementById('chkCount');
+  const pctEl = document.getElementById('chkPct');
+  const btn = document.getElementById('markReady');
+  const badge = document.getElementById('chkBadge');
+  if (bar) bar.style.width = pct + '%';
+  if (count) count.textContent = done + '/' + checks.length;
+  if (pctEl) pctEl.textContent = pct + '%';
+  checks.forEach(c => c.closest('.check').classList.toggle('done', c.checked));
+  if (btn) btn.disabled = done < checks.length;
+  if (badge){
+    if (done === checks.length){ badge.textContent = 'Listo para entrega'; badge.className = 'badge b-green'; }
+    else { badge.textContent = 'En producción'; badge.className = 'badge b-sage'; }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* Navegación */
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', e => { e.preventDefault(); showScreen(Number(el.dataset.goto)); });
+  });
+
+  /* Rol */
+  const roleSelect = document.getElementById('roleSelect');
+  if (roleSelect) roleSelect.addEventListener('change', () => setRole(roleSelect.value));
+
+  /* Offline */
+  const offline = document.getElementById('offlineToggle');
+  if (offline) offline.addEventListener('change', () => {
+    document.body.classList.toggle('is-offline', offline.checked);
+    showToast(offline.checked ? 'Modo sin conexión activado · los cambios se guardan localmente' : 'Conexión restablecida · sincronizando cambios');
+  });
+
+  /* Sucursal */
+  const branch = document.getElementById('branchSelect');
+  if (branch) branch.addEventListener('change', () => {
+    if (branch.value === '__add'){ openModal('branchModal'); branch.selectedIndex = 0; }
+  });
+
+  /* Periodo */
+  const period = document.getElementById('periodSelect');
+  if (period) period.addEventListener('change', () => showToast('Periodo: ' + period.value + ' (demo)'));
+
+  /* Modales: cierre por backdrop y botones */
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+  });
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.addEventListener('click', () => closeModal(b.dataset.close));
+  });
+
+  /* Checklist */
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(c => c.addEventListener('change', updateChecklist));
+  updateChecklist();
+
+  /* Firma */
+  const canvas = document.getElementById('sigCanvas');
+  if (canvas){
+    let drawing = false;
+    canvas.addEventListener('pointerdown', e => {
+      if (!sigCtx) resizeCanvas();
+      if (!sigCtx) return;
+      drawing = true;
+      const r = canvas.getBoundingClientRect();
+      sigCtx.beginPath();
+      sigCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing || !sigCtx) return;
+      const r = canvas.getBoundingClientRect();
+      sigCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      sigCtx.stroke();
+    });
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+    canvas.addEventListener('pointerleave', () => { drawing = false; });
+  }
+  window.addEventListener('resize', () => { if (document.getElementById('proofModal').classList.contains('open')) resizeCanvas(); });
+
+  /* Estado inicial (permite deep-link: ?role=cajero&screen=2) */
+  const params = new URLSearchParams(location.search);
+  const roleParam = ROLE_LABEL[params.get('role')] ? params.get('role') : 'dueno';
+  const roleSelectInit = document.getElementById('roleSelect');
+  if (roleSelectInit) roleSelectInit.value = roleParam;
+  setRole(roleParam, true);
+  const screenParam = Number(params.get('screen'));
+  const allowedInit = allowedScreens(roleParam);
+  const targetScreen = SCREEN_TITLES[screenParam] && allowedInit.includes(screenParam)
+    ? screenParam
+    : (allowedInit.includes(1) ? 1 : allowedInit[0]);
+  showScreen(targetScreen);
+  if (params.get('offline') === '1'){
+    const off = document.getElementById('offlineToggle');
+    if (off){ off.checked = true; document.body.classList.add('is-offline'); }
+  }
+  if (params.get('modal')) openModal(params.get('modal'));
+});
+</script>
+</body>
+</html>
