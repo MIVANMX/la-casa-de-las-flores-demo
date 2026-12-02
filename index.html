@@ -6,22 +6,25 @@
 <title>La Casa de las Flores · Propuesta de software</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
-  --cream:#FAF7F2; --white:#FFFFFF; --sage:#6B8F71; --sage-dark:#5A7A5F;
-  --rose:#D98CA6; --amber:#E9A23B; --red:#C0453F; --green:#3E8E5A; --ink:#2E2E2E;
+  --cream:#FBF8F3; --white:#FFFFFF; --sage:#6B8F71; --sage-dark:#55725C;
+  --forest:#3E5644; --rose:#C97F96; --amber:#D99A3E; --red:#B84A44; --green:#3E8E5A; --ink:#2E2E2E;
+  --ink-70:rgba(46,46,46,.7); --ink-60:rgba(46,46,46,.6); --ink-50:rgba(46,46,46,.5);
+  --line:rgba(62,86,68,.12);
   --sage-10:rgba(107,143,113,.10); --sage-12:rgba(107,143,113,.12);
-  --rose-12:rgba(217,140,166,.12); --amber-15:rgba(233,162,59,.15); --red-12:rgba(192,69,63,.12);
-  --shadow:0 4px 12px rgba(46,46,46,.06); --radius:12px;
+  --rose-12:rgba(201,127,150,.14); --amber-15:rgba(217,154,62,.16); --red-12:rgba(184,74,68,.12);
+  --shadow:0 6px 20px rgba(46,46,46,.05); --radius:12px;
+  --font-serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
 html,body{margin:0;padding:0}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-weight:600;letter-spacing:.02em;margin:0}
-h1{font-size:26px}
-h2{font-size:20px}
-h3{font-size:16px}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:500;letter-spacing:.01em;margin:0;color:var(--forest)}
+h1{font-size:30px;line-height:1.12}
+h2{font-size:22px}
+h3{font-size:17px}
 p{margin:0}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit}
@@ -33,7 +36,7 @@ button{font-family:inherit}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--sage-10);display:grid;place-items:center;color:var(--sage);flex:0 0 auto}
 .brand-mark .icon{width:22px;height:22px}
-.brand-name{font-weight:600;font-size:14px;letter-spacing:.02em;line-height:1.15}
+.brand-name{font-family:var(--font-serif);font-weight:500;font-size:15px;letter-spacing:.01em;line-height:1.15;color:var(--forest)}
 .brand-sub{font-size:11px;color:rgba(46,46,46,.55);margin-top:2px}
 .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(46,46,46,.45);padding:14px 12px 6px}
 .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:rgba(46,46,46,.7);font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid transparent;transition:background .2s ease,color .2s ease}
@@ -105,7 +108,7 @@ body.is-offline .needs-net{opacity:.45;pointer-events:none}
 /* KPI */
 .kpi{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px}
 .kpi .label{font-size:12px;color:rgba(46,46,46,.55);font-weight:500;letter-spacing:.02em}
-.kpi .value{font-size:26px;font-weight:600;letter-spacing:.01em;margin:6px 0 4px}
+.kpi .value{font-family:var(--font-serif);font-size:28px;font-weight:500;letter-spacing:0;margin:6px 0 4px;color:var(--forest)}
 .kpi .foot{font-size:12px;color:rgba(46,46,46,.55)}
 .trend{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
 .trend.up{color:var(--green);background:rgba(62,142,90,.12)}
@@ -276,6 +279,48 @@ td .strong{font-weight:500}
 .legend li{display:flex;align-items:center;gap:8px;color:rgba(46,46,46,.7)}
 .legend .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
 
+/* Dashboard editorial */
+.overline{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-weight:600;margin-bottom:6px}
+.hero{display:grid;grid-template-columns:1.25fr .85fr;background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-height:252px}
+.hero-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.hero-amount{font-family:var(--font-serif);font-size:52px;line-height:1;color:var(--forest);font-weight:500;letter-spacing:-.01em;margin:6px 0 8px}
+.hero-delta{font-size:13px;color:var(--ink-60);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.delta-up{color:var(--green);font-weight:600;background:rgba(62,142,90,.12);padding:3px 9px;border-radius:999px;font-size:12px}
+.hero-meta{display:flex;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.hero-meta>div{flex:1;display:flex;flex-direction:column;gap:3px;padding-right:16px}
+.hero-meta>div+div{border-left:1px solid var(--line);padding-left:18px}
+.meta-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-50)}
+.meta-value{font-family:var(--font-serif);font-size:22px;color:var(--forest);font-weight:500}
+.hero-photo{position:relative;min-height:252px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-caption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.93);backdrop-filter:blur(4px);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;color:var(--forest)}
+.dash-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:stretch}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg span{font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;color:var(--ink-60);cursor:pointer}
+.seg span.on{background:var(--white);color:var(--forest);box-shadow:0 1px 3px rgba(46,46,46,.08)}
+.bar.today{background:linear-gradient(180deg,#4E6B55,#3E5644)}
+.mix{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.mix-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mix-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin:9px 0 10px}
+.mix-bar span{display:block;height:100%}
+.mix-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--ink-60)}
+.mix-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.pulse{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.pulse-row{display:flex;flex-direction:column;gap:6px}
+.pulse-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.pulse-top span{color:var(--ink-60)}
+.pulse-top strong{font-family:var(--font-serif);font-size:18px;font-weight:500;color:var(--forest)}
+.pulse-bar{height:6px;border-radius:999px;background:rgba(62,86,68,.1);overflow:hidden}
+.pulse-bar span{display:block;height:100%;border-radius:999px}
+.pulse-note{font-size:11px;color:var(--ink-50)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--ink-70);white-space:nowrap}
+.status .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.dot-sage{background:var(--sage)}.dot-amber{background:var(--amber)}.dot-red{background:var(--red)}.dot-forest{background:var(--forest)}
+.photo-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.photo-card img{width:100%;flex:1;min-height:190px;object-fit:cover;display:block}
+.pc-body{flex:0 0 auto;padding:16px 18px 18px}
+
 /* Modal */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(46,46,46,.35)}
 .modal.open{display:flex}
@@ -314,6 +359,13 @@ td .strong{font-weight:500}
   .delivery-grid,.crm-grid{grid-template-columns:1fr}
   .report-grid{grid-template-columns:repeat(2,1fr)}
   .step-line{display:none}
+  .dash-grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-photo{order:-1;min-height:210px}
+  .hero-body{padding:24px 22px}
+  .hero-amount{font-size:38px}
+  .hero-meta{flex-wrap:wrap;gap:14px}
+  .hero-meta>div{padding:0;border:none}
 }
 @media(max-width:560px){
   .product-grid{grid-template-columns:1fr}
@@ -321,10 +373,22 @@ td .strong{font-weight:500}
   .report-grid{grid-template-columns:1fr}
   .branch-select,.period-select{min-width:0;flex:1}
   .role-pill{display:none}
+  h1{font-size:26px}
+  .hero-amount{font-size:34px}
+  .hero-meta>div{flex:1 1 40%}
 }
 </style>
 </head>
 <body>
+
+<!-- Fotografías de demostración: Pexels (licencia gratuita, uso comercial permitido).
+  hero-rosas.jpg  · https://www.pexels.com/photo/bouquet-of-red-roses-in-close-up-view-1393437
+  ramo-eterno.jpg · https://www.pexels.com/photo/red-roses-in-bouquet-17352948
+  caja-rosas.jpg  · https://www.pexels.com/photo/a-bouquet-of-red-roses-11166470
+  tulipanes.jpg   · https://www.pexels.com/photo/a-bouquet-of-tulips-6633969
+  orquidea.jpg    · https://www.pexels.com/photo/orchid-plant-in-pot-12069513
+  arreglo-dia.jpg · https://www.pexels.com/photo/red-rose-bouquet-on-brown-wooden-table-6764324
+-->
 
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 6.5 10.5 5 8.7 5.6 7 6.2 7 8.8 9 9.9"/><path d="M14.5 12c3 0 4.5-1.5 3.9-3.3-.6-1.7-3.2-1.7-4.3.3"/><path d="M12 14.5c0 3 1.5 4.5 3.3 3.9 1.7-.6 1.7-3.2-.3-4.3"/><path d="M9.5 12c-3 0-4.5 1.5-3.9 3.3.6 1.7 3.2 1.7 4.3-.3"/></symbol>
@@ -422,11 +486,11 @@ td .strong{font-weight:500}
       <section class="screen active" id="s1" data-screen="1">
         <div class="page-head">
           <div>
-            <h1>Dashboard del dueño</h1>
-            <p class="sub">La Casa de las Flores · Matriz Tamazula · Hoy, 1 de diciembre</p>
+            <p class="overline">Matriz Tamazula · martes 1 de diciembre</p>
+            <h1>Buenos días, Rosa</h1>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Exportación PDF generada (demo)')">Exportar PDF</button>
+            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Exportación PDF generada (demo)')">Exportar</button>
             <button class="btn btn-primary btn-sm" onclick="showToast('Reporte del día generado (demo)')">Generar reporte</button>
           </div>
         </div>
@@ -437,73 +501,122 @@ td .strong{font-weight:500}
           <button class="btn btn-sm btn-secondary" data-goto="4">Ver inventario</button>
         </div>
 
-        <div class="kpi-grid section-gap">
-          <div class="kpi"><div class="label">Ventas hoy</div><div class="value">$18,450</div><div class="foot"><span class="trend up">+12%</span> vs. ayer</div></div>
-          <div class="kpi"><div class="label">Ticket promedio</div><div class="value">$742</div><div class="foot"><span class="trend up">+4%</span> vs. ayer</div></div>
-          <div class="kpi"><div class="label">Margen bruto</div><div class="value">52.3%</div><div class="foot">Meta 50% · <span class="trend up">+2.3 pts</span></div></div>
-          <div class="kpi"><div class="label">Merma del día</div><div class="value">$680</div><div class="foot"><span class="trend down">3.2%</span> de la venta</div></div>
-          <div class="kpi"><div class="label">Cumplimiento entregas</div><div class="value">96%</div><div class="foot">24 de 25 entregadas</div></div>
-          <div class="kpi"><div class="label">Pedidos en producción</div><div class="value">12</div><div class="foot">Capacidad 18/25 (72%)</div></div>
-        </div>
-
-        <div class="grid grid-2 section-gap">
-          <div class="card">
-            <h3>Ventas por día</h3>
-            <p class="muted">Últimos 7 días · MXN</p>
-            <div class="bars">
-              <div class="bar-col"><span class="v">12.4k</span><div class="bar" style="height:42%"></div><span class="d">Lun</span></div>
-              <div class="bar-col"><span class="v">15.1k</span><div class="bar" style="height:55%"></div><span class="d">Mar</span></div>
-              <div class="bar-col"><span class="v">13.8k</span><div class="bar" style="height:48%"></div><span class="d">Mié</span></div>
-              <div class="bar-col"><span class="v">19.2k</span><div class="bar" style="height:70%"></div><span class="d">Jue</span></div>
-              <div class="bar-col"><span class="v">17.0k</span><div class="bar" style="height:62%"></div><span class="d">Vie</span></div>
-              <div class="bar-col"><span class="v">23.5k</span><div class="bar" style="height:85%"></div><span class="d">Sáb</span></div>
-              <div class="bar-col"><span class="v">18.4k</span><div class="bar" style="height:66%"></div><span class="d">Dom</span></div>
+        <div class="hero section-gap">
+          <div class="hero-body">
+            <p class="overline">Vendido hoy</p>
+            <div class="hero-amount">$18,437.50</div>
+            <div class="hero-delta"><span class="delta-up">+9.4%</span> vs. ayer · 23 pedidos cobrados</div>
+            <div class="hero-meta">
+              <div><span class="meta-label">Ticket promedio</span><span class="meta-value">$739.80</span></div>
+              <div><span class="meta-label">Margen bruto</span><span class="meta-value">51.7%</span></div>
+              <div><span class="meta-label">En producción</span><span class="meta-value">12</span></div>
             </div>
           </div>
+          <div class="hero-photo">
+            <img src="assets/hero-rosas.jpg" alt="Ramo de rosas rojas de La Casa de las Flores">
+            <div class="hero-caption">Ramo Eterno · 24 rosas</div>
+          </div>
+        </div>
+
+        <div class="dash-grid section-gap">
           <div class="card">
-            <h3>Ventas por ocasión</h3>
-            <p class="muted">Distribución del mes</p>
-            <div class="donut-wrap">
-              <div class="donut" style="background:conic-gradient(#6B8F71 0 34%, #D98CA6 34% 56%, #E9A23B 56% 74%, #8FB39A 74% 86%, #D9C7B8 86% 100%)">
-                <div class="center">$182k<br><span style="font-weight:400;font-size:11px;color:rgba(46,46,46,.55)">del mes</span></div>
+            <div class="card-head">
+              <div>
+                <h3>Ventas de la semana</h3>
+                <p class="muted">Lunes 25 nov — domingo 1 dic · MXN</p>
               </div>
-              <ul class="legend">
-                <li><span class="sw" style="background:#6B8F71"></span>Amor y amistad · 34%</li>
-                <li><span class="sw" style="background:#D98CA6"></span>Cumpleaños · 22%</li>
-                <li><span class="sw" style="background:#E9A23B"></span>Condolencias · 18%</li>
-                <li><span class="sw" style="background:#8FB39A"></span>Bodas · 12%</li>
-                <li><span class="sw" style="background:#D9C7B8"></span>Otros · 14%</li>
-              </ul>
+              <div class="seg"><span>Día</span><span class="on">Semana</span><span>Mes</span></div>
             </div>
+            <div class="bars">
+              <div class="bar-col"><span class="v">13.3k</span><div class="bar" style="height:56%"></div><span class="d">Lun</span></div>
+              <div class="bar-col"><span class="v">15.9k</span><div class="bar" style="height:68%"></div><span class="d">Mar</span></div>
+              <div class="bar-col"><span class="v">14.6k</span><div class="bar" style="height:62%"></div><span class="d">Mié</span></div>
+              <div class="bar-col"><span class="v">19.3k</span><div class="bar" style="height:82%"></div><span class="d">Jue</span></div>
+              <div class="bar-col"><span class="v">17.0k</span><div class="bar" style="height:72%"></div><span class="d">Vie</span></div>
+              <div class="bar-col"><span class="v">23.5k</span><div class="bar" style="height:100%"></div><span class="d">Sáb</span></div>
+              <div class="bar-col"><span class="v">18.4k</span><div class="bar today" style="height:78%"></div><span class="d">Dom</span></div>
+            </div>
+            <div class="mix">
+              <div class="mix-top"><span class="meta-label">Por ocasión este mes</span><span class="muted" style="font-size:12px">$182,640</span></div>
+              <div class="mix-bar">
+                <span style="width:34%;background:#6B8F71"></span>
+                <span style="width:22%;background:#C97F96"></span>
+                <span style="width:18%;background:#D99A3E"></span>
+                <span style="width:12%;background:#8FB39A"></span>
+                <span style="width:14%;background:#D9C7B8"></span>
+              </div>
+              <div class="mix-legend">
+                <span><i style="background:#6B8F71"></i>Amor 34%</span>
+                <span><i style="background:#C97F96"></i>Cumpleaños 22%</span>
+                <span><i style="background:#D99A3E"></i>Condolencias 18%</span>
+                <span><i style="background:#8FB39A"></i>Bodas 12%</span>
+                <span><i style="background:#D9C7B8"></i>Otros 14%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Pulso del negocio</h3>
+            <p class="muted">Indicadores de hoy</p>
+            <div class="pulse">
+              <div class="pulse-row">
+                <div class="pulse-top"><span>Merma del día</span><strong>$612.40</strong></div>
+                <div class="pulse-bar"><span style="width:31%;background:var(--amber)"></span></div>
+                <span class="pulse-note">3.1% de la venta · 8 tallos dados de baja</span>
+              </div>
+              <div class="pulse-row">
+                <div class="pulse-top"><span>Cumplimiento de entregas</span><strong>92%</strong></div>
+                <div class="pulse-bar"><span style="width:92%;background:var(--sage)"></span></div>
+                <span class="pulse-note">23 de 25 entregadas · 1 fallida · 1 en ruta</span>
+              </div>
+              <div class="pulse-row">
+                <div class="pulse-top"><span>Capacidad del día</span><strong>72%</strong></div>
+                <div class="pulse-bar"><span style="width:72%;background:var(--forest)"></span></div>
+                <span class="pulse-note">18 de 25 pedidos · quedan 7 cupos</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:16px" data-goto="5">Abrir producción</button>
           </div>
         </div>
 
-        <div class="grid grid-2">
+        <div class="dash-grid" style="align-items:start">
           <div class="card">
-            <h3>Productos más rentables</h3>
-            <p class="muted" style="margin-bottom:8px">Margen por arreglo</p>
+            <div class="card-head" style="margin-bottom:6px">
+              <div>
+                <h3>Pedidos de hoy</h3>
+                <p class="muted">Seguimiento hasta la entrega</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="5">Ver pipeline</button>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Producto</th><th class="right">Ventas</th><th class="right">Margen</th></tr></thead>
+                <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th class="right">Total</th><th>Estado</th></tr></thead>
                 <tbody>
-                  <tr><td class="strong">Ramo Eterno · 24 rosas</td><td class="right mono">$42,500</td><td class="right"><span class="badge b-green">58%</span></td></tr>
-                  <tr><td class="strong">Caja de Rosas Premium</td><td class="right mono">$33,800</td><td class="right"><span class="badge b-green">55%</span></td></tr>
-                  <tr><td class="strong">Orquídea en maceta</td><td class="right mono">$21,600</td><td class="right"><span class="badge b-sage">49%</span></td></tr>
-                  <tr><td class="strong">Tulipanes Holanda</td><td class="right mono">$15,200</td><td class="right"><span class="badge b-amber">38%</span></td></tr>
+                  <tr><td class="strong mono">#PED-1042</td><td>María Fernanda López</td><td>15:00–18:00</td><td class="right mono">$1,867.60</td><td><span class="status"><span class="dot dot-sage"></span>En producción</span></td></tr>
+                  <tr><td class="strong mono">#PED-1039</td><td>Roberto Díaz</td><td>16:00–18:00</td><td class="right mono">$1,240.00</td><td><span class="status"><span class="dot dot-amber"></span>En ruta</span></td></tr>
+                  <tr><td class="strong mono">#PED-1035</td><td>Ana Sofía Ramírez</td><td>17:00–19:00</td><td class="right mono">$980.40</td><td><span class="status"><span class="dot dot-red"></span>Entrega fallida</span></td></tr>
+                  <tr><td class="strong mono">#PED-1044</td><td>Corporativo Jardines</td><td>17:30</td><td class="right mono">$3,450.00</td><td><span class="status"><span class="dot dot-forest"></span>Confirmado</span></td></tr>
                 </tbody>
               </table>
             </div>
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+              <span class="status"><span class="dot dot-sage"></span>23 entregadas</span>
+              <span class="status"><span class="dot dot-amber"></span>1 en ruta</span>
+              <span class="status"><span class="dot dot-red"></span>1 fallida</span>
+              <span class="muted" style="font-size:12px;margin-left:auto">Actualizado 10:42 a.m.</span>
+            </div>
           </div>
-          <div class="card">
-            <h3>Entregas del día</h3>
-            <p class="muted" style="margin-bottom:10px">25 programadas · 24 completadas</p>
-            <div class="list-row"><span><span class="badge b-green">Entregada</span> #PED-1042 · María F. López</span><span class="mono">15:40</span></div>
-            <div class="list-row"><span><span class="badge b-green">Entregada</span> #PED-1039 · Roberto Díaz</span><span class="mono">16:10</span></div>
-            <div class="list-row"><span><span class="badge b-red">Fallida</span> #PED-1035 · Ana Sofía Ramírez</span><span class="mono">17:05</span></div>
-            <div class="list-row"><span><span class="badge b-sage">En ruta</span> #PED-1044 · Corporativo Jardines</span><span class="mono">17:30</span></div>
-            <div style="display:flex;gap:8px;margin-top:14px">
-              <button class="btn btn-secondary btn-sm" data-goto="7">Ver entregas</button>
-              <button class="btn btn-ghost btn-sm" onclick="showToast('Reporte de entregas exportado (demo)')">Exportar</button>
+
+          <div class="card photo-card">
+            <img src="assets/arreglo-dia.jpg" alt="Florista preparando un arreglo">
+            <div class="pc-body">
+              <p class="overline">Arreglo del día</p>
+              <h3 style="margin-bottom:4px">Ramo Primaveral</h3>
+              <p class="muted" style="margin-bottom:12px">Tulipán y follaje de temporada · $890.00</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span class="status"><span class="dot dot-sage"></span>12 vendidos hoy</span>
+                <button class="btn btn-secondary btn-sm" data-goto="2">Vender</button>
+              </div>
             </div>
           </div>
         </div>
