@@ -611,6 +611,144 @@ td .strong{font-weight:500}
 .stage-history li{padding:5px 0;border-top:1px solid rgba(46,46,46,.06)}
 .stage-history li:first-child{border-top:none}
 #toasts{z-index:300}
+
+/* ===== Mobile shell ===== */
+.mobile-topbar,.mobile-nav,.pos-mobile-cart-btn,.pos-sheet-backdrop,.pos-sheet-close,.mobile-stage-tabs{display:none}
+.mt-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mt-name{font-family:var(--font-serif);font-size:14px;line-height:1.15;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-title{font-size:11px;color:var(--ink-50);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.mobile-more-links{display:grid;gap:6px}
+.mobile-more-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--cream);font-size:14px;font-weight:500;color:var(--ink-70)}
+.mobile-more-link .icon{color:var(--sage);width:18px;height:18px}
+.mobile-more-link[hidden]{display:none}
+.mobile-demo{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.mobile-demo .demo-row{font-size:13px}
+
+/* ===== POS cash register ===== */
+body.pos-mode{overflow:hidden}
+body.pos-mode #toasts{top:78px;bottom:auto;right:16px;left:auto}
+body.pos-mode .sidebar,body.pos-mode .topbar,body.pos-mode .mobile-topbar,body.pos-mode .mobile-nav{display:none!important}
+body.pos-mode .app,body.pos-mode .main{height:100dvh;min-height:0;overflow:hidden}
+body.pos-mode .content{padding:0!important;max-width:none!important;height:100dvh;overflow:hidden}
+body.pos-mode #s2.active{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.pos-app{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--cream)}
+.pos-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--white);border-bottom:1px solid var(--line)}
+.pos-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.pos-brand .brand-name{font-size:15px}
+.pos-header-sub{font-size:11.5px;color:var(--ink-50);margin-top:1px}
+.pos-header-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pos-cash-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-60);background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.pos-cash-status .dot-lg{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.pos-cash-status strong{color:var(--forest);font-weight:600}
+.pos-cash-status .meta{color:var(--ink-50);font-size:11px}
+.pos-cash-status.closed{border-color:rgba(184,74,68,.28);background:rgba(184,74,68,.04)}
+.pos-offline-note{display:none}
+body.is-offline .pos-offline-note{display:block}
+.pos-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;padding:14px;overflow:hidden}
+.pos-catalog-panel,.pos-ticket-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pos-catalog-panel{padding:14px}
+.pos-catalog-panel .pos-search{margin-bottom:10px}
+.pos-catalog-panel .pos-tools{margin-bottom:10px}
+.pos-catalog-panel .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.pos-catalog-panel .chip{flex:0 0 auto}
+.pos-catalog-panel .pos-grid-products{flex:1;min-height:0;overflow-y:auto;align-content:start;padding-right:2px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.pos-ticket-panel{position:relative}
+.pos-ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 16px 8px}
+.pos-ticket-head h3{font-size:17px}
+.pos-ticket-head .muted{font-size:11px}
+.pos-ticket-actions{display:flex;gap:6px}
+.pos-ticket-panel .pos-lines{flex:1;min-height:90px;max-height:none;overflow-y:auto;padding:4px 16px}
+.pos-ticket-panel .pos-totals{padding:8px 16px 10px}
+.pos-ticket-panel .pos-totals .row{font-size:12.5px;padding:3px 0}
+.pos-ticket-panel .pos-total-amount{font-size:26px}
+.pos-ticket-panel .pos-pay{padding:8px 16px 12px}
+.pos-ticket-panel .pay-methods{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;margin-bottom:8px;scrollbar-width:none}
+.pos-ticket-panel .pay-methods::-webkit-scrollbar{display:none}
+.pos-catalog-panel .chips{scrollbar-width:none}
+.pos-catalog-panel .chips::-webkit-scrollbar{display:none}
+.mobile-stage-tabs{scrollbar-width:none}
+.mobile-stage-tabs::-webkit-scrollbar{display:none}
+.tabs{scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.pos-ticket-panel .pay-methods button{flex:0 0 auto;font-size:11px;padding:6px 9px}
+.pos-ticket-panel .pay-box{padding:10px;margin-bottom:8px}
+.pos-ticket-panel .pay-box input{height:36px;font-size:15px}
+.pos-ticket-panel .quick-cash{margin-top:6px}
+.pos-ticket-panel .quick-cash button{font-size:11px;padding:4px 8px}
+.pos-ticket-panel .pay-change strong{font-size:18px}
+.pos-ticket-panel .btn-cobrar{padding:12px;font-size:16px}
+.line-menu-btn{width:30px;height:30px;border-radius:8px;border:none;background:var(--cream);color:var(--ink-60);font-size:18px;line-height:1;cursor:pointer;font-family:inherit;flex:0 0 auto}
+.line-menu-btn:hover{background:var(--sage-10);color:var(--sage)}
+.pos-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pos-menu-grid .btn{justify-content:flex-start;padding:11px 13px;font-size:13px}
+.pos-menu-grid .btn .icon{width:16px;height:16px}
+.pos-caja-info{background:var(--cream);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink-60);margin-bottom:12px;line-height:1.5}
+.pos-sheet-backdrop.show{display:block;position:fixed;inset:0;background:rgba(46,46,46,.35);z-index:120}
+
+@media(max-width:900px){
+  .sidebar,.topbar{display:none!important}
+  .mobile-topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;background:rgba(250,247,242,.97);backdrop-filter:blur(8px);padding:10px 14px;border-bottom:1px solid var(--line)}
+  .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--white);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(46,46,46,.06)}
+  .mobile-nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border:none;background:none;font-family:inherit;font-size:10px;font-weight:500;color:var(--ink-50);cursor:pointer;border-radius:10px}
+  .mobile-nav-item .icon{width:19px;height:19px}
+  .mobile-nav-item.active{color:var(--sage);background:var(--sage-10)}
+  .mobile-nav-item[hidden]{display:none!important}
+  .content{padding:16px 14px calc(88px + env(safe-area-inset-bottom))!important;max-width:none!important}
+  body.pos-mode .content{padding:0!important}
+  input,select,textarea{font-size:16px}
+  .btn{padding:11px 18px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .tab{flex:0 0 auto}
+  #toasts{left:14px;right:14px;bottom:calc(82px + env(safe-area-inset-bottom))}
+  #toasts .toast{max-width:none}
+  body.pos-mode #toasts{top:152px;bottom:auto}
+  .banner{flex-wrap:wrap}
+  .banner .grow{flex:1 1 100%}
+  .banner .btn{margin-left:auto}
+  .pos-header{padding:8px 10px;gap:8px}
+  .pos-brand .brand-name{font-size:13px}
+  .pos-header-sub{font-size:10.5px}
+  .pos-header-actions{margin-left:0;flex:1 1 100%;justify-content:flex-end}
+  .pos-cash-status{order:4;flex:1 1 100%;padding:6px 10px}
+  .pos-body{grid-template-columns:1fr;padding:10px;gap:10px}
+  .pos-catalog-panel{height:100%}
+  .pos-catalog-panel .pos-grid-products{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:90px}
+  .pos-ticket-panel{position:fixed;left:0;right:0;bottom:0;z-index:130;max-height:88dvh;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -10px 40px rgba(46,46,46,.2)}
+  .pos-ticket-panel.open{transform:translateY(0)}
+  .pos-ticket-panel .pos-pay{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .pos-ticket-panel .pos-sheet-close{display:grid}
+  .pos-mobile-cart-btn{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:125;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border:none;border-radius:14px;background:var(--forest);color:#fff;font-family:inherit;font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(46,46,46,.25);cursor:pointer}
+  .pos-mobile-cart-btn .total{font-family:var(--font-serif);font-size:19px;font-weight:500}
+  body.pos-cart-open .pos-mobile-cart-btn{display:none}
+  .pos-grid-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pos-menu-grid{grid-template-columns:1fr}
+  .mobile-more-card{max-width:520px}
+  .detail-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:900px){
+  .responsive-table{min-width:0!important;font-size:13px}
+  .responsive-table thead{display:none}
+  .responsive-table,.responsive-table tbody,.responsive-table tr,.responsive-table td{display:block;width:100%}
+  .responsive-table tr{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:12px 14px;box-shadow:var(--shadow)}
+  .responsive-table td{border:none;padding:6px 0;display:block;text-align:left;white-space:normal;border-top:1px solid rgba(46,46,46,.05)}
+  .responsive-table tr td:first-child{border-top:none;padding-top:0}
+  .responsive-table td::before{content:attr(data-label);display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-50);font-weight:600;margin-bottom:1px}
+  .responsive-table td[data-label=""]::before{display:none}
+  .responsive-table td[data-label=""]{text-align:right;border-top:none;padding-top:2px}
+  .responsive-table .cell-truncate,.responsive-table .cell-truncate-sm{max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
+  .mobile-stage-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:10px}
+  .mstage-tab{white-space:nowrap;border:1px solid var(--line);background:var(--white);color:var(--ink-60);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer}
+  .mstage-tab.active{background:var(--forest);border-color:var(--forest);color:#fff}
+  .mstage-tab span{opacity:.75;margin-left:4px}
+  .kanban{display:block;overflow:visible}
+  .kanban .kcol{display:none}
+  .kanban.mstage-cotizado .kcol[data-stage="cotizado"],.kanban.mstage-confirmado .kcol[data-stage="confirmado"],.kanban.mstage-en_produccion .kcol[data-stage="en_produccion"],.kanban.mstage-listo .kcol[data-stage="listo"],.kanban.mstage-entregado .kcol[data-stage="entregado"]{display:block}
+  .modal{padding:0;align-items:flex-end}
+  .modal-card{max-width:none;width:100%;max-height:92dvh;border-radius:16px 16px 0 0;padding:20px}
+  .modal-actions{position:sticky;bottom:0;background:var(--white);padding-top:12px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -681,6 +819,19 @@ td .strong{font-weight:500}
   </aside>
 
   <div class="main">
+    <header class="mobile-topbar">
+      <div class="mt-brand">
+        <div class="brand-mark"><svg class="icon"><use href="#i-flower"/></svg></div>
+        <div>
+          <div class="mt-name">La Casa de las Flores</div>
+          <div class="mt-title" id="mobileScreenTitle">Dashboard del dueño</div>
+        </div>
+      </div>
+      <div class="mt-actions">
+        <span class="role-pill" id="mobileRolePill">Dueño</span>
+        <div class="avatar" id="mobileAvatar" title="Jorge Novoa">JN</div>
+      </div>
+    </header>
     <header class="topbar">
       <div class="crumb">La Casa de las Flores · <strong id="screenTitle">Dashboard del dueño</strong></div>
       <div class="spacer"></div>
@@ -827,7 +978,7 @@ td .strong{font-weight:500}
             <button class="btn btn-ghost btn-sm" data-goto="5">Ver pipeline</button>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="responsive-table">
               <thead><tr><th>Pedido</th><th>Cliente</th><th>Hora</th><th class="right">Total</th><th>Estado</th></tr></thead>
               <tbody id="dashOrdersBody">
                 <tr><td colspan="5" class="muted">Cargando pedidos…</td></tr>
@@ -840,89 +991,89 @@ td .strong{font-weight:500}
         </div>
       </section>
 
-      <!-- ===================== 2. POS ===================== -->
-      <section class="screen" id="s2" data-screen="2">
-        <div class="page-head">
-          <div>
-            <h1>Punto de venta</h1>
-            <p class="sub" id="posShiftLine">Caja cerrada · abre la caja para cobrar</p>
-          </div>
-        </div>
-
-        <div class="pos-subbar">
-          <button class="btn btn-secondary btn-sm" onclick="posOpenOrders()">Pedidos abiertos <span id="posOpenCount">0</span></button>
-          <button class="btn btn-secondary btn-sm" onclick="posOpenHistory()">Historial</button>
-          <button class="btn btn-secondary btn-sm" onclick="openLayoutEditor()">Editar pantalla</button>
-          <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Catálogo</button>
-          <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo</button>
-        </div>
-
-        <div id="posCashBar" class="pos-cashbar"></div>
-
-        <div class="pos-wrap">
-          <div class="card pos-catalog">
-            <div class="pos-search">
-              <svg class="icon"><use href="#i-search"/></svg>
-              <input id="posSearch" placeholder="Buscar producto, flor o extra…" oninput="posRenderProducts()">
-            </div>
-            <div class="pos-tools">
-              <div class="chips" id="posCats" style="margin-bottom:0"></div>
-              <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="openModal('customItemModal')">+ Concepto libre</button>
-            </div>
-            <div class="pos-grid-products" id="posProducts"></div>
-          </div>
-
-          <div class="card pos-ticket">
-            <div class="pos-ticket-head">
+            <!-- ===================== 2. POS ===================== -->
+      <section class="screen pos-screen" id="s2" data-screen="2">
+        <div class="pos-app">
+          <header class="pos-header">
+            <div class="pos-brand">
+              <div class="brand-mark"><svg class="icon"><use href="#i-flower"/></svg></div>
               <div>
-                <h3>Ticket</h3>
-                <p class="muted" id="posItemCount">0 artículos</p>
-                <p class="muted" id="posEditingNote" style="color:var(--rose);font-size:11px"></p>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-                <button class="btn btn-ghost btn-sm" onclick="posDiscountOrder()">Descuento</button>
-                <button class="btn btn-ghost btn-sm" onclick="posSaveOpenOrder()">Guardar</button>
-                <button class="btn btn-ghost btn-sm" onclick="posClear()">Vaciar</button>
+                <div class="brand-name">La Casa de las Flores</div>
+                <div class="pos-header-sub" id="posShiftLine">Caja cerrada</div>
               </div>
             </div>
-            <div class="pos-customer">
-              <div>
-                <span class="lbl">Cliente</span>
-                <span class="nm" id="posCustomerName">María Fernanda López</span>
-              </div>
-              <select id="posCustomer" onchange="posCustomerChange()"></select>
+            <div id="posCashBar" class="pos-cash-status"></div>
+            <div class="pos-header-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openModal('posMenuModal')">Menú POS</button>
+              <button class="btn btn-secondary btn-sm" onclick="posOpenCajaMenu()">Caja</button>
+              <button class="btn btn-ghost btn-sm" onclick="posExit()">Salir</button>
             </div>
-            <div class="pos-lines" id="posCart"></div>
-            <div class="pos-totals">
-              <div class="row"><span>Subtotal</span><span class="mono" id="posSubtotal">$0.00</span></div>
-              <div class="row"><span id="posDiscountLabel">Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
-              <div class="row" id="posOrderDiscountRow" style="display:none"><span>Desc. pedido</span><span class="mono" id="posOrderDiscount">-$0.00</span></div>
-              <div class="row"><span>IVA (16%)</span><span class="mono" id="posIva">$0.00</span></div>
-              <div class="iva-toggle"><span>Cobrar IVA</span><label class="switch"><input type="checkbox" id="posIvaToggle" checked onchange="posToggleIva()"><span class="track"><span class="thumb"></span></span></label></div>
-              <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="posTotal">$0.00</span></div>
-              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-                <button class="btn btn-ghost btn-sm" onclick="posDiscountOrder()">Descuento al pedido</button>
-                <button class="btn btn-ghost btn-sm" id="posClearOrderDiscount" style="display:none" onclick="posClearOrderDiscount()">Quitar descuento</button>
+          </header>
+
+          <div class="pos-body">
+            <section class="pos-catalog-panel">
+              <div class="pos-search">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input id="posSearch" placeholder="Buscar producto, flor o extra…" oninput="posRenderProducts()">
               </div>
-            </div>
-            <div class="pos-pay">
-              <p class="pay-label">Método de pago</p>
-              <div class="pay-methods" id="posMethods">
-                <button class="on" data-method="efectivo" onclick="posMethod('efectivo')">Efectivo</button>
-                <button data-method="tarjeta" onclick="posMethod('tarjeta')">Tarjeta</button>
-                <button data-method="transferencia" onclick="posMethod('transferencia')">Transferencia</button>
-                <button data-method="gift" onclick="posMethod('gift')">Gift card</button>
-                <button data-method="mixto" onclick="posMethod('mixto')">Mixto</button>
+              <div class="pos-tools">
+                <div class="chips" id="posCats"></div>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="openModal('customItemModal')">+ Concepto libre</button>
               </div>
-              <div id="posPayArea"></div>
-              <button class="btn btn-primary btn-cobrar" id="posCobrar" onclick="posCharge()">Cobrar $0.00</button>
-              <p class="muted">En modo offline la venta se guarda y se sincroniza al reconectar.</p>
-            </div>
+              <div class="pos-grid-products" id="posProducts"></div>
+            </section>
+
+            <aside class="pos-ticket-panel" id="posTicketPanel">
+              <div class="pos-ticket-head">
+                <div>
+                  <h3>Ticket</h3>
+                  <p class="muted" id="posItemCount">0 artículos</p>
+                  <p class="muted" id="posEditingNote" style="color:var(--rose);font-size:11px"></p>
+                </div>
+                <div class="pos-ticket-actions">
+                  <button class="icon-btn pos-sheet-close" onclick="posCloseCartSheet()" title="Cerrar ticket"><svg class="icon"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+              <div class="pos-customer">
+                <div>
+                  <span class="lbl">Cliente</span>
+                  <span class="nm" id="posCustomerName">María Fernanda López</span>
+                </div>
+                <select id="posCustomer" onchange="posCustomerChange()"></select>
+              </div>
+              <div class="pos-lines" id="posCart"></div>
+              <div class="pos-totals">
+                <div class="row"><span>Subtotal</span><span class="mono" id="posSubtotal">$0.00</span></div>
+                <div class="row"><span id="posDiscountLabel">Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
+                <div class="row" id="posOrderDiscountRow" style="display:none"><span>Desc. pedido</span><span class="mono" id="posOrderDiscount">-$0.00</span></div>
+                <div class="row"><span>IVA (16%)</span><span class="mono" id="posIva">$0.00</span></div>
+                <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="posTotal">$0.00</span></div>
+              </div>
+              <div class="pos-pay">
+                <p class="pay-label">Método de pago</p>
+                <div class="pay-methods" id="posMethods">
+                  <button class="on" data-method="efectivo" onclick="posMethod('efectivo')">Efectivo</button>
+                  <button data-method="tarjeta" onclick="posMethod('tarjeta')">Tarjeta</button>
+                  <button data-method="transferencia" onclick="posMethod('transferencia')">Transferencia</button>
+                  <button data-method="gift" onclick="posMethod('gift')">Gift card</button>
+                  <button data-method="mixto" onclick="posMethod('mixto')">Mixto</button>
+                </div>
+                <div id="posPayArea"></div>
+                <button class="btn btn-primary btn-cobrar" id="posCobrar" onclick="posCharge()">Cobrar $0.00</button>
+                <p class="muted pos-offline-note">En modo offline la venta se guarda y se sincroniza al reconectar.</p>
+              </div>
+            </aside>
           </div>
+
+          <button class="pos-mobile-cart-btn" id="posMobileCartBtn" onclick="posOpenCartSheet()">
+            <span>Ver ticket</span>
+            <span class="total">$0.00</span>
+          </button>
         </div>
+        <div class="pos-sheet-backdrop" id="posSheetBackdrop" onclick="posCloseCartSheet()"></div>
       </section>
 
-      <!-- ===================== 3. COTIZACIÓN ===================== -->
+<!-- ===================== 3. COTIZACIÓN ===================== -->
       <section class="screen" id="s3" data-screen="3">
         <div class="page-head">
           <div>
@@ -1044,7 +1195,7 @@ td .strong{font-weight:500}
               <label class="check-inline"><input type="checkbox" id="invLowFilter" onchange="invFilterChange()"> Solo stock bajo</label>
             </div>
             <div class="table-wrap">
-              <table class="table-inventory">
+              <table class="table-inventory responsive-table">
                 <thead><tr><th>Artículo</th><th>Categoría</th><th class="right">Precio / costo</th><th class="right">Mín</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Estado</th><th></th></tr></thead>
                 <tbody id="invTableBody"></tbody>
               </table>
@@ -1084,7 +1235,7 @@ td .strong{font-weight:500}
               </select>
             </div>
             <div class="table-wrap">
-              <table class="table-lots">
+              <table class="table-lots responsive-table">
                 <thead><tr><th>Lote / artículo</th><th>Ingreso → caduca</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th class="right">Costo</th><th>Proveedor</th><th>Estado</th><th></th></tr></thead>
                 <tbody id="lotTableBody"></tbody>
               </table>
@@ -1125,7 +1276,7 @@ td .strong{font-weight:500}
               <div><h3>Registro de mermas</h3><p class="muted">Cada baja descuenta stock y guarda su costo</p></div>
               <button class="btn btn-primary btn-sm" onclick="openWasteModal()">Registrar merma</button>
             </div>
-            <div class="table-wrap"><table class="table-medium"><thead><tr><th>Fecha</th><th>Artículo</th><th>Lote</th><th class="right">Cantidad</th><th class="right">Costo</th><th>Motivo</th><th>Nota</th></tr></thead><tbody id="wasteTableBody"></tbody></table></div>
+            <div class="table-wrap"><table class="table-medium responsive-table"><thead><tr><th>Fecha</th><th>Artículo</th><th>Lote</th><th class="right">Cantidad</th><th class="right">Costo</th><th>Motivo</th><th>Nota</th></tr></thead><tbody id="wasteTableBody"></tbody></table></div>
           </div>
         </div>
 
@@ -1138,7 +1289,7 @@ td .strong{font-weight:500}
           </div>
           <div class="card">
             <h3>Historial de conteos</h3>
-            <div class="table-wrap"><table class="table-medium"><thead><tr><th>Fecha</th><th>Usuario</th><th class="right">Líneas</th><th class="right">Diferencias</th><th class="right">Costo ajuste</th><th>Nota</th></tr></thead><tbody id="countTableBody"></tbody></table></div>
+            <div class="table-wrap"><table class="table-medium responsive-table"><thead><tr><th>Fecha</th><th>Usuario</th><th class="right">Líneas</th><th class="right">Diferencias</th><th class="right">Costo ajuste</th><th>Nota</th></tr></thead><tbody id="countTableBody"></tbody></table></div>
           </div>
         </div>
       </section>
@@ -1163,6 +1314,7 @@ td .strong{font-weight:500}
           </select>
         </div>
 
+        <div class="mobile-stage-tabs" id="mobileStageTabs"></div>
         <div class="kanban" id="pipelineBoard"></div>
       </section>
 
@@ -1192,7 +1344,7 @@ td .strong{font-weight:500}
 
         <div class="card">
           <div class="table-wrap">
-            <table class="table-deliveries">
+            <table class="table-deliveries responsive-table">
               <thead><tr><th>Pedido</th><th>Cliente / teléfono</th><th>Envío</th><th>Entrega</th><th>Repartidor</th><th>Estado</th><th class="right">Total</th><th></th></tr></thead>
               <tbody id="deliveryTableBody"></tbody>
             </table>
@@ -1218,7 +1370,7 @@ td .strong{font-weight:500}
 
         <div class="card">
           <div class="table-wrap">
-            <table class="table-customers">
+            <table class="table-customers responsive-table">
               <thead><tr><th>Cliente</th><th>Contacto</th><th>Dirección</th><th class="right">Pedidos</th><th>Notas</th><th></th></tr></thead>
               <tbody id="customersTableBody"></tbody>
             </table>
@@ -1250,7 +1402,7 @@ td .strong{font-weight:500}
           </div>
           <div class="card">
             <div class="table-wrap">
-              <table class="table-purchases">
+              <table class="table-purchases responsive-table">
                 <thead><tr><th>Fecha</th><th>Folio</th><th>Proveedor</th><th>Artículos</th><th class="right">Total</th><th>Estado</th><th></th></tr></thead>
                 <tbody id="purchasesTableBody"></tbody>
               </table>
@@ -1264,7 +1416,7 @@ td .strong{font-weight:500}
           </div>
           <div class="card">
             <div class="table-wrap">
-              <table class="table-suppliers">
+              <table class="table-suppliers responsive-table">
                 <thead><tr><th>Proveedor / contacto</th><th>Teléfono</th><th>Email</th><th>Dirección</th><th>Notas</th><th></th></tr></thead>
                 <tbody id="suppliersTableBody"></tbody>
               </table>
@@ -1304,6 +1456,14 @@ td .strong{font-weight:500}
     </main>
   </div>
 </div>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a class="mobile-nav-item active" data-goto="1" data-roles="dueno"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+  <a class="mobile-nav-item" data-goto="2" data-roles="cajero,dueno"><svg class="icon"><use href="#i-cart"/></svg><span>POS</span></a>
+  <a class="mobile-nav-item" data-goto="5" data-roles="dueno,florista"><svg class="icon"><use href="#i-columns"/></svg><span>Producción</span></a>
+  <a class="mobile-nav-item" data-goto="8" data-roles="dueno,cajero"><svg class="icon"><use href="#i-heart"/></svg><span>Clientes</span></a>
+  <button class="mobile-nav-item" id="mobileMoreBtn" onclick="openMobileMore()"><svg class="icon"><use href="#i-grid"/></svg><span>Más</span></button>
+</nav>
 
 <!-- ===================== MODALES ===================== -->
 <div class="modal" id="branchModal">
@@ -1742,6 +1902,71 @@ td .strong{font-weight:500}
   </div>
 </div>
 
+<div class="modal" id="mobileMoreModal">
+  <div class="modal-card mobile-more-card">
+    <div class="modal-head"><h3>Más módulos</h3><button class="icon-btn" style="box-shadow:none" data-close="mobileMoreModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="mobile-more-links">
+      <a class="mobile-more-link" data-goto="3" data-roles="cajero,dueno"><svg class="icon"><use href="#i-flower"/></svg>Arreglo y cotización</a>
+      <a class="mobile-more-link" data-goto="4" data-roles="dueno,florista"><svg class="icon"><use href="#i-leaf"/></svg>Inventario y catálogo</a>
+      <a class="mobile-more-link" data-goto="7" data-roles="dueno,repartidor"><svg class="icon"><use href="#i-truck"/></svg>Entregas</a>
+      <a class="mobile-more-link" data-goto="9" data-roles="dueno"><svg class="icon"><use href="#i-bag"/></svg>Compras y proveedores</a>
+      <a class="mobile-more-link" data-goto="10" data-roles="dueno,cajero"><svg class="icon"><use href="#i-chart"/></svg>Finanzas y reportes</a>
+    </div>
+    <div class="mobile-demo">
+      <div class="demo-row">
+        <span>Rol demo</span>
+        <select id="mobileRoleSelect">
+          <option value="dueno">Dueño</option>
+          <option value="cajero">Cajero</option>
+          <option value="florista">Florista</option>
+          <option value="repartidor">Repartidor</option>
+        </select>
+      </div>
+      <div class="demo-row">
+        <span>Sin conexión</span>
+        <label class="switch"><input type="checkbox" id="mobileOffline"><span class="track"><span class="thumb"></span></span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="posMenuModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Menú POS</h3><button class="icon-btn" style="box-shadow:none" data-close="posMenuModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="pos-menu-grid">
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');posOpenOrders()"><svg class="icon"><use href="#i-cart"/></svg>Pedidos abiertos <span id="posOpenCount">0</span></button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');posOpenHistory()"><svg class="icon"><use href="#i-chart"/></svg>Historial</button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');posSaveOpenOrder()"><svg class="icon"><use href="#i-box"/></svg>Guardar pedido</button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');posDiscountOrder()"><svg class="icon"><use href="#i-alert"/></svg>Descuento</button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');openLayoutEditor()"><svg class="icon"><use href="#i-columns"/></svg>Editar pantalla</button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');showScreen(4)"><svg class="icon"><use href="#i-leaf"/></svg>Catálogo</button>
+      <button class="btn btn-ghost" onclick="closeModal('posMenuModal');showScreen(3)"><svg class="icon"><use href="#i-flower"/></svg>Arreglo</button>
+    </div>
+    <div class="iva-toggle" style="margin-top:12px"><span>Cobrar IVA</span><label class="switch"><input type="checkbox" id="posIvaToggle" checked onchange="posToggleIva()"><span class="track"><span class="thumb"></span></span></label></div>
+    <button class="btn btn-ghost btn-sm" id="posClearOrderDiscount" style="display:none" onclick="posClearOrderDiscount()">Quitar descuento del pedido</button>
+  </div>
+</div>
+
+<div class="modal" id="posCajaModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Caja</h3><button class="icon-btn" style="box-shadow:none" data-close="posCajaModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div id="posCajaInfo" class="pos-caja-info"></div>
+    <div class="pos-menu-grid">
+      <button class="btn btn-ghost" onclick="closeModal('posCajaModal');openCashCount()"><svg class="icon"><use href="#i-check-square"/></svg>Conteo</button>
+      <button class="btn btn-ghost" onclick="closeModal('posCajaModal');openCashMovement()"><svg class="icon"><use href="#i-box"/></svg>Movimiento</button>
+      <button class="btn btn-ghost" onclick="closeModal('posCajaModal');openCloseShift()"><svg class="icon"><use href="#i-chart"/></svg>Cerrar turno</button>
+      <button class="btn btn-ghost" id="posCajaOpenBtn" onclick="closeModal('posCajaModal');openShiftGate()" style="display:none"><svg class="icon"><use href="#i-check"/></svg>Abrir caja</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="posLineMenuModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="posLineMenuTitle">Artículo</h3><button class="icon-btn" style="box-shadow:none" data-close="posLineMenuModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="pos-menu-grid" id="posLineMenuActions"></div>
+  </div>
+</div>
+
 <div id="toasts"></div>
 
 <script>
@@ -1767,6 +1992,15 @@ function showScreen(n){
   navItems().forEach(el => el.classList.toggle('active', Number(el.dataset.goto) === n));
   const title = document.getElementById('screenTitle');
   if (title) title.textContent = SCREEN_TITLES[n] || '';
+  const mobileTitle = document.getElementById('mobileScreenTitle');
+  if (mobileTitle) mobileTitle.textContent = SCREEN_TITLES[n] || '';
+  document.querySelectorAll('.mobile-nav-item[data-goto]').forEach(el => el.classList.toggle('active', Number(el.dataset.goto) === n));
+  const moreBtn = document.getElementById('mobileMoreBtn');
+  if (moreBtn) moreBtn.classList.toggle('active', [1,2,5,8].indexOf(n) === -1);
+  document.body.classList.toggle('pos-mode', n === 2);
+  const moreModal = document.getElementById('mobileMoreModal');
+  if (moreModal) moreModal.classList.remove('open');
+  if (typeof posCloseCartSheet === 'function') posCloseCartSheet();
   window.scrollTo({top:0, behavior:'smooth'});
   if (n !== 2){
     const gate = document.getElementById('shiftGateModal');
@@ -1786,6 +2020,15 @@ function setRole(role, silent){
   const avatar = document.getElementById('avatar');
   if (pill) pill.textContent = ROLE_LABEL[role];
   if (avatar) avatar.textContent = ROLE_INITIALS[role];
+  const mobilePill = document.getElementById('mobileRolePill');
+  const mobileAvatar = document.getElementById('mobileAvatar');
+  if (mobilePill) mobilePill.textContent = ROLE_LABEL[role];
+  if (mobileAvatar) mobileAvatar.textContent = ROLE_INITIALS[role];
+  const mobileRole = document.getElementById('mobileRoleSelect');
+  if (mobileRole) mobileRole.value = role;
+  document.querySelectorAll('.mobile-nav-item[data-roles], .mobile-more-link[data-roles]').forEach(function(el){
+    el.hidden = !(el.dataset.roles || '').split(',').includes(role);
+  });
   const allowed = allowedScreens(role);
   if (!allowed.includes(currentScreen) && allowed.length) showScreen(allowed[0]);
   if (typeof posRender === 'function') posRender();
@@ -1903,6 +2146,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const offline = document.getElementById('offlineToggle');
   if (offline) offline.addEventListener('change', () => {
     document.body.classList.toggle('is-offline', offline.checked);
+    const mobileOff = document.getElementById('mobileOffline');
+    if (mobileOff) mobileOff.checked = offline.checked;
     showToast(offline.checked ? 'Modo sin conexión activado · los cambios se guardan localmente' : 'Conexión restablecida · sincronizando cambios');
   });
 
@@ -2690,15 +2935,15 @@ function invRender(){
     const availableText = isService ? '—' : available;
     const extra = isRecipe ? 'Materiales: ' + invRecipeFor(it).length : (it.perishable ? 'Perecedero · vida ' + (it.shelfLifeDays || 0) + ' d' : '');
     rows.push('<tr>'
-      + '<td><div class="strong cell-truncate" title="' + lcfAttr(it.name) + '">' + lcfAttr(it.name) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr((it.sku || '') + ' ' + (extra || it.desc || '')) + '">' + lcfAttr((it.sku ? it.sku + ' · ' : '') + (extra || it.desc || '')) + '</div></td>'
-      + '<td class="cell-nowrap">' + lcfAttr(it.category) + '</td>'
-      + '<td class="right mono cell-nowrap" title="Precio / costo">' + invMoney(it.price) + ' / ' + invMoney(it.cost) + '</td>'
-      + '<td class="right mono cell-nowrap">' + (isService ? '—' : (Number(it.minStock) || 0)) + '</td>'
-      + '<td class="right mono cell-nowrap"' + (isRecipe ? ' title="Se arma con los materiales disponibles"' : '') + '>' + stockText + '</td>'
-      + '<td class="right mono cell-nowrap">' + reservedText + '</td>'
-      + '<td class="right mono cell-nowrap ' + (low ? 'lot-low' : '') + '">' + availableText + '</td>'
-      + '<td class="cell-nowrap"><span class="badge ' + status.cls + '">' + status.label + '</span></td>'
-      + '<td><div class="inv-actions">'
+      + '<td data-label="Artículo"><div class="strong cell-truncate" title="' + lcfAttr(it.name) + '">' + lcfAttr(it.name) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr((it.sku || '') + ' ' + (extra || it.desc || '')) + '">' + lcfAttr((it.sku ? it.sku + ' · ' : '') + (extra || it.desc || '')) + '</div></td>'
+      + '<td data-label="Categoría" class="cell-nowrap">' + lcfAttr(it.category) + '</td>'
+      + '<td data-label="Precio / costo" class="right mono cell-nowrap" title="Precio / costo">' + invMoney(it.price) + ' / ' + invMoney(it.cost) + '</td>'
+      + '<td data-label="Mín" class="right mono cell-nowrap">' + (isService ? '—' : (Number(it.minStock) || 0)) + '</td>'
+      + '<td data-label="Stock" class="right mono cell-nowrap"' + (isRecipe ? ' title="Se arma con los materiales disponibles"' : '') + '>' + stockText + '</td>'
+      + '<td data-label="Reservado" class="right mono cell-nowrap">' + reservedText + '</td>'
+      + '<td data-label="Disponible" class="right mono cell-nowrap ' + (low ? 'lot-low' : '') + '">' + availableText + '</td>'
+      + '<td data-label="Estado" class="cell-nowrap"><span class="badge ' + status.cls + '">' + status.label + '</span></td>'
+      + '<td data-label=""><div class="inv-actions">'
       + '<button class="icon-mini" onclick="invEdit(\'' + it.id + '\')" title="Editar"><svg class="icon"><use href="#i-edit"></use></svg></button>'
       + (it.trackLots ? '<button class="icon-mini" onclick="openLotModal(null,\'' + it.id + '\')" title="Nuevo lote"><svg class="icon"><use href="#i-plus"></use></svg></button>' : '')
       + (!isRecipe && !isService ? '<button class="icon-mini" onclick="openWasteModal(\'' + it.id + '\')" title="Merma"><svg class="icon"><use href="#i-alert"></use></svg></button>' : '')
@@ -2910,15 +3155,15 @@ function lotRender(){
     if (statusFilter && st.key !== statusFilter) return;
     if (q && ((l.code || '') + ' ' + it.name).toLowerCase().indexOf(q) === -1) return;
     rows.push('<tr>'
-      + '<td><div class="strong mono cell-nowrap" style="font-size:12px">' + lcfAttr(l.code) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(it.name) + '">' + lcfAttr(it.name) + '</div></td>'
-      + '<td class="cell-nowrap">' + invDate(l.receivedAt) + ' → ' + invDate(l.expiresAt) + '</td>'
-      + '<td class="right mono cell-nowrap">' + l.qtyRemaining + '</td>'
-      + '<td class="right mono cell-nowrap">' + reserved + '</td>'
-      + '<td class="right mono cell-nowrap">' + available + '</td>'
-      + '<td class="right mono cell-nowrap">' + invMoney(l.unitCost) + '</td>'
-      + '<td><span class="cell-truncate-sm" title="' + lcfAttr(l.supplier || '') + '">' + lcfAttr(l.supplier || '—') + '</span></td>'
-      + '<td class="cell-nowrap"><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
-      + '<td><div class="inv-actions">'
+      + '<td data-label="Lote / artículo"><div class="strong mono cell-nowrap" style="font-size:12px">' + lcfAttr(l.code) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(it.name) + '">' + lcfAttr(it.name) + '</div></td>'
+      + '<td data-label="Ingreso → caduca" class="cell-nowrap">' + invDate(l.receivedAt) + ' → ' + invDate(l.expiresAt) + '</td>'
+      + '<td data-label="Stock" class="right mono cell-nowrap">' + l.qtyRemaining + '</td>'
+      + '<td data-label="Reservado" class="right mono cell-nowrap">' + reserved + '</td>'
+      + '<td data-label="Disponible" class="right mono cell-nowrap">' + available + '</td>'
+      + '<td data-label="Costo" class="right mono cell-nowrap">' + invMoney(l.unitCost) + '</td>'
+      + '<td data-label="Proveedor"><span class="cell-truncate-sm" title="' + lcfAttr(l.supplier || '') + '">' + lcfAttr(l.supplier || '—') + '</span></td>'
+      + '<td data-label="Estado" class="cell-nowrap"><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
+      + '<td data-label=""><div class="inv-actions">'
       + '<button class="icon-mini" onclick="openWasteModal(\'' + it.id + '\',\'' + l.id + '\')" title="Merma"><svg class="icon"><use href="#i-alert"></use></svg></button>'
       + '<button class="icon-mini" onclick="openLotMoves(\'' + l.id + '\')" title="Movimientos"><svg class="icon"><use href="#i-columns"></use></svg></button>'
       + '</div></td>'
@@ -3030,9 +3275,9 @@ function wasteRender(){
   body.innerHTML = rows.length ? rows.map(function(m){
     const it = invItem(m.itemId);
     const lot = m.lotId ? LOTS.find(function(l){ return l.id === m.lotId; }) : null;
-    return '<tr><td class="cell-nowrap">' + finDate(m.at) + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(it ? it.name : m.itemId) + '">' + lcfAttr(it ? it.name : m.itemId) + '</span></td><td class="mono cell-nowrap" style="font-size:12px">' + (lot ? lot.code : '—') + '</td>'
-      + '<td class="right mono cell-nowrap">' + Math.abs(Number(m.qty) || 0) + '</td><td class="right mono cell-nowrap">' + invMoney(m.totalCost) + '</td>'
-      + '<td class="cell-nowrap">' + (m.reason || '—') + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(m.note || '') + '">' + (m.note || '—') + '</span></td></tr>';
+    return '<tr><td data-label="Fecha" class="cell-nowrap">' + finDate(m.at) + '</td><td data-label="Artículo"><span class="cell-truncate-sm" title="' + lcfAttr(it ? it.name : m.itemId) + '">' + lcfAttr(it ? it.name : m.itemId) + '</span></td><td data-label="Lote" class="mono cell-nowrap" style="font-size:12px">' + (lot ? lot.code : '—') + '</td>'
+      + '<td data-label="Cantidad" class="right mono cell-nowrap">' + Math.abs(Number(m.qty) || 0) + '</td><td data-label="Costo" class="right mono cell-nowrap">' + invMoney(m.totalCost) + '</td>'
+      + '<td data-label="Motivo" class="cell-nowrap">' + (m.reason || '—') + '</td><td data-label="Nota"><span class="cell-truncate-sm" title="' + lcfAttr(m.note || '') + '">' + (m.note || '—') + '</span></td></tr>';
   }).join('') : '<tr><td colspan="7" class="muted">Sin mermas registradas.</td></tr>';
 }
 function openWasteModal(itemId, lotId){
@@ -3274,8 +3519,8 @@ function countRender(){
       const it = invItem(l.itemId);
       return s + Math.abs(Number(l.difference) || 0) * (it ? Number(it.cost) || 0 : 0);
     }, 0);
-    return '<tr><td class="cell-nowrap">' + finDate(c.at) + '</td><td class="cell-nowrap">' + (c.user || '—') + '</td><td class="right mono cell-nowrap">' + (c.lines || []).length + '</td>'
-      + '<td class="right mono cell-nowrap">' + diffs + '</td><td class="right mono cell-nowrap">' + invMoney(cost) + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(c.notes || '') + '">' + (c.notes || '—') + '</span></td></tr>';
+    return '<tr><td data-label="Fecha" class="cell-nowrap">' + finDate(c.at) + '</td><td data-label="Usuario" class="cell-nowrap">' + (c.user || '—') + '</td><td data-label="Líneas" class="right mono cell-nowrap">' + (c.lines || []).length + '</td>'
+      + '<td data-label="Diferencias" class="right mono cell-nowrap">' + diffs + '</td><td data-label="Costo ajuste" class="right mono cell-nowrap">' + invMoney(cost) + '</td><td data-label="Nota"><span class="cell-truncate-sm" title="' + lcfAttr(c.notes || '') + '">' + (c.notes || '—') + '</span></td></tr>';
   }).join('') : '<tr><td colspan="6" class="muted">Sin conteos registrados.</td></tr>';
 }
 
@@ -3728,12 +3973,6 @@ function posRender(){
     cartEl.innerHTML = '<div class="cart-empty">Agrega productos para comenzar</div>';
   } else {
     cartEl.innerHTML = posState.cart.map(function(l){
-      const canEditPrice = (typeof currentRole !== 'undefined' && currentRole === 'dueno');
-      const editBtn = canEditPrice
-        ? '<button class="price-edit" onclick="posEditPrice(\'' + l.key + '\')" title="Editar precio"><svg class="icon"><use href="#i-edit"></use></svg></button>'
-        : '';
-      const modBtn = l.custom ? '' : '<button class="cart-mod" onclick="posOpenModifiers(\'' + l.key + '\')">Modificar</button>';
-      const discBtn = '<button class="cart-mod" onclick="posDiscountLine(\'' + l.key + '\')">Desc.</button>';
       const mods = (l.modifiers || []).map(function(m){ return m.label; }).filter(Boolean);
       const disc = posLineDiscountAmount(l);
       const discTag = disc > 0 ? '<span class="disc-chip">-' + posMoney(disc) + '</span>' : '';
@@ -3741,11 +3980,11 @@ function posRender(){
         + '<div><div class="cl-name" title="' + lcfAttr(l.name) + '">' + lcfAttr(l.name) + discTag + '</div>'
         + '<div class="cl-meta">' + (l.desc || '') + (l.custom ? ' · libre' : '') + '</div>'
         + (mods.length ? '<div class="cl-mods">' + mods.join(' · ') + '</div>' : '')
-        + (l.note ? '<div class="cl-note">“' + l.note + '”</div>' : '')
+        + (l.note ? '<div class="cl-note">“' + lcfAttr(l.note) + '”</div>' : '')
         + '</div>'
         + '<div class="qty"><button onclick="posQty(\'' + l.key + '\',-1)">−</button><span>' + l.qty + '</span><button onclick="posQty(\'' + l.key + '\',1)">+</button></div>'
         + '<div class="cl-price"><span>' + posMoney(posLineNet(l)) + '</span></div>'
-        + '<div class="cart-tools">' + modBtn + discBtn + editBtn + '</div>'
+        + '<div class="cart-tools"><button class="line-menu-btn" title="Opciones del artículo" onclick="posOpenLineMenu(\'' + l.key + '\')">⋯</button></div>'
         + '</div>';
     }).join('');
   }
@@ -3772,6 +4011,10 @@ function posRender(){
   const btn = document.getElementById('posCobrar');
   btn.textContent = 'Cobrar ' + posMoney(t.total);
   btn.disabled = posState.cart.length === 0 || !lcfActiveShift();
+  const mobileBtn = document.getElementById('posMobileCartBtn');
+  if (mobileBtn){
+    mobileBtn.innerHTML = '<span>Ver ticket · ' + count + ' art.</span><span class="total">' + posMoney(t.total) + '</span>';
+  }
   const shiftLine = document.getElementById('posShiftLine');
   if (shiftLine){
     const sh = lcfActiveShift();
@@ -3788,23 +4031,16 @@ function posRenderCashBar(){
   if (!bar) return;
   const sh = lcfActiveShift();
   if (!sh){
-    bar.className = 'pos-cashbar closed';
-    bar.innerHTML = '<div class="cb-status"><span class="dot-lg" style="background:var(--red)"></span>'
-      + '<span><strong>Caja cerrada</strong><span class="meta">Abre la caja para poder vender</span></span></div>'
-      + '<div class="cb-actions"><button class="btn btn-primary btn-sm" onclick="openShiftGate()">Abrir caja</button></div>';
+    bar.className = 'pos-cash-status closed';
+    bar.innerHTML = '<span class="dot-lg" style="background:var(--red)"></span><strong>Caja cerrada</strong>'
+      + '<button class="btn btn-primary btn-sm" style="padding:5px 10px" onclick="openShiftGate()">Abrir caja</button>';
     return;
   }
   const expected = lcfShiftExpected(sh);
-  bar.className = 'pos-cashbar';
-  bar.innerHTML = '<div class="cb-status"><span class="dot-lg" style="background:var(--green)"></span>'
-    + '<span><strong>Caja abierta · ' + sh.id + '</strong><span class="meta">Cajero: ' + sh.cashier + '</span></span></div>'
-    + '<div class="cb-amounts"><span>Fondo <strong>' + posMoney(sh.openingFloat) + '</strong></span>'
-    + '<span>Efectivo esperado <strong>' + posMoney(expected) + '</strong></span></div>'
-    + '<div class="cb-actions">'
-    + '<button class="btn btn-secondary btn-sm" onclick="openCashCount()">Conteo</button>'
-    + '<button class="btn btn-secondary btn-sm" onclick="openCashMovement()">Movimiento</button>'
-    + '<button class="btn btn-ghost btn-sm" onclick="openCloseShift()">Cerrar turno</button>'
-    + '</div>';
+  bar.className = 'pos-cash-status';
+  bar.innerHTML = '<span class="dot-lg" style="background:var(--green)"></span>'
+    + '<strong>Caja ' + sh.id + '</strong>'
+    + '<span class="meta">Esperado ' + posMoney(expected) + '</span>';
 }
 
 function posToggleIva(){
@@ -4175,6 +4411,7 @@ function posCharge(){
   if (typeof pipelineRender === 'function') pipelineRender();
   if (typeof deliveryRender === 'function') deliveryRender();
   if (typeof dashRender === 'function') dashRender();
+  if (typeof posCloseCartSheet === 'function') posCloseCartSheet();
 }
 
 /* ===== Modificadores ===== */
@@ -4870,10 +5107,10 @@ function dashRender(){
     body.innerHTML = list.length ? list.map(function(o){
       const label = (typeof orderStageLabel === 'function' ? orderStageLabel(o.stage) : (o.stage || orderPaymentLabel(o)));
       const dot = o.stage === 'entregado' ? 'dot-forest' : (o.stage === 'listo' ? 'dot-sage' : (o.stage === 'cotizado' ? 'dot-amber' : 'dot-sage'));
-      return '<tr><td class="strong mono cell-nowrap">' + o.id + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(o.customer) + '">' + lcfAttr(o.customer) + '</span></td>'
-        + '<td class="mono cell-nowrap">' + new Date(o.createdAt).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</td>'
-        + '<td class="right mono cell-nowrap">' + posMoney(o.totals.total) + '</td>'
-        + '<td><span class="status"><span class="dot ' + dot + '"></span>' + label + '</span></td></tr>';
+      return '<tr><td data-label="Pedido" class="strong mono cell-nowrap">' + o.id + '</td><td data-label="Cliente"><span class="cell-truncate-sm" title="' + lcfAttr(o.customer) + '">' + lcfAttr(o.customer) + '</span></td>'
+        + '<td data-label="Hora" class="mono cell-nowrap">' + new Date(o.createdAt).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</td>'
+        + '<td data-label="Total" class="right mono cell-nowrap">' + posMoney(o.totals.total) + '</td>'
+        + '<td data-label="Estado"><span class="status"><span class="dot ' + dot + '"></span>' + label + '</span></td></tr>';
     }).join('') : '<tr><td colspan="5" class="muted">Sin pedidos cobrados hoy.</td></tr>';
     const foot = document.getElementById('dashOrdersFoot');
     if (foot){
@@ -4948,6 +5185,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 /* ===== Producción, entregas, clientes y compras v2 ===== */
 let pipelineDragging = false;
+let pipelineMobileStage = 'cotizado';
 let pipelineDragId = null;
 let deliveryFailOrderId = null;
 let customerEditingId = null;
@@ -5019,6 +5257,7 @@ function pipelineRender(){
   if (activeEl) activeEl.textContent = active + ' activos';
   const sub = document.getElementById('pipelineSub');
   if (sub) sub.textContent = ORDERS.filter(orderIsActive).length + ' pedidos registrados · ' + active + ' en proceso';
+  board.className = 'kanban mstage-' + pipelineMobileStage;
   board.innerHTML = ORDER_STAGES.map(function(st){
     const cards = list.filter(function(o){ return o.stage === st.key; });
     return '<div class="kcol" data-stage="' + st.key + '" ondragover="pipelineDragOver(event)" ondragleave="pipelineDragLeave(event)" ondrop="pipelineDrop(event,\'' + st.key + '\')">'
@@ -5026,6 +5265,17 @@ function pipelineRender(){
       + '<div class="kcol-body">' + (cards.length ? cards.map(pipelineCard).join('') : '<p class="muted" style="font-size:12px;padding:8px 0">Sin pedidos</p>') + '</div>'
       + '</div>';
   }).join('');
+  const tabs = document.getElementById('mobileStageTabs');
+  if (tabs){
+    tabs.innerHTML = ORDER_STAGES.map(function(st){
+      const count = list.filter(function(o){ return o.stage === st.key; }).length;
+      return '<button class="mstage-tab ' + (pipelineMobileStage === st.key ? 'active' : '') + '" onclick="pipelineMobileStageSet(\'' + st.key + '\')">' + st.label + '<span>' + count + '</span></button>';
+    }).join('');
+  }
+}
+function pipelineMobileStageSet(stage){
+  pipelineMobileStage = stage;
+  pipelineRender();
 }
 function pipelineDragStart(e, id){
   pipelineDragging = true; pipelineDragId = id;
@@ -5217,14 +5467,14 @@ function deliveryRender(){
       + (status !== 'entregado' ? '<button class="icon-mini" title="Fallido" onclick="openDeliveryFail(\'' + o.id + '\')"><svg class="icon"><use href="#i-x"></use></svg></button>' : '')
       + '<button class="icon-mini" title="Ver pedido" onclick="openOrderDetail(\'' + o.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button>'
       + '</div>';
-    return '<tr><td class="strong mono cell-nowrap" style="font-size:12px">' + o.id + (o.status === 'open' ? ' <span class="badge b-amber" style="font-size:9px">Por cobrar</span>' : '') + '</td>'
-      + '<td><div class="strong cell-truncate-sm" title="' + lcfAttr(o.customer) + '">' + lcfAttr(o.customer) + '</div><div class="muted cell-nowrap">' + lcfAttr(d.phone || '—') + '</div></td>'
-      + '<td><div class="cell-truncate" title="' + lcfAttr(d.address || '') + '">' + lcfAttr(d.address || '—') + '</div><div class="muted">' + lcfAttr(d.zone || '—') + '</div></td>'
-      + '<td class="cell-nowrap"><div>' + (d.date ? invDate(d.date) : '—') + '</div><div class="muted">' + lcfAttr(d.window || '—') + '</div></td>'
-      + '<td class="cell-nowrap">' + lcfAttr(d.driver || '—') + '</td>'
-      + '<td><span class="badge ' + (DELIVERY_CLS[status] || 'b-muted') + '">' + (DELIVERY_LABEL[status] || status) + '</span>'
+    return '<tr><td data-label="Pedido" class="strong mono cell-nowrap" style="font-size:12px">' + o.id + (o.status === 'open' ? ' <span class="badge b-amber" style="font-size:9px">Por cobrar</span>' : '') + '</td>'
+      + '<td data-label="Cliente"><div class="strong cell-truncate-sm" title="' + lcfAttr(o.customer) + '">' + lcfAttr(o.customer) + '</div><div class="muted cell-nowrap">' + lcfAttr(d.phone || '—') + '</div></td>'
+      + '<td data-label="Envío"><div class="cell-truncate" title="' + lcfAttr(d.address || '') + '">' + lcfAttr(d.address || '—') + '</div><div class="muted">' + lcfAttr(d.zone || '—') + '</div></td>'
+      + '<td data-label="Entrega" class="cell-nowrap"><div>' + (d.date ? invDate(d.date) : '—') + '</div><div class="muted">' + lcfAttr(d.window || '—') + '</div></td>'
+      + '<td data-label="Repartidor" class="cell-nowrap">' + lcfAttr(d.driver || '—') + '</td>'
+      + '<td data-label="Estado"><span class="badge ' + (DELIVERY_CLS[status] || 'b-muted') + '">' + (DELIVERY_LABEL[status] || status) + '</span>'
       + (d.failedReason ? '<div class="muted cell-truncate-sm" title="' + lcfAttr(d.failedReason) + '">' + lcfAttr(d.failedReason) + '</div>' : '') + '</td>'
-      + '<td class="right mono cell-nowrap">' + invMoney(o.totals.total) + '</td><td>' + actions + '</td></tr>';
+      + '<td data-label="Total" class="right mono cell-nowrap">' + invMoney(o.totals.total) + '</td><td data-label="">' + actions + '</td></tr>';
   }).join('') : '<tr><td colspan="8" class="muted">Sin entregas en esta vista.</td></tr>';
 }
 function setDeliveryStatus(id, status){
@@ -5281,12 +5531,12 @@ function customersRender(){
   });
   body.innerHTML = list.length ? list.map(function(c){
     const orders = ORDERS.filter(function(o){ return o.status !== 'cancelled' && (o.customerId === c.id || o.customer === c.name); }).length;
-    return '<tr><td><div class="strong cell-truncate-sm" title="' + lcfAttr(c.name) + '">' + lcfAttr(c.name) + '</div>'
+    return '<tr><td data-label="Cliente"><div class="strong cell-truncate-sm" title="' + lcfAttr(c.name) + '">' + lcfAttr(c.name) + '</div>'
       + '<span class="badge ' + (c.type === 'Empresa' ? 'b-sage' : 'b-muted') + '" style="margin-top:4px">' + lcfAttr(c.type || 'Particular') + '</span></td>'
-      + '<td><div class="cell-nowrap">' + lcfAttr(c.phone || '—') + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(c.email || '') + '">' + lcfAttr(c.email || '—') + '</div></td>'
-      + '<td><span class="cell-truncate" title="' + lcfAttr(c.address || '') + '">' + lcfAttr(c.address || '—') + '</span></td>'
-      + '<td class="right mono cell-nowrap">' + orders + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(c.notes || '') + '">' + lcfAttr(c.notes || '—') + '</span></td>'
-      + '<td><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openCustomerModal(\'' + c.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
+      + '<td data-label="Contacto"><div class="cell-nowrap">' + lcfAttr(c.phone || '—') + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(c.email || '') + '">' + lcfAttr(c.email || '—') + '</div></td>'
+      + '<td data-label="Dirección"><span class="cell-truncate" title="' + lcfAttr(c.address || '') + '">' + lcfAttr(c.address || '—') + '</span></td>'
+      + '<td data-label="Pedidos" class="right mono cell-nowrap">' + orders + '</td><td data-label="Notas"><span class="cell-truncate-sm" title="' + lcfAttr(c.notes || '') + '">' + lcfAttr(c.notes || '—') + '</span></td>'
+      + '<td data-label=""><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openCustomerModal(\'' + c.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
   }).join('') : '<tr><td colspan="6" class="muted">Sin clientes registrados.</td></tr>';
 }
 function openCustomerModal(id){
@@ -5398,10 +5648,10 @@ function purchasesRender(){
   body.innerHTML = list.length ? list.map(function(p){
     const st = purchaseStatusMeta(purchaseDisplayStatus(p));
     const items = (p.lines || []).slice(0,2).map(function(l){ return l.name + ' ×' + l.qty; }).join(', ') + ((p.lines || []).length > 2 ? ' +' + ((p.lines || []).length - 2) : '');
-    return '<tr><td class="cell-nowrap">' + invDate(p.date) + '</td><td class="strong mono cell-nowrap" style="font-size:12px">' + p.id + '</td><td><span class="cell-truncate-sm" title="' + lcfAttr(p.supplierName) + '">' + lcfAttr(p.supplierName) + '</span></td>'
-      + '<td class="muted cell-truncate-sm" title="' + lcfAttr(items) + '">' + lcfAttr(items) + '</td><td class="right mono cell-nowrap">' + invMoney(lcfPurchaseTotal(p)) + '</td>'
-      + '<td><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
-      + '<td><div class="inv-actions">'
+    return '<tr><td data-label="Fecha" class="cell-nowrap">' + invDate(p.date) + '</td><td data-label="Folio" class="strong mono cell-nowrap" style="font-size:12px">' + p.id + '</td><td data-label="Proveedor"><span class="cell-truncate-sm" title="' + lcfAttr(p.supplierName) + '">' + lcfAttr(p.supplierName) + '</span></td>'
+      + '<td data-label="Artículos" class="muted cell-truncate-sm" title="' + lcfAttr(items) + '">' + lcfAttr(items) + '</td><td data-label="Total" class="right mono cell-nowrap">' + invMoney(lcfPurchaseTotal(p)) + '</td>'
+      + '<td data-label="Estado"><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
+      + '<td data-label=""><div class="inv-actions">'
       + '<button class="icon-mini" title="Ver" onclick="openPurchaseDetail(\'' + p.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button>'
       + (!purchaseReceived(p) ? '<button class="icon-mini" title="Recibir" onclick="openReceiveModal(\'' + p.id + '\')"><svg class="icon"><use href="#i-box"></use></svg></button>' : '')
       + (!purchasePaid(p) ? '<button class="icon-mini" title="Registrar pago" onclick="payPurchase(\'' + p.id + '\')"><svg class="icon"><use href="#i-check"></use></svg></button>' : '')
@@ -5576,12 +5826,12 @@ function suppliersRender(){
     return (s.name + ' ' + (s.contact || '') + ' ' + (s.phone || '') + ' ' + (s.email || '')).toLowerCase().indexOf(q) !== -1;
   });
   body.innerHTML = list.length ? list.map(function(s){
-    return '<tr><td><div class="strong cell-truncate-sm" title="' + lcfAttr(s.name) + '">' + lcfAttr(s.name) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(s.contact || '') + '">' + lcfAttr(s.contact || '—') + '</div></td>'
-      + '<td class="cell-nowrap">' + lcfAttr(s.phone || '—') + '</td>'
-      + '<td><span class="cell-truncate" title="' + lcfAttr(s.email || '') + '">' + lcfAttr(s.email || '—') + '</span></td>'
-      + '<td><span class="cell-truncate" title="' + lcfAttr(s.address || '') + '">' + lcfAttr(s.address || '—') + '</span></td>'
-      + '<td><span class="cell-truncate-sm" title="' + lcfAttr(s.notes || '') + '">' + lcfAttr(s.notes || '—') + '</span></td>'
-      + '<td><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openSupplierModal(\'' + s.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
+    return '<tr><td data-label="Proveedor"><div class="strong cell-truncate-sm" title="' + lcfAttr(s.name) + '">' + lcfAttr(s.name) + '</div><div class="muted cell-truncate-sm" title="' + lcfAttr(s.contact || '') + '">' + lcfAttr(s.contact || '—') + '</div></td>'
+      + '<td data-label="Teléfono" class="cell-nowrap">' + lcfAttr(s.phone || '—') + '</td>'
+      + '<td data-label="Email"><span class="cell-truncate" title="' + lcfAttr(s.email || '') + '">' + lcfAttr(s.email || '—') + '</span></td>'
+      + '<td data-label="Dirección"><span class="cell-truncate" title="' + lcfAttr(s.address || '') + '">' + lcfAttr(s.address || '—') + '</span></td>'
+      + '<td data-label="Notas"><span class="cell-truncate-sm" title="' + lcfAttr(s.notes || '') + '">' + lcfAttr(s.notes || '—') + '</span></td>'
+      + '<td data-label=""><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openSupplierModal(\'' + s.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
   }).join('') : '<tr><td colspan="6" class="muted">Sin proveedores registrados.</td></tr>';
 }
 function openSupplierModal(id){
@@ -5654,6 +5904,84 @@ function posBuildOrder(status, payments){
   };
 }
 
+let posLineMenuKey = null;
+function posOpenLineMenu(key){
+  const line = posFindLine(key);
+  if (!line) return;
+  posLineMenuKey = key;
+  document.getElementById('posLineMenuTitle').textContent = line.name;
+  const actions = [];
+  if (!line.custom) actions.push('<button class="btn btn-ghost" onclick="posLineMenuAction(\'modifiers\')">Modificar</button>');
+  actions.push('<button class="btn btn-ghost" onclick="posLineMenuAction(\'discount\')">Descuento</button>');
+  if (currentRole === 'dueno') actions.push('<button class="btn btn-ghost" onclick="posLineMenuAction(\'price\')">Editar precio</button>');
+  actions.push('<button class="btn btn-ghost" onclick="posLineMenuAction(\'remove\')">Eliminar</button>');
+  document.getElementById('posLineMenuActions').innerHTML = actions.join('');
+  openModal('posLineMenuModal');
+}
+function posLineMenuAction(action){
+  const key = posLineMenuKey;
+  closeModal('posLineMenuModal');
+  if (!key) return;
+  if (action === 'modifiers') posOpenModifiers(key);
+  else if (action === 'discount') posDiscountLine(key);
+  else if (action === 'price') posEditPrice(key);
+  else if (action === 'remove') posRemoveLine(key);
+  posLineMenuKey = null;
+}
+function posRemoveLine(key){
+  const idx = posState.cart.findIndex(function(l){ return l.key === key; });
+  if (idx >= 0) posState.cart.splice(idx, 1);
+  posRender();
+}
+function posOpenCartSheet(){
+  const panel = document.getElementById('posTicketPanel');
+  if (panel) panel.classList.add('open');
+  document.body.classList.add('pos-cart-open');
+  const backdrop = document.getElementById('posSheetBackdrop');
+  if (backdrop) backdrop.classList.add('show');
+}
+function posCloseCartSheet(){
+  const panel = document.getElementById('posTicketPanel');
+  if (panel) panel.classList.remove('open');
+  document.body.classList.remove('pos-cart-open');
+  const backdrop = document.getElementById('posSheetBackdrop');
+  if (backdrop) backdrop.classList.remove('show');
+}
+function posOpenCajaMenu(){
+  const sh = lcfActiveShift();
+  const info = document.getElementById('posCajaInfo');
+  const openBtn = document.getElementById('posCajaOpenBtn');
+  if (info){
+    if (sh){
+      info.innerHTML = '<strong>' + sh.id + '</strong> · ' + lcfAttr(sh.cashier || '') + '<br>Fondo ' + posMoney(sh.openingFloat) + ' · Esperado ' + posMoney(lcfShiftExpected(sh));
+    } else {
+      info.innerHTML = '<strong>Caja cerrada</strong><br>Abre la caja para comenzar a cobrar.';
+    }
+  }
+  if (openBtn) openBtn.style.display = sh ? 'none' : 'inline-flex';
+  openModal('posCajaModal');
+}
+function posExit(){
+  const allowed = allowedScreens(currentRole);
+  const candidates = [1,10,8,5,7,4,9,3];
+  const target = candidates.find(function(n){ return allowed.includes(n); }) || allowed.find(function(n){ return n !== 2; });
+  showScreen(target || 1);
+}
+function openMobileMore(){
+  mobileSyncMore();
+  const role = document.getElementById('mobileRoleSelect');
+  if (role) role.value = currentRole;
+  const offline = document.getElementById('mobileOffline');
+  const desktop = document.getElementById('offlineToggle');
+  if (offline && desktop) offline.checked = desktop.checked;
+  openModal('mobileMoreModal');
+}
+function mobileSyncMore(){
+  document.querySelectorAll('.mobile-more-link[data-roles]').forEach(function(el){
+    el.hidden = !(el.dataset.roles || '').split(',').includes(currentRole);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function(){
   if (posState.customerId === undefined){
     posState.customerId = CUSTOMERS.length ? CUSTOMERS[0].id : '';
@@ -5664,6 +5992,23 @@ document.addEventListener('DOMContentLoaded', function(){
   customersRender();
   purchasesRender();
   suppliersRender();
+  const mobileRole = document.getElementById('mobileRoleSelect');
+  if (mobileRole){
+    mobileRole.addEventListener('change', function(){
+      const desktop = document.getElementById('roleSelect');
+      if (desktop) desktop.value = mobileRole.value;
+      setRole(mobileRole.value);
+    });
+  }
+  const mobileOffline = document.getElementById('mobileOffline');
+  if (mobileOffline){
+    mobileOffline.addEventListener('change', function(){
+      const desktop = document.getElementById('offlineToggle');
+      if (desktop) desktop.checked = mobileOffline.checked;
+      document.body.classList.toggle('is-offline', mobileOffline.checked);
+      showToast(mobileOffline.checked ? 'Modo sin conexión activado · los cambios se guardan localmente' : 'Conexión restablecida · sincronizando cambios');
+    });
+  }
 });
 
 </script>
