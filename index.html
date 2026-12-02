@@ -995,7 +995,7 @@ td .strong{font-weight:500}
 
           <div class="card">
             <div class="card-head" style="margin-bottom:10px">
-              <div><h3>Catálogo de artículos</h3><p class="muted">Stock, reservas, mínimo y recetas</p></div>
+              <div><h3>Catálogo de artículos</h3><p class="muted">Stock, reservas, mínimos y materiales</p></div>
               <button class="btn btn-secondary btn-sm" onclick="invNew()">Nuevo artículo</button>
             </div>
             <div class="inv-toolbar">
@@ -1066,7 +1066,7 @@ td .strong{font-weight:500}
           <div class="grid grid-2" style="align-items:start">
             <div class="card">
               <h3>Reservado por artículo</h3>
-              <p class="muted" style="margin-bottom:8px">Componentes descontados de la disponibilidad</p>
+              <p class="muted" style="margin-bottom:8px">Materiales reservados que descuentan disponibilidad</p>
               <div class="table-wrap"><table><thead><tr><th>Artículo</th><th class="right">Reservado</th><th class="right">Stock</th><th class="right">Disponible</th></tr></thead><tbody id="resAggBody"></tbody></table></div>
             </div>
             <div class="card">
@@ -1688,10 +1688,10 @@ td .strong{font-weight:500}
       <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artPos" checked style="width:auto">Se vende en POS</label>
     </div>
     <div class="field">
-      <label>Receta / componentes</label>
-      <p class="muted" style="font-size:12px;margin-bottom:8px">Para arreglos: indica cuántas flores e insumos consume 1 unidad.</p>
+      <label>Materiales del arreglo</label>
+      <p class="muted" style="font-size:12px;margin-bottom:8px">Agrega las flores y materiales que se usan para armar 1 unidad.</p>
       <div id="artRecipeEditor"></div>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="invAddRecipeRow()">+ Agregar componente</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="invAddRecipeRow()">+ Agregar material</button>
     </div>
     <div class="modal-actions"><button class="btn btn-ghost" data-close="articleModal">Cancelar</button><button class="btn btn-primary" onclick="invSave()">Guardar artículo</button></div>
   </div>
@@ -2222,7 +2222,7 @@ function invItem(id){ return INVENTORY.find(function(i){ return i.id === id; });
 function invMoney(n){ return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 function invPersist(){ try { localStorage.setItem('lcf_inventory_v1', JSON.stringify(INVENTORY)); } catch(e){} }
 
-/* ===== Lotes, recetas, movimientos y conteos ===== */
+/* ===== Lotes, materiales, movimientos y conteos ===== */
 function lcfDateOnly(value){
   const d = value ? new Date(value) : new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
@@ -2768,10 +2768,10 @@ function invRender(){
     if (q && (it.name + ' ' + (it.sku || '') + ' ' + (it.desc || '')).toLowerCase().indexOf(q) === -1) return;
     if (onlyLow && !low) return;
     const status = invStatusFor(it, available);
-    const stockText = isService ? '—' : (isRecipe ? 'Receta' : onHand);
+    const stockText = isService ? '—' : (isRecipe ? 'Bajo pedido' : onHand);
     const reservedText = isService || isRecipe ? '—' : reserved;
     const availableText = isService ? '—' : available;
-    const extra = isRecipe ? 'Receta: ' + invRecipeFor(it).length + ' componentes' : (it.perishable ? 'Perecedero · vida ' + (it.shelfLifeDays || 0) + ' d' : '');
+    const extra = isRecipe ? 'Materiales: ' + invRecipeFor(it).length : (it.perishable ? 'Perecedero · vida ' + (it.shelfLifeDays || 0) + ' d' : '');
     rows.push('<tr>'
       + '<td class="mono" style="font-size:12px">' + (it.sku || '—') + '</td>'
       + '<td><div class="strong">' + it.name + '</div><div class="muted" style="font-size:12px">' + (extra || it.desc || '') + '</div></td>'
@@ -2779,7 +2779,7 @@ function invRender(){
       + '<td class="right mono">' + invMoney(it.price) + '</td>'
       + '<td class="right mono">' + invMoney(it.cost) + '</td>'
       + '<td class="right mono">' + (isService ? '—' : (Number(it.minStock) || 0)) + '</td>'
-      + '<td class="right mono">' + stockText + '</td>'
+      + '<td class="right mono"' + (isRecipe ? ' title="Se arma con los materiales disponibles"' : '') + '>' + stockText + '</td>'
       + '<td class="right mono">' + reservedText + '</td>'
       + '<td class="right mono ' + (low ? 'lot-low' : '') + '">' + availableText + '</td>'
       + '<td><span class="badge ' + status.cls + '">' + status.label + '</span></td>'
@@ -2814,14 +2814,14 @@ function invRender(){
   if (typeof quoteRender === 'function') quoteRender();
 }
 
-/* ===== Receta / artículo ===== */
+/* ===== Materiales / artículo ===== */
 let invEditingId = null;
 let invRecipeDraft = [];
 function invRenderRecipeEditor(){
   const box = document.getElementById('artRecipeEditor');
   if (!box) return;
   if (!invRecipeDraft.length){
-    box.innerHTML = '<p class="muted" style="font-size:12px">Sin componentes.</p>';
+    box.innerHTML = '<p class="muted" style="font-size:12px">Sin materiales.</p>';
     return;
   }
   const options = INVENTORY.filter(function(it){ return it.active && it.id !== invEditingId; })
