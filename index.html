@@ -554,6 +554,21 @@ td .strong{font-weight:500}
 .pos-cashbar .cb-amounts strong{color:var(--forest);font-variant-numeric:tabular-nums}
 .pos-cashbar .cb-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .pos-cashbar .cb-actions .btn{white-space:nowrap}
+.inv-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.inv-toolbar input{max-width:280px}
+.check-inline{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:400;white-space:nowrap}
+.check-inline input{width:auto}
+.recipe-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;gap:8px;align-items:center;margin-bottom:8px}
+.recipe-row select{min-width:0}
+.count-scroll{max-height:52vh;overflow:auto;padding-right:4px}
+.count-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 84px;gap:8px;align-items:center;font-size:12px;padding:7px 0;border-top:1px solid rgba(46,46,46,.06)}
+.count-row:first-child{border-top:none}
+.count-row input{text-align:right;padding:6px 8px}
+.count-row .sys,.count-row .dif{text-align:right;font-variant-numeric:tabular-nums}
+.count-row .dif.pos{color:var(--green)}
+.count-row .dif.neg{color:var(--red)}
+.lot-low{color:var(--amber);font-weight:600}
+.order-detail-items .list-row{gap:12px}
 #toasts{z-index:300}
 </style>
 </head>
@@ -665,9 +680,9 @@ td .strong{font-weight:500}
           </div>
         </div>
 
-        <div class="banner banner-amber">
+        <div class="banner banner-amber" id="dashExpiryBanner">
           <svg class="icon"><use href="#i-alert"/></svg>
-          <div class="grow"><strong>4 lotes próximos a caducar.</strong> Rosas rojas L-ROS-0234 vence en 3 días · 24 tallos reservados.</div>
+          <div class="grow" id="dashExpiryText"><strong>Sin alertas de caducidad.</strong> Los lotes están dentro de su vida útil.</div>
           <button class="btn btn-sm btn-secondary" data-goto="4">Ver inventario</button>
         </div>
 
@@ -744,9 +759,9 @@ td .strong{font-weight:500}
             <p class="muted">Indicadores de hoy</p>
             <div class="pulse">
               <div class="pulse-row">
-                <div class="pulse-top"><span>Merma del día</span><strong>$612.40</strong></div>
-                <div class="pulse-bar"><span style="width:31%;background:var(--amber)"></span></div>
-                <span class="pulse-note">3.1% de la venta · 8 tallos dados de baja</span>
+                <div class="pulse-top"><span>Merma del día</span><strong id="dashWasteValue">$0.00</strong></div>
+                <div class="pulse-bar"><span id="dashWasteBar" style="width:0%;background:var(--amber)"></span></div>
+                <span class="pulse-note" id="dashWasteNote">Sin mermas registradas hoy</span>
               </div>
               <div class="pulse-row">
                 <div class="pulse-top"><span>Cumplimiento de entregas</span><strong>92%</strong></div>
@@ -955,7 +970,8 @@ td .strong{font-weight:500}
             <p class="sub">Matriz Tamazula · Artículos, precios, caducidad y reservas</p>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Conteo físico iniciado (demo)')">Conteo físico</button>
+            <button class="btn btn-secondary btn-sm" onclick="inventoryTab('conteo');openCountModal()">Conteo físico</button>
+            <button class="btn btn-secondary btn-sm" onclick="openWasteModal()">Registrar merma</button>
             <button class="btn btn-ghost btn-sm" onclick="invReset()">Restaurar demo</button>
             <button class="btn btn-primary btn-sm" onclick="invNew()">Nuevo artículo</button>
           </div>
@@ -964,24 +980,36 @@ td .strong{font-weight:500}
         <div class="tabs" id="invTabs">
           <button class="tab active" data-tab="articulos" onclick="inventoryTab('articulos')">Artículos</button>
           <button class="tab" data-tab="lotes" onclick="inventoryTab('lotes')">Lotes y caducidad</button>
+          <button class="tab" data-tab="reservas" onclick="inventoryTab('reservas')">Reservas</button>
+          <button class="tab" data-tab="mermas" onclick="inventoryTab('mermas')">Mermas</button>
+          <button class="tab" data-tab="conteo" onclick="inventoryTab('conteo')">Conteo físico</button>
         </div>
 
         <div id="invArticulos">
           <div class="kpi-grid section-gap">
             <div class="kpi"><div class="label">Artículos activos</div><div class="value" id="invActive">0</div><div class="foot">a la venta y en producción</div></div>
-            <div class="kpi"><div class="label">Stock bajo</div><div class="value" id="invLow">0</div><div class="foot">5 piezas o menos</div></div>
-            <div class="kpi"><div class="label">Valor a precio de venta</div><div class="value" id="invValue">$0</div><div class="foot">stock × precio</div></div>
+            <div class="kpi"><div class="label">Stock bajo</div><div class="value" id="invLow">0</div><div class="foot">disponible ≤ mínimo</div></div>
+            <div class="kpi"><div class="label">Valor a precio de venta</div><div class="value" id="invValue">$0</div><div class="foot">existencia × precio</div></div>
             <div class="kpi"><div class="label">Gravados con IVA</div><div class="value" id="invTax">0</div><div class="foot">artículos con IVA</div></div>
           </div>
 
           <div class="card">
-            <div class="card-head" style="margin-bottom:6px">
-              <div><h3>Catálogo de artículos</h3><p class="muted">Aquí se agregan, modifican y ponen precios</p></div>
+            <div class="card-head" style="margin-bottom:10px">
+              <div><h3>Catálogo de artículos</h3><p class="muted">Stock, reservas, mínimo y recetas</p></div>
               <button class="btn btn-secondary btn-sm" onclick="invNew()">Nuevo artículo</button>
+            </div>
+            <div class="inv-toolbar">
+              <input id="invSearch" placeholder="Buscar artículo o SKU…" oninput="invFilterChange()">
+              <select id="invCatFilter" onchange="invFilterChange()" style="max-width:190px">
+                <option value="">Todas las categorías</option>
+                <option>Ramos</option><option>Arreglos</option><option>Plantas</option><option>Flores</option>
+                <option>Bases</option><option>Envolturas</option><option>Tarjetas</option><option>Extras</option><option>Servicios</option>
+              </select>
+              <label class="check-inline"><input type="checkbox" id="invLowFilter" onchange="invFilterChange()"> Solo stock bajo</label>
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>SKU</th><th>Artículo</th><th>Categoría</th><th class="right">Precio</th><th class="right">Costo</th><th>IVA</th><th class="right">Stock</th><th>Estado</th><th></th></tr></thead>
+                <thead><tr><th>SKU</th><th>Artículo</th><th>Categoría</th><th class="right">Precio</th><th class="right">Costo</th><th class="right">Mín</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Estado</th><th></th></tr></thead>
                 <tbody id="invTableBody"></tbody>
               </table>
             </div>
@@ -990,73 +1018,91 @@ td .strong{font-weight:500}
 
         <div id="invLotes" hidden>
           <div class="kpi-grid section-gap">
-            <div class="kpi"><div class="label">Lotes activos</div><div class="value">42</div><div class="foot">Flores e insumos</div></div>
-            <div class="kpi"><div class="label">Por caducar</div><div class="value">4</div><div class="foot">Próximos 3 días</div></div>
-            <div class="kpi"><div class="label">Reservado</div><div class="value">128</div><div class="foot">tallos en pedidos</div></div>
-            <div class="kpi"><div class="label">Merma del mes</div><div class="value">$3,240</div><div class="foot"><span class="trend down">2.8%</span> de la venta</div></div>
+            <div class="kpi"><div class="label">Lotes activos</div><div class="value" id="lotActive">0</div><div class="foot">con existencia</div></div>
+            <div class="kpi"><div class="label">Por caducar</div><div class="value" id="lotExpiring">0</div><div class="foot">próximos 3 días</div></div>
+            <div class="kpi"><div class="label">Vencidos</div><div class="value" id="lotExpired">0</div><div class="foot">requieren merma</div></div>
+            <div class="kpi"><div class="label">Valor en lotes</div><div class="value" id="lotValue">$0</div><div class="foot">existencia × costo</div></div>
           </div>
 
-          <div class="banner banner-amber">
+          <div id="lotBanner" class="banner banner-amber" hidden>
             <svg class="icon"><use href="#i-alert"/></svg>
-            <div class="grow"><strong>Alerta de caducidad:</strong> L-ROS-0234 (3 días) y L-GYP-0210 (2 días) requieren rotación o merma.</div>
-            <button class="btn btn-sm btn-secondary" onclick="showToast('Sugerencia: usar rosas en arreglo del día (demo)')">Ver sugerencia</button>
+            <div class="grow" id="lotBannerText"></div>
           </div>
 
           <div class="card section-gap">
+            <div class="card-head" style="margin-bottom:10px">
+              <div><h3>Lotes y caducidad</h3><p class="muted">Entradas reales de flores y perecederos</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" onclick="openWasteModal()">Registrar merma</button>
+                <button class="btn btn-primary btn-sm" onclick="openLotModal()">Nuevo lote</button>
+              </div>
+            </div>
+            <div class="inv-toolbar">
+              <input id="lotSearch" placeholder="Buscar lote o artículo…" oninput="lotRender()">
+              <select id="lotStatusFilter" onchange="lotRender()" style="max-width:180px">
+                <option value="">Todos los estados</option>
+                <option value="active">Disponibles</option>
+                <option value="expiring">Por caducar</option>
+                <option value="expired">Vencidos</option>
+                <option value="depleted">Agotados</option>
+              </select>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>Lote</th><th>Insumo</th><th>Ingreso</th><th>Vida útil</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Proveedor</th><th>Estado</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="strong mono">L-ROS-0234</td><td>Rosa roja</td><td>12 feb</td><td>12 d</td>
-                    <td class="right mono">120</td><td class="right mono">24</td><td class="right mono">96</td><td>Jardines MX</td>
-                    <td><span class="badge b-amber">3 días</span></td>
-                  </tr>
-                  <tr>
-                    <td class="strong mono">L-GYP-0210</td><td>Gypsophila</td><td>10 feb</td><td>14 d</td>
-                    <td class="right mono">60</td><td class="right mono">12</td><td class="right mono">48</td><td>Jardines MX</td>
-                    <td><span class="badge b-red">2 días</span></td>
-                  </tr>
-                  <tr>
-                    <td class="strong mono">L-TUL-0198</td><td>Tulipán</td><td>14 feb</td><td>10 d</td>
-                    <td class="right mono">80</td><td class="right mono">0</td><td class="right mono">80</td><td>FlorAndes</td>
-                    <td><span class="badge b-sage">6 días</span></td>
-                  </tr>
-                  <tr>
-                    <td class="strong mono">L-ORQ-0142</td><td>Orquídea</td><td>08 feb</td><td>30 d</td>
-                    <td class="right mono">30</td><td class="right mono">6</td><td class="right mono">24</td><td>Orquídeas Jalisco</td>
-                    <td><span class="badge b-green">24 días</span></td>
-                  </tr>
-                  <tr>
-                    <td class="strong mono">L-CAR-0119</td><td>Cartón / insumo</td><td>01 feb</td><td>—</td>
-                    <td class="right mono">200</td><td class="right mono">0</td><td class="right mono">200</td><td>Distribuidora Sur</td>
-                    <td><span class="badge b-muted">No perecedero</span></td>
-                  </tr>
-                </tbody>
+                <thead><tr><th>Lote</th><th>Artículo</th><th>Ingreso</th><th>Caduca</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th class="right">Costo</th><th>Proveedor</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="lotTableBody"></tbody>
               </table>
             </div>
           </div>
+        </div>
 
-          <div class="grid grid-2">
+        <div id="invReservas" hidden>
+          <div class="kpi-grid section-gap">
+            <div class="kpi"><div class="label">Pedidos abiertos</div><div class="value" id="resOrders">0</div><div class="foot">reservando inventario</div></div>
+            <div class="kpi"><div class="label">Unidades reservadas</div><div class="value" id="resUnits">0</div><div class="foot">flores e insumos</div></div>
+            <div class="kpi"><div class="label">Artículos afectados</div><div class="value" id="resItems">0</div><div class="foot">con reserva activa</div></div>
+            <div class="kpi"><div class="label">Valor reservado</div><div class="value" id="resValue">$0</div><div class="foot">costo comprometido</div></div>
+          </div>
+          <div class="grid grid-2" style="align-items:start">
             <div class="card">
-              <h3>Detalle de lote · L-ROS-0234</h3>
-              <p class="muted" style="margin-bottom:10px">Rosa roja · Jardines MX · Ingreso 12 feb</p>
-              <div class="summary-row"><span>Stock total</span><span class="mono">120 tallos</span></div>
-              <div class="summary-row"><span>Reservado (#PED-1042)</span><span class="mono">24 tallos</span></div>
-              <div class="summary-row"><span>Disponible</span><span class="mono">96 tallos</span></div>
-              <div class="summary-row"><span>Costo unitario</span><span class="mono">$24.00</span></div>
-              <div class="summary-row total"><span>Días restantes</span><span class="mono" style="color:var(--amber)">3 días</span></div>
+              <h3>Reservado por artículo</h3>
+              <p class="muted" style="margin-bottom:8px">Componentes descontados de la disponibilidad</p>
+              <div class="table-wrap"><table><thead><tr><th>Artículo</th><th class="right">Reservado</th><th class="right">Stock</th><th class="right">Disponible</th></tr></thead><tbody id="resAggBody"></tbody></table></div>
             </div>
             <div class="card">
-              <h3>Reservas activas</h3>
-              <p class="muted" style="margin-bottom:10px">Inventario comprometido en pedidos confirmados</p>
-              <div class="list-row"><span><strong>#PED-1042</strong> · María F. López</span><span class="badge b-sage">24 tallos</span></div>
-              <div class="list-row"><span><strong>#PED-1044</strong> · Corporativo Jardines</span><span class="badge b-sage">36 tallos</span></div>
-              <div class="list-row"><span><strong>#PED-1041</strong> · Ana Sofía Ramírez</span><span class="badge b-sage">18 tallos</span></div>
-              <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Reservas exportadas (demo)')">Exportar reservas</button>
+              <h3>Pedidos que reservan</h3>
+              <p class="muted" style="margin-bottom:8px">Abre el pedido para ver el detalle</p>
+              <div id="resOrdersList"></div>
             </div>
+          </div>
+        </div>
+
+        <div id="invMermas" hidden>
+          <div class="kpi-grid section-gap">
+            <div class="kpi"><div class="label">Merma del mes</div><div class="value" id="wasteMonth">$0</div><div class="foot">costo registrado</div></div>
+            <div class="kpi"><div class="label">Unidades</div><div class="value" id="wasteUnits">0</div><div class="foot">dadas de baja</div></div>
+            <div class="kpi"><div class="label">% de ventas</div><div class="value" id="wastePct">0%</div><div class="foot">merma / ventas del mes</div></div>
+            <div class="kpi"><div class="label">Merma de hoy</div><div class="value" id="wasteToday">$0</div><div class="foot">registrada hoy</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px">
+              <div><h3>Registro de mermas</h3><p class="muted">Cada baja descuenta stock y guarda su costo</p></div>
+              <button class="btn btn-primary btn-sm" onclick="openWasteModal()">Registrar merma</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Artículo</th><th>Lote</th><th class="right">Cantidad</th><th class="right">Costo</th><th>Motivo</th><th>Nota</th></tr></thead><tbody id="wasteTableBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="invConteo" hidden>
+          <div class="card section-gap">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div><h3>Conteo físico</h3><p class="muted">Compara la existencia real contra el sistema y ajusta diferencias.</p></div>
+              <button class="btn btn-primary btn-sm" onclick="openCountModal()">Nuevo conteo</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Historial de conteos</h3>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Usuario</th><th class="right">Líneas</th><th class="right">Diferencias</th><th class="right">Costo ajuste</th><th>Nota</th></tr></thead><tbody id="countTableBody"></tbody></table></div>
           </div>
         </div>
       </section>
@@ -1448,7 +1494,7 @@ td .strong{font-weight:500}
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
               <div><h3>OC #OC-338</h3><p class="muted">Proveedor: Jardines MX</p></div>
-              <span class="badge b-amber">Pendiente de recepción</span>
+              <span class="badge b-amber" id="oc338Status">Pendiente de recepción</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -1461,7 +1507,7 @@ td .strong{font-weight:500}
             </div>
             <div class="summary-row total" style="margin-top:12px"><span>Total OC</span><span class="mono">$5,700.00</span></div>
             <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-              <button class="btn btn-primary btn-sm" onclick="openModal('receiveModal')">Recibir mercancía</button>
+              <button class="btn btn-primary btn-sm" id="receiveBtn" onclick="openReceiveModal()">Recibir mercancía</button>
               <button class="btn btn-secondary btn-sm" onclick="showToast('Pago registrado para OC-338 (demo)')">Registrar pago</button>
             </div>
             <div class="upload-zone" style="margin-top:14px" onclick="showToast('Foto de mercancía adjuntada a OC-338 (demo)')">
@@ -1598,20 +1644,15 @@ td .strong{font-weight:500}
 <div class="modal" id="receiveModal">
   <div class="modal-card">
     <div class="modal-head"><h3>Recepción de mercancía</h3><button class="icon-btn" style="box-shadow:none" data-close="receiveModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
-    <p class="muted" style="margin-bottom:14px">OC #OC-338 · Jardines MX</p>
-    <div class="field"><label>Rosa roja · pedido 200</label><input value="200 tallos"></div>
-    <div class="field"><label>Gypsophila · pedido 50</label><input value="50 tallos"></div>
-    <div class="field"><label>Vida útil (días)</label><input value="12"></div>
-    <div class="field"><label>Foto de la mercancía recibida</label>
-      <div class="upload-zone" onclick="showToast('Foto de recepción subida (demo)')">
-        <svg class="icon"><use href="#i-camera"/></svg>
-        <strong>Subir foto</strong>
-        <small>JPG o PNG · máx. 5 MB</small>
-      </div>
+    <p class="muted" id="receiveHeader" style="margin-bottom:14px"></p>
+    <div id="receiveLines"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Proveedor</label><input id="receiveSupplier" value="Jardines MX"></div>
+      <div class="field"><label>Fecha de recepción</label><input id="receiveDate" type="date"></div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" data-close="receiveModal">Cancelar</button>
-      <button class="btn btn-primary" onclick="closeModal('receiveModal');showToast('Mercancía recibida · lote creado (demo)')">Generar lote</button>
+      <button class="btn btn-primary" onclick="receivePurchase()">Generar lotes</button>
     </div>
   </div>
 </div>
@@ -1622,7 +1663,7 @@ td .strong{font-weight:500}
     <div class="field"><label>Nombre del artículo</label><input id="artName" placeholder="Ej. Ramo Eterno"></div>
     <div class="grid grid-2" style="gap:12px">
       <div class="field"><label>SKU</label><input id="artSku" placeholder="Ej. RAM-001"></div>
-      <div class="field"><label>Categoría</label><select id="artCategory"><option>Ramos</option><option>Arreglos</option><option>Plantas</option><option>Flores</option><option>Bases</option><option>Envolturas</option><option>Tarjetas</option><option>Extras</option><option>Servicios</option></select></div>
+      <div class="field"><label>Categoría</label><select id="artCategory" onchange="invCategoryChange()"><option>Ramos</option><option>Arreglos</option><option>Plantas</option><option>Flores</option><option>Bases</option><option>Envolturas</option><option>Tarjetas</option><option>Extras</option><option>Servicios</option></select></div>
     </div>
     <div class="grid grid-2" style="gap:12px">
       <div class="field"><label>Precio de venta</label><input id="artPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
@@ -1630,13 +1671,27 @@ td .strong{font-weight:500}
     </div>
     <div class="grid grid-2" style="gap:12px">
       <div class="field"><label>Unidad</label><select id="artUnit"><option>pieza</option><option>tallo</option><option>servicio</option><option>caja</option></select></div>
-      <div class="field"><label>Stock</label><input id="artStock" type="number" min="0" step="1" placeholder="0"></div>
+      <div class="field"><label>Stock inicial / actual</label><input id="artStock" type="number" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Stock mínimo</label><input id="artMinStock" type="number" min="0" step="1" placeholder="5"></div>
+      <div class="field"><label>Vida útil (días)</label><input id="artShelfLife" type="number" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="field">
+      <label class="check-inline"><input type="checkbox" id="artPerishable" onchange="invTogglePerishable()"> Perecedero (maneja lotes y caducidad)</label>
+      <p class="muted" id="artLotNote" style="font-size:12px;margin-top:6px"></p>
     </div>
     <div class="field"><label>Descripción</label><input id="artDesc" placeholder="Ej. 24 rosas rojas"></div>
     <div class="field" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
       <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artTax" checked style="width:auto">Cobra IVA</label>
       <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artActive" checked style="width:auto">Activo</label>
       <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artPos" checked style="width:auto">Se vende en POS</label>
+    </div>
+    <div class="field">
+      <label>Receta / componentes</label>
+      <p class="muted" style="font-size:12px;margin-bottom:8px">Para arreglos: indica cuántas flores e insumos consume 1 unidad.</p>
+      <div id="artRecipeEditor"></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="invAddRecipeRow()">+ Agregar componente</button>
     </div>
     <div class="modal-actions"><button class="btn btn-ghost" data-close="articleModal">Cancelar</button><button class="btn btn-primary" onclick="invSave()">Guardar artículo</button></div>
   </div>
@@ -1828,6 +1883,74 @@ td .strong{font-weight:500}
       <button class="btn btn-ghost" data-close="cashCountModal">Cancelar</button>
       <button class="btn btn-primary" onclick="saveCashCount()">Guardar conteo</button>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="lotModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Nuevo lote</h3><button class="icon-btn" style="box-shadow:none" data-close="lotModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>Artículo perecedero</label><select id="lotItem" onchange="lotModalItemChange()"></select></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Cantidad recibida</label><input id="lotQty" type="number" min="1" step="1" placeholder="0"></div>
+      <div class="field"><label>Costo unitario</label><input id="lotCost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Proveedor</label><input id="lotSupplier" placeholder="Ej. Jardines MX"></div>
+      <div class="field"><label>Fecha de ingreso</label><input id="lotReceived" type="date" onchange="lotModalDates()"></div>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Caduca</label><input id="lotExpires" type="date"></div>
+      <div class="field"><label>Notas</label><input id="lotNotes" placeholder="Opcional"></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="lotModal">Cancelar</button><button class="btn btn-primary" onclick="saveLot()">Crear lote</button></div>
+  </div>
+</div>
+
+<div class="modal" id="wasteModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Registrar merma</h3><button class="icon-btn" style="box-shadow:none" data-close="wasteModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:12px">La merma descuenta existencia y registra su costo.</p>
+    <div class="field"><label>Artículo</label><select id="wasteItem" onchange="wasteItemChange()"></select></div>
+    <div class="field" id="wasteLotField"><label>Lote</label><select id="wasteLot"></select></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Cantidad</label><input id="wasteQty" type="number" min="1" step="1" placeholder="0" oninput="wastePreview()"></div>
+      <div class="field"><label>Motivo</label><select id="wasteReason"><option>Caducidad</option><option>Daño</option><option>Pérdida</option><option>Robo</option><option>Otro</option></select></div>
+    </div>
+    <div class="field"><label>Nota</label><input id="wasteNote" placeholder="Opcional"></div>
+    <div class="summary-row total"><span>Costo de la merma</span><span class="mono" id="wasteCost">$0.00</span></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="wasteModal">Cancelar</button><button class="btn btn-primary" onclick="saveWaste()">Registrar merma</button></div>
+  </div>
+</div>
+
+<div class="modal" id="countModal">
+  <div class="modal-card" style="max-width:820px">
+    <div class="modal-head"><h3>Conteo físico</h3><button class="icon-btn" style="box-shadow:none" data-close="countModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:12px">Captura la existencia real. El sistema ajustará las diferencias al guardar.</p>
+    <div class="inv-toolbar">
+      <input id="countSearch" placeholder="Buscar artículo o lote…" oninput="countFilterRows()">
+      <select id="countCatFilter" onchange="countFilterRows()" style="max-width:180px"><option value="">Todas las categorías</option><option>Flores</option><option>Plantas</option><option>Ramos</option><option>Arreglos</option><option>Extras</option><option>Bases</option><option>Envolturas</option><option>Tarjetas</option></select>
+    </div>
+    <div class="count-row" style="font-weight:600;color:var(--ink-60);border-top:none"><span>Artículo / lote</span><span class="sys">Sistema</span><span>Contado</span><span class="dif">Diferencia</span></div>
+    <div class="count-scroll"><div id="countRows"></div></div>
+    <label class="check-inline" style="margin-top:10px"><input type="checkbox" id="countMarkWaste"> Registrar diferencias negativas como merma</label>
+    <div class="field" style="margin-top:10px"><label>Nota del conteo</label><input id="countNote" placeholder="Opcional"></div>
+    <div class="summary-row total"><span>Diferencia total (unidades)</span><span class="mono" id="countDiffTotal">0</span></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="countModal">Cancelar</button><button class="btn btn-primary" onclick="saveCount()">Guardar conteo</button></div>
+  </div>
+</div>
+
+<div class="modal" id="orderDetailModal">
+  <div class="modal-card" style="max-width:640px">
+    <div class="modal-head"><h3 id="orderDetailTitle">Pedido</h3><button class="icon-btn" style="box-shadow:none" data-close="orderDetailModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div id="orderDetailBody"></div>
+    <div class="modal-actions" id="orderDetailActions"></div>
+  </div>
+</div>
+
+<div class="modal" id="movesModal">
+  <div class="modal-card" style="max-width:640px">
+    <div class="modal-head"><h3 id="movesTitle">Movimientos</h3><button class="icon-btn" style="box-shadow:none" data-close="movesModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div id="movesBody" style="max-height:56vh;overflow:auto"></div>
   </div>
 </div>
 
@@ -2065,18 +2188,366 @@ const INV_SEED = [
   {id:'cinta', sku:'EXT-022', name:'Listón decorativo', desc:'Listón de seda', category:'Extras', posCat:'Extras', unit:'pieza', price:25, cost:8, taxable:true, stock:60, active:true, pos:false, icon:'i-box', tone:''}
 ];
 
+const ITEM_SHELF_LIFE = { rosa:12, tulipan:10, gypsophila:14, follaje:7, orquidea:30 };
+const RECIPE_SEED = {
+  ramo: [{itemId:'rosa', qty:24}, {itemId:'follaje', qty:2}, {itemId:'base-grande', qty:1}, {itemId:'envoltura-kraft', qty:1}],
+  primaveral: [{itemId:'tulipan', qty:12}, {itemId:'follaje', qty:2}, {itemId:'base-mediana', qty:1}, {itemId:'envoltura-rosa', qty:1}],
+  caja: [{itemId:'rosa', qty:24}, {itemId:'chocolate', qty:1}, {itemId:'base-premium', qty:1}, {itemId:'envoltura-premium', qty:1}],
+  tulipanes: [{itemId:'tulipan', qty:12}, {itemId:'envoltura-kraft', qty:1}]
+};
+
+function invNormalizeItem(it){
+  const ingredient = it.category === 'Flores' || it.category === 'Plantas';
+  if (it.minStock == null) it.minStock = ingredient ? 20 : 5;
+  if (it.perishable == null) it.perishable = ingredient;
+  if (it.shelfLifeDays == null) it.shelfLifeDays = ITEM_SHELF_LIFE[it.id] || (ingredient ? 7 : 0);
+  if (it.trackLots == null) it.trackLots = !!it.perishable;
+  if (it.recipe == null) it.recipe = RECIPE_SEED[it.id] ? JSON.parse(JSON.stringify(RECIPE_SEED[it.id])) : [];
+  if (it.recipe.length){ it.trackLots = false; it.perishable = false; }
+  return it;
+}
+
 let INVENTORY = INV_SEED.map(function(i){ return Object.assign({}, i); });
+let hadSavedInventory = false;
 try {
   const savedInv = localStorage.getItem('lcf_inventory_v1');
   if (savedInv){
     const parsedInv = JSON.parse(savedInv);
-    if (Array.isArray(parsedInv) && parsedInv.length) INVENTORY = parsedInv;
+    if (Array.isArray(parsedInv) && parsedInv.length){ INVENTORY = parsedInv; hadSavedInventory = true; }
   }
 } catch(e){}
+INVENTORY = INVENTORY.map(invNormalizeItem);
 
 function invItem(id){ return INVENTORY.find(function(i){ return i.id === id; }); }
 function invMoney(n){ return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 function invPersist(){ try { localStorage.setItem('lcf_inventory_v1', JSON.stringify(INVENTORY)); } catch(e){} }
+
+/* ===== Lotes, recetas, movimientos y conteos ===== */
+function lcfDateOnly(value){
+  const d = value ? new Date(value) : new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function lcfAddDays(dateStr, days){
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + (Number(days) || 0));
+  return lcfDateOnly(d);
+}
+function lcfDaysUntil(dateStr){
+  if (!dateStr) return null;
+  const today = new Date(lcfDateOnly() + 'T00:00:00');
+  const target = new Date(dateStr + 'T00:00:00');
+  return Math.round((target - today) / 86400000);
+}
+
+function lcfSeedLots(){
+  const mk = function(itemId, code, daysAgo, shelf, received, remaining, cost, supplier, notes){
+    const receivedAt = lcfDateOnly(lcfDaysAgo(daysAgo));
+    return { id:code, itemId:itemId, code:code, receivedAt:receivedAt, expiresAt:lcfAddDays(receivedAt, shelf),
+      qtyReceived:received, qtyRemaining:remaining, unitCost:cost, supplier:supplier, notes:notes || '',
+      status:'active', createdAt:receivedAt + 'T10:00:00' };
+  };
+  return [
+    mk('rosa', 'L-ROS-0001', 9, 12, 180, 96, 24, 'Jardines MX', 'Lote demo con merma'),
+    mk('gypsophila', 'L-GYP-0002', 12, 14, 60, 48, 9, 'Jardines MX', ''),
+    mk('tulipan', 'L-TUL-0003', 4, 10, 80, 80, 15, 'FlorAndes', ''),
+    mk('orquidea', 'L-ORQ-0004', 6, 30, 6, 6, 470, 'Orquídeas Jalisco', ''),
+    mk('follaje', 'L-FOL-0005', 2, 7, 100, 100, 5, 'Jardines MX', '')
+  ];
+}
+function lcfSeedMoves(){
+  const d1 = new Date(); d1.setDate(1); d1.setHours(10, 0, 0, 0);
+  const d2 = new Date(); d2.setDate(1); d2.setHours(16, 0, 0, 0);
+  return [
+    { id:'mv-waste-1', at:d1.toISOString(), itemId:'rosa', lotId:'L-ROS-0001', type:'waste', qty:-84, unitCost:24, totalCost:2016, reason:'Caducidad', note:'Merma demo', ref:'' },
+    { id:'mv-waste-2', at:d2.toISOString(), itemId:'gypsophila', lotId:'L-GYP-0002', type:'waste', qty:-12, unitCost:9, totalCost:108, reason:'Daño', note:'Merma demo', ref:'' }
+  ];
+}
+
+const hasSavedLots = !!localStorage.getItem('lcf_lots_v1');
+const hasSavedMoves = !!localStorage.getItem('lcf_stock_moves_v1');
+let LOTS = hasSavedLots ? lcfLoad('lcf_lots_v1', []) : (hadSavedInventory ? [] : lcfSeedLots());
+let STOCK_MOVES = hasSavedMoves ? lcfLoad('lcf_stock_moves_v1', []) : (hadSavedInventory ? [] : lcfSeedMoves());
+let COUNTS = lcfLoad('lcf_counts_v1', []);
+let PURCHASE_ORDERS = lcfLoad('lcf_purchase_orders_v1', [
+  { id:'OC-338', supplier:'Jardines MX', status:'pending', lines:[
+    { itemId:'rosa', qty:200, cost:24, received:false },
+    { itemId:'gypsophila', qty:50, cost:18, received:false }
+  ] }
+]);
+let INV_FILTER = { q:'', category:'', low:false };
+let receiveOrderId = null;
+function lcfPersistPurchases(){ lcfSave('lcf_purchase_orders_v1', PURCHASE_ORDERS); }
+
+function lcfPersistLots(){ lcfSave('lcf_lots_v1', LOTS); }
+function lcfPersistMoves(){ lcfSave('lcf_stock_moves_v1', STOCK_MOVES); }
+function lcfPersistCounts(){ lcfSave('lcf_counts_v1', COUNTS); }
+
+function invLotsFor(itemId){
+  return LOTS.filter(function(l){ return l.itemId === itemId; });
+}
+function invLotDays(lot){ return lcfDaysUntil(lot.expiresAt); }
+function invLotStatus(lot){
+  if ((Number(lot.qtyRemaining) || 0) <= 0) return { key:'depleted', label:'Agotado', cls:'b-muted' };
+  const d = invLotDays(lot);
+  if (d != null && d < 0) return { key:'expired', label:'Vencido', cls:'b-red' };
+  if (d != null && d <= 3) return { key:'expiring', label:(d === 0 ? 'Vence hoy' : d + ' días'), cls:'b-amber' };
+  if (d == null) return { key:'active', label:'No perecedero', cls:'b-muted' };
+  return { key:'active', label:d + ' días', cls:'b-sage' };
+}
+function invOnHand(item){
+  if (!item) return 0;
+  if (item.trackLots) return invLotsFor(item.id).reduce(function(s,l){ return s + (Number(l.qtyRemaining) || 0); }, 0);
+  return Number(item.stock) || 0;
+}
+function invSellableQty(itemId){
+  return invLotsFor(itemId).filter(function(l){ const d = invLotDays(l); return (Number(l.qtyRemaining) || 0) > 0 && (d == null || d >= 0); })
+    .reduce(function(s,l){ return s + (Number(l.qtyRemaining) || 0); }, 0);
+}
+function invSyncStockFromLots(itemId){
+  const it = invItem(itemId);
+  if (!it || !it.trackLots) return;
+  it.stock = invLotsFor(itemId).reduce(function(s,l){ return s + (Number(l.qtyRemaining) || 0); }, 0);
+}
+function invSyncAllStock(){ INVENTORY.forEach(function(it){ if (it.trackLots) invSyncStockFromLots(it.id); }); }
+
+function invEnsureInitialLots(){
+  INVENTORY.forEach(function(it){
+    if (!it.trackLots) return;
+    if (invLotsFor(it.id).length) return;
+    const qty = Number(it.stock) || 0;
+    if (qty <= 0) return;
+    const receivedAt = lcfDateOnly();
+    LOTS.push({ id:'L-INIT-' + it.id, itemId:it.id, code:'L-INIT-' + String(it.sku || it.id).toUpperCase(),
+      receivedAt:receivedAt, expiresAt:lcfAddDays(receivedAt, it.shelfLifeDays || 0),
+      qtyReceived:qty, qtyRemaining:qty, unitCost:Number(it.cost) || 0, supplier:'Inventario inicial',
+      notes:'Lote de migración', status:'active', createdAt:lcfNow() });
+  });
+  invSyncAllStock();
+}
+invEnsureInitialLots();
+
+function invRecipeFor(item){ return (item && Array.isArray(item.recipe)) ? item.recipe : []; }
+function invReserveInto(itemId, qty, map, stack){
+  const it = invItem(itemId);
+  if (!it || stack[itemId]) return;
+  const recipe = invRecipeFor(it);
+  if (recipe.length){
+    stack[itemId] = true;
+    recipe.forEach(function(c){ invReserveInto(c.itemId, qty * (Number(c.qty) || 0), map, stack); });
+    delete stack[itemId];
+  } else {
+    map[itemId] = (map[itemId] || 0) + (Number(qty) || 0);
+  }
+}
+function invReservationMap(){
+  const map = {};
+  if (typeof ORDERS === 'undefined') return map;
+  ORDERS.filter(function(o){ return o.status === 'open'; }).forEach(function(o){
+    (o.items || []).forEach(function(line){
+      if (line.itemId) invReserveInto(line.itemId, Number(line.qty) || 0, map, {});
+    });
+  });
+  return map;
+}
+function invReservedQty(itemId){
+  return Number(invReservationMap()[itemId]) || 0;
+}
+function invAvailableUnits(item, stack){
+  if (!item) return 0;
+  if ((Number(item.stock) || 0) >= 999) return 999;
+  stack = stack || {};
+  if (stack[item.id]) return 0;
+  const recipe = invRecipeFor(item);
+  if (recipe.length){
+    stack[item.id] = true;
+    let min = Infinity;
+    recipe.forEach(function(c){
+      const comp = invItem(c.itemId);
+      if (!comp) return;
+      const units = invAvailableUnits(comp, stack) / (Number(c.qty) || 1);
+      if (units < min) min = units;
+    });
+    delete stack[item.id];
+    return isFinite(min) ? Math.max(0, Math.floor(min)) : 0;
+  }
+  const physical = item.trackLots ? invSellableQty(item.id) : (Number(item.stock) || 0);
+  return Math.max(0, physical - invReservedQty(item.id));
+}
+function invAvailableQty(itemId){ return invAvailableUnits(invItem(itemId)); }
+
+function invLotReservedAllocation(){
+  const map = invReservationMap();
+  const alloc = {};
+  Object.keys(map).forEach(function(itemId){
+    let pending = map[itemId] || 0;
+    invLotsFor(itemId).filter(function(l){
+        const d = invLotDays(l);
+        return (Number(l.qtyRemaining) || 0) > 0 && (d == null || d >= 0);
+      })
+      .sort(function(a,b){ return String(a.expiresAt || '').localeCompare(String(b.expiresAt || '')); })
+      .forEach(function(l){
+        if (pending <= 0) return;
+        const take = Math.min(pending, Number(l.qtyRemaining) || 0);
+        alloc[l.id] = take; pending -= take;
+      });
+  });
+  return alloc;
+}
+
+function invRecordMove(data){
+  const move = Object.assign({ id:'mv-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), at:lcfNow() }, data);
+  STOCK_MOVES.push(move);
+  lcfPersistMoves();
+  return move;
+}
+function invNextLotCode(item){
+  const prefix = String(item.sku || item.category || 'LOT').split('-')[0].slice(0,3).toUpperCase();
+  let n = 1, code = '';
+  do { code = 'L-' + prefix + '-' + String(n).padStart(4,'0'); n++; } while (LOTS.some(function(l){ return l.code === code; }));
+  return code;
+}
+function invCreateLot(itemId, qty, opts){
+  opts = opts || {};
+  const it = invItem(itemId);
+  if (!it) return null;
+  const receivedAt = opts.receivedAt || lcfDateOnly();
+  const expiresAt = opts.expiresAt || (it.perishable ? lcfAddDays(receivedAt, it.shelfLifeDays || 0) : null);
+  const code = opts.code || invNextLotCode(it);
+  const lot = { id:code, itemId:itemId, code:code, receivedAt:receivedAt, expiresAt:expiresAt,
+    qtyReceived:Number(qty) || 0, qtyRemaining:Number(qty) || 0,
+    unitCost:opts.unitCost != null ? Number(opts.unitCost) : Number(it.cost) || 0,
+    supplier:opts.supplier || '', notes:opts.notes || '', status:'active', createdAt:lcfNow() };
+  LOTS.push(lot);
+  invRecordMove({ itemId:itemId, lotId:lot.id, type:'in', qty:Number(qty) || 0, unitCost:lot.unitCost,
+    totalCost:lcfRound((Number(qty) || 0) * lot.unitCost), reason:opts.reason || 'Entrada de inventario',
+    note:opts.notes || '', ref:opts.ref || '' });
+  invSyncStockFromLots(itemId);
+  lcfPersistLots(); invPersist();
+  return lot;
+}
+
+function invConsumeItem(itemId, qty, ref, type){
+  const it = invItem(itemId);
+  if (!it) return;
+  qty = Number(qty) || 0;
+  if (qty <= 0) return;
+  if (!it.trackLots && (Number(it.stock) || 0) >= 999) return;
+  const recipe = invRecipeFor(it);
+  if (recipe.length){
+    recipe.forEach(function(c){ invConsumeItem(c.itemId, qty * (Number(c.qty) || 0), ref, type); });
+    return;
+  }
+  if (it.trackLots){
+    let pending = qty;
+    const allLots = invLotsFor(itemId).filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0; })
+      .sort(function(a,b){ return String(a.expiresAt || '').localeCompare(String(b.expiresAt || '')); });
+    const sellable = allLots.filter(function(l){ const d = invLotDays(l); return d == null || d >= 0; });
+    const expired = allLots.filter(function(l){ const d = invLotDays(l); return d != null && d < 0; });
+    sellable.concat(expired).forEach(function(l){
+      if (pending <= 0) return;
+      const take = Math.min(pending, Number(l.qtyRemaining) || 0);
+      l.qtyRemaining = (Number(l.qtyRemaining) || 0) - take;
+      pending -= take;
+      invRecordMove({ itemId:itemId, lotId:l.id, type:type || 'sale', qty:-take,
+        unitCost:Number(l.unitCost) || 0, totalCost:lcfRound(take * (Number(l.unitCost) || 0)),
+        reason:type === 'waste' ? 'Merma' : 'Venta', ref:ref || '', note:'' });
+    });
+    if (pending > 0){
+      invRecordMove({ itemId:itemId, lotId:null, type:type || 'sale', qty:-pending,
+        unitCost:Number(it.cost) || 0, totalCost:lcfRound(pending * (Number(it.cost) || 0)),
+        reason:'Salida sin lote', ref:ref || '', note:'' });
+    }
+    invSyncStockFromLots(itemId);
+  } else {
+    it.stock = Math.max(0, (Number(it.stock) || 0) - qty);
+    invRecordMove({ itemId:itemId, lotId:null, type:type || 'sale', qty:-qty,
+      unitCost:Number(it.cost) || 0, totalCost:lcfRound(qty * (Number(it.cost) || 0)),
+      reason:type === 'waste' ? 'Merma' : 'Venta', ref:ref || '', note:'' });
+  }
+  lcfPersistLots(); invPersist();
+}
+function invConsumeOrder(order){
+  if (!order || order.stockReserved) return;
+  (order.items || []).forEach(function(line){
+    if (line.itemId) invConsumeItem(line.itemId, Number(line.qty) || 0, order.id, 'sale');
+  });
+}
+function invRestockItem(itemId, qty, ref){
+  const it = invItem(itemId);
+  if (!it) return;
+  qty = Number(qty) || 0;
+  if (qty <= 0) return;
+  if (!it.trackLots && (Number(it.stock) || 0) >= 999) return;
+  const recipe = invRecipeFor(it);
+  if (recipe.length){
+    recipe.forEach(function(c){ invRestockItem(c.itemId, qty * (Number(c.qty) || 0), ref); });
+    return;
+  }
+  if (it.trackLots){
+    const receivedAt = lcfDateOnly();
+    const lot = { id:'L-DEV-' + Date.now() + '-' + Math.random().toString(36).slice(2,5), itemId:itemId,
+      code:'L-DEV-' + String(it.sku || it.id).toUpperCase(), receivedAt:receivedAt,
+      expiresAt:lcfAddDays(receivedAt, it.shelfLifeDays || 0), qtyReceived:qty, qtyRemaining:qty,
+      unitCost:Number(it.cost) || 0, supplier:'Devolución', notes:'Reingreso por devolución',
+      status:'active', createdAt:lcfNow() };
+    LOTS.push(lot);
+    invRecordMove({ itemId:itemId, lotId:lot.id, type:'refund', qty:qty, unitCost:lot.unitCost,
+      totalCost:lcfRound(qty * lot.unitCost), reason:'Devolución', ref:ref || '', note:'' });
+    invSyncStockFromLots(itemId);
+  } else {
+    it.stock = (Number(it.stock) || 0) + qty;
+    invRecordMove({ itemId:itemId, lotId:null, type:'refund', qty:qty, unitCost:Number(it.cost) || 0,
+      totalCost:lcfRound(qty * (Number(it.cost) || 0)), reason:'Devolución', ref:ref || '', note:'' });
+  }
+  lcfPersistLots(); invPersist();
+}
+function invRegisterWaste(itemId, lotId, qty, reason, note){
+  const it = invItem(itemId);
+  qty = Number(qty) || 0;
+  if (!it || qty <= 0) return null;
+  const unitCost = (lotId && LOTS.find(function(l){ return l.id === lotId; })) ? Number(LOTS.find(function(l){ return l.id === lotId; }).unitCost) || 0 : Number(it.cost) || 0;
+  if (it.trackLots && lotId){
+    const lot = LOTS.find(function(l){ return l.id === lotId && l.itemId === itemId; });
+    if (!lot) return null;
+    const take = Math.min(qty, Number(lot.qtyRemaining) || 0);
+    lot.qtyRemaining = (Number(lot.qtyRemaining) || 0) - take;
+    invRecordMove({ itemId:itemId, lotId:lot.id, type:'waste', qty:-take, unitCost:unitCost,
+      totalCost:lcfRound(take * unitCost), reason:reason || 'Merma', note:note || '', ref:'' });
+    invSyncStockFromLots(itemId);
+  } else if (it.trackLots){
+    let pending = qty;
+    invLotsFor(itemId).filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0; })
+      .sort(function(a,b){ return String(a.expiresAt || '').localeCompare(String(b.expiresAt || '')); })
+      .forEach(function(l){
+        if (pending <= 0) return;
+        const take = Math.min(pending, Number(l.qtyRemaining) || 0);
+        l.qtyRemaining -= take; pending -= take;
+        invRecordMove({ itemId:itemId, lotId:l.id, type:'waste', qty:-take, unitCost:Number(l.unitCost) || 0,
+          totalCost:lcfRound(take * (Number(l.unitCost) || 0)), reason:reason || 'Merma', note:note || '', ref:'' });
+      });
+    invSyncStockFromLots(itemId);
+  } else {
+    const take = Math.min(qty, Number(it.stock) || 0);
+    it.stock = Math.max(0, (Number(it.stock) || 0) - take);
+    invRecordMove({ itemId:itemId, lotId:null, type:'waste', qty:-take, unitCost:unitCost,
+      totalCost:lcfRound(take * unitCost), reason:reason || 'Merma', note:note || '', ref:'' });
+  }
+  lcfPersistLots(); invPersist();
+  return true;
+}
+function invResetInventoryData(){
+  LOTS = lcfSeedLots();
+  STOCK_MOVES = lcfSeedMoves();
+  COUNTS = [];
+  PURCHASE_ORDERS = [{ id:'OC-338', supplier:'Jardines MX', status:'pending', lines:[
+    { itemId:'rosa', qty:200, cost:24, received:false },
+    { itemId:'gypsophila', qty:50, cost:18, received:false }
+  ] }];
+  receiveOrderId = null;
+  invEnsureInitialLots();
+  invSyncAllStock();
+  lcfPersistLots(); lcfPersistMoves(); lcfPersistCounts(); lcfPersistPurchases(); invPersist();
+}
 
 /* ===== TPV v3: datos compartidos (órdenes, turnos, modificadores, layout) ===== */
 const MODIFIERS_SEED = [
@@ -2191,6 +2662,7 @@ function lcfSeedOrders(){
     lcfBuildSeedOrder(1043, 'Roberto Díaz', [{id:'caja', qty:1}], {method:'tarjeta', shiftId:'T-118', createdAt:lcfHoursAgo(3)}),
     lcfBuildSeedOrder(1044, 'Corporativo Jardines', [{id:'primaveral', qty:1}, {id:'chocolate', qty:1}], {method:'transferencia', shiftId:'T-118', createdAt:lcfHoursAgo(2)}),
     lcfBuildSeedOrder(1045, 'Laura Gómez', [{id:'tulipanes', qty:1}], {status:'open', shiftId:null}),
+    lcfBuildSeedOrder(1046, 'Evento Corporativo', [{id:'rosa', qty:24}, {id:'follaje', qty:2}, {id:'base-grande', qty:1}], {status:'open', shiftId:null}),
     lcfBuildSeedOrder(1040, 'Luis Hernández', [{id:'ramo', qty:1}, {id:'tarjeta', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(3),
       refund:{qty:1, method:'efectivo', reason:'Tarjeta dañada'}}),
     lcfBuildSeedOrder(1039, 'Ana Sofía Ramírez', [{id:'primaveral', qty:1}], {method:'tarjeta', createdAt:lcfDaysAgo(1)}),
@@ -2250,60 +2722,156 @@ function lcfResetTpvData(){
 }
 
 function inventoryTab(name){
-  const art = document.getElementById('invArticulos');
-  const lot = document.getElementById('invLotes');
-  if (!art || !lot) return;
-  art.hidden = name !== 'articulos';
-  lot.hidden = name !== 'lotes';
+  const map = { articulos:'invArticulos', lotes:'invLotes', reservas:'invReservas', mermas:'invMermas', conteo:'invConteo' };
+  Object.keys(map).forEach(function(k){ const el = document.getElementById(map[k]); if (el) el.hidden = k !== name; });
   document.querySelectorAll('#invTabs .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === name); });
+  if (name === 'lotes') lotRender();
+  if (name === 'reservas') reservationsRender();
+  if (name === 'mermas') wasteRender();
+  if (name === 'conteo') countRender();
+}
+
+function invFilterChange(){ invRender(); }
+function invDate(dateStr){
+  if (!dateStr) return '—';
+  const d = new Date(dateStr + (dateStr.length <= 10 ? 'T00:00:00' : ''));
+  return isNaN(d) ? '—' : d.toLocaleDateString('es-MX', { day:'2-digit', month:'short' });
+}
+function invMonthKey(value){
+  const d = value ? new Date(value) : new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+function invStatusFor(it, available){
+  if (!it.active) return { label:'Inactivo', cls:'b-muted' };
+  if ((Number(it.stock) || 0) >= 999) return { label:'Servicio', cls:'b-muted' };
+  if (available <= 0) return { label:'Agotado', cls:'b-red' };
+  if (available <= (Number(it.minStock) || 0)) return { label:'Bajo', cls:'b-amber' };
+  return { label:'Disponible', cls:'b-green' };
 }
 
 function invRender(){
   const body = document.getElementById('invTableBody');
   if (!body) return;
+  const q = ((document.getElementById('invSearch') || {}).value || '').trim().toLowerCase();
+  const cat = (document.getElementById('invCatFilter') || {}).value || '';
+  const onlyLow = !!(document.getElementById('invLowFilter') || {}).checked;
   const items = INVENTORY.slice().sort(function(a,b){ return String(a.category).localeCompare(String(b.category)) || String(a.name).localeCompare(String(b.name)); });
-  body.innerHTML = items.map(function(it){
-    let stockBadge;
-    if (!it.active) stockBadge = '<span class="badge b-muted">Inactivo</span>';
-    else if (it.stock <= 0) stockBadge = '<span class="badge b-red">Agotado</span>';
-    else if (it.stock <= 5) stockBadge = '<span class="badge b-amber">Bajo</span>';
-    else stockBadge = '<span class="badge b-green">Disponible</span>';
-    const stockText = it.stock >= 999 ? '—' : it.stock;
-    return '<tr>'
+  const rows = [];
+  items.forEach(function(it){
+    const onHand = invOnHand(it);
+    const reserved = invReservedQty(it.id);
+    const available = invAvailableUnits(it);
+    const isService = (Number(it.stock) || 0) >= 999;
+    const isRecipe = invRecipeFor(it).length > 0;
+    const low = it.active && !isService && available <= (Number(it.minStock) || 0);
+    if (cat && it.category !== cat) return;
+    if (q && (it.name + ' ' + (it.sku || '') + ' ' + (it.desc || '')).toLowerCase().indexOf(q) === -1) return;
+    if (onlyLow && !low) return;
+    const status = invStatusFor(it, available);
+    const stockText = isService ? '—' : (isRecipe ? 'Receta' : onHand);
+    const reservedText = isService || isRecipe ? '—' : reserved;
+    const availableText = isService ? '—' : available;
+    const extra = isRecipe ? 'Receta: ' + invRecipeFor(it).length + ' componentes' : (it.perishable ? 'Perecedero · vida ' + (it.shelfLifeDays || 0) + ' d' : '');
+    rows.push('<tr>'
       + '<td class="mono" style="font-size:12px">' + (it.sku || '—') + '</td>'
-      + '<td><div class="strong">' + it.name + '</div><div class="muted" style="font-size:12px">' + (it.desc || '') + '</div></td>'
+      + '<td><div class="strong">' + it.name + '</div><div class="muted" style="font-size:12px">' + (extra || it.desc || '') + '</div></td>'
       + '<td>' + it.category + '</td>'
       + '<td class="right mono">' + invMoney(it.price) + '</td>'
       + '<td class="right mono">' + invMoney(it.cost) + '</td>'
-      + '<td>' + (it.taxable ? '<span class="badge b-sage">Sí</span>' : '<span class="badge b-muted">No</span>') + '</td>'
+      + '<td class="right mono">' + (isService ? '—' : (Number(it.minStock) || 0)) + '</td>'
       + '<td class="right mono">' + stockText + '</td>'
-      + '<td>' + stockBadge + '</td>'
-      + '<td><div class="inv-actions"><button class="icon-mini" onclick="invEdit(\'' + it.id + '\')" title="Editar"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td>'
-      + '</tr>';
-  }).join('');
+      + '<td class="right mono">' + reservedText + '</td>'
+      + '<td class="right mono ' + (low ? 'lot-low' : '') + '">' + availableText + '</td>'
+      + '<td><span class="badge ' + status.cls + '">' + status.label + '</span></td>'
+      + '<td><div class="inv-actions">'
+      + '<button class="icon-mini" onclick="invEdit(\'' + it.id + '\')" title="Editar"><svg class="icon"><use href="#i-edit"></use></svg></button>'
+      + (it.trackLots ? '<button class="icon-mini" onclick="openLotModal(null,\'' + it.id + '\')" title="Nuevo lote"><svg class="icon"><use href="#i-plus"></use></svg></button>' : '')
+      + (!isRecipe && !isService ? '<button class="icon-mini" onclick="openWasteModal(\'' + it.id + '\')" title="Merma"><svg class="icon"><use href="#i-alert"></use></svg></button>' : '')
+      + '</div></td>'
+      + '</tr>');
+  });
+  body.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="11" class="muted">Sin artículos que coincidan.</td></tr>';
   const active = items.filter(function(i){ return i.active; });
-  const low = active.filter(function(i){ return i.stock <= 5 && i.stock < 999; }).length;
-  const value = active.reduce(function(s,i){ return s + (i.price * (i.stock >= 999 ? 0 : i.stock)); }, 0);
+  const low = active.filter(function(i){
+    if ((Number(i.stock) || 0) >= 999) return false;
+    return invAvailableUnits(i) <= (Number(i.minStock) || 0);
+  }).length;
+  const value = active.reduce(function(s,i){
+    if ((Number(i.stock) || 0) >= 999 || invRecipeFor(i).length) return s;
+    return s + (Number(i.price) || 0) * invOnHand(i);
+  }, 0);
   const tax = active.filter(function(i){ return i.taxable; }).length;
   const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
   setText('invActive', active.length);
   setText('invLow', low);
   setText('invValue', invMoney(value));
   setText('invTax', tax);
+  if (typeof lotRender === 'function') lotRender();
+  if (typeof reservationsRender === 'function') reservationsRender();
+  if (typeof wasteRender === 'function') wasteRender();
+  if (typeof countRender === 'function') countRender();
   if (typeof posRenderProducts === 'function') posRenderProducts();
   if (typeof quoteRender === 'function') quoteRender();
 }
 
+/* ===== Receta / artículo ===== */
 let invEditingId = null;
+let invRecipeDraft = [];
+function invRenderRecipeEditor(){
+  const box = document.getElementById('artRecipeEditor');
+  if (!box) return;
+  if (!invRecipeDraft.length){
+    box.innerHTML = '<p class="muted" style="font-size:12px">Sin componentes.</p>';
+    return;
+  }
+  const options = INVENTORY.filter(function(it){ return it.active && it.id !== invEditingId; })
+    .sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+  box.innerHTML = invRecipeDraft.map(function(r, i){
+    return '<div class="recipe-row">'
+      + '<select onchange="invRecipeSet(' + i + ',\'itemId\',this.value)">'
+      + options.map(function(it){ return '<option value="' + it.id + '"' + (r.itemId === it.id ? ' selected' : '') + '>' + it.name + ' (' + (it.unit || 'pieza') + ')</option>'; }).join('')
+      + '</select>'
+      + '<input type="number" min="0" step="1" value="' + (Number(r.qty) || 1) + '" onchange="invRecipeSet(' + i + ',\'qty\',this.value)">'
+      + '<button type="button" class="mini-btn danger" onclick="invRemoveRecipeRow(' + i + ')" title="Quitar">×</button>'
+      + '</div>';
+  }).join('');
+}
+function invAddRecipeRow(){
+  const options = INVENTORY.filter(function(it){ return it.active && it.id !== invEditingId; });
+  invRecipeDraft.push({ itemId: options.length ? options[0].id : '', qty:1 });
+  invRenderRecipeEditor();
+}
+function invRecipeSet(i, field, value){
+  if (!invRecipeDraft[i]) return;
+  invRecipeDraft[i][field] = field === 'qty' ? (parseInt(value, 10) || 1) : value;
+}
+function invRemoveRecipeRow(i){ invRecipeDraft.splice(i, 1); invRenderRecipeEditor(); }
+function invTogglePerishable(){
+  const el = document.getElementById('artPerishable');
+  const note = document.getElementById('artLotNote');
+  if (note) note.textContent = el && el.checked ? 'El stock se controla por lotes y caducidad.' : '';
+}
+function invCategoryChange(){
+  const cat = (document.getElementById('artCategory') || {}).value;
+  const perishable = document.getElementById('artPerishable');
+  if (perishable && (cat === 'Flores' || cat === 'Plantas')) perishable.checked = true;
+  invTogglePerishable();
+}
+
 function invNew(){
   invEditingId = null;
+  invRecipeDraft = [];
   document.getElementById('articleModalTitle').textContent = 'Nuevo artículo';
-  ['artName','artSku','artPrice','artCost','artStock','artDesc'].forEach(function(id){ document.getElementById(id).value = ''; });
+  ['artName','artSku','artPrice','artCost','artStock','artDesc','artShelfLife'].forEach(function(id){ const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('artMinStock').value = '5';
   document.getElementById('artCategory').value = 'Ramos';
   document.getElementById('artUnit').value = 'pieza';
+  document.getElementById('artPerishable').checked = false;
   document.getElementById('artTax').checked = true;
   document.getElementById('artActive').checked = true;
   document.getElementById('artPos').checked = true;
+  invTogglePerishable();
+  invRenderRecipeEditor();
   openModal('articleModal');
 }
 
@@ -2311,6 +2879,7 @@ function invEdit(id){
   const it = invItem(id);
   if (!it) return;
   invEditingId = id;
+  invRecipeDraft = invRecipeFor(it).map(function(r){ return { itemId:r.itemId, qty:Number(r.qty) || 1 }; });
   document.getElementById('articleModalTitle').textContent = 'Editar artículo';
   document.getElementById('artName').value = it.name;
   document.getElementById('artSku').value = it.sku || '';
@@ -2319,23 +2888,30 @@ function invEdit(id){
   document.getElementById('artPrice').value = it.price;
   document.getElementById('artCost').value = it.cost;
   document.getElementById('artStock').value = it.stock;
+  document.getElementById('artMinStock').value = it.minStock != null ? it.minStock : 5;
+  document.getElementById('artShelfLife').value = it.shelfLifeDays || '';
+  document.getElementById('artPerishable').checked = !!it.perishable;
   document.getElementById('artDesc').value = it.desc || '';
   document.getElementById('artTax').checked = !!it.taxable;
   document.getElementById('artActive').checked = !!it.active;
   document.getElementById('artPos').checked = !!it.pos;
+  invTogglePerishable();
+  invRenderRecipeEditor();
   openModal('articleModal');
 }
 
 function invReset(){
-  INVENTORY = INV_SEED.map(function(i){ return Object.assign({}, i); });
+  INVENTORY = INV_SEED.map(function(i){ return invNormalizeItem(Object.assign({}, i)); });
   invPersist();
+  invResetInventoryData();
   lcfResetTpvData();
+  purchasesRender();
   invRender();
   if (typeof posRenderCats === 'function') posRenderCats();
   if (typeof posRender === 'function') posRender();
   if (typeof finRender === 'function') finRender();
   if (typeof dashRender === 'function') dashRender();
-  showToast('Datos demo restaurados: inventario, ventas y caja');
+  showToast('Datos demo restaurados: inventario, lotes, ventas y caja');
 }
 
 function invSave(){
@@ -2345,6 +2921,12 @@ function invSave(){
   if (price <= 0){ showToast('El precio debe ser mayor a 0'); return; }
   const category = document.getElementById('artCategory').value;
   const posCat = ['Ramos','Arreglos','Plantas','Extras'].indexOf(category) !== -1 ? category : 'Extras';
+  const perishable = document.getElementById('artPerishable').checked;
+  const recipe = invRecipeDraft.filter(function(r){ return r.itemId && Number(r.qty) > 0; })
+    .map(function(r){ return { itemId:r.itemId, qty:Number(r.qty) || 1 }; });
+  const trackLots = perishable && !recipe.length;
+  const existing = invEditingId ? invItem(invEditingId) : null;
+  const inputStock = parseInt(document.getElementById('artStock').value, 10) || 0;
   const data = {
     name: name,
     sku: (document.getElementById('artSku').value || '').trim() || ('ART-' + String(Date.now()).slice(-5)),
@@ -2353,26 +2935,497 @@ function invSave(){
     unit: document.getElementById('artUnit').value,
     price: price,
     cost: parseFloat(document.getElementById('artCost').value) || 0,
-    stock: parseInt(document.getElementById('artStock').value, 10) || 0,
+    stock: (existing && existing.trackLots) ? existing.stock : inputStock,
+    minStock: parseInt(document.getElementById('artMinStock').value, 10) || 0,
+    perishable: perishable,
+    shelfLifeDays: parseInt(document.getElementById('artShelfLife').value, 10) || 0,
+    trackLots: trackLots,
+    recipe: recipe,
     desc: (document.getElementById('artDesc').value || '').trim(),
     taxable: document.getElementById('artTax').checked,
     active: document.getElementById('artActive').checked,
     pos: document.getElementById('artPos').checked
   };
-  if (invEditingId){
-    const it = invItem(invEditingId);
-    if (it) Object.assign(it, data);
+  let savedId = invEditingId;
+  if (existing){
+    Object.assign(existing, data);
   } else {
     data.id = 'itm-' + Date.now();
     data.icon = 'i-flower';
     data.tone = '';
     INVENTORY.push(data);
+    savedId = data.id;
+  }
+  const saved = invItem(savedId);
+  const hasLots = saved && invLotsFor(saved.id).length > 0;
+  if (saved && saved.trackLots && !hasLots){
+    const qty = existing ? Math.max(0, Number(existing.stock) || inputStock) : inputStock;
+    if (qty > 0) invCreateLot(saved.id, qty, { notes:'Lote inicial', reason:'Lote inicial' });
   }
   invPersist();
   invRender();
   closeModal('articleModal');
-  showToast(invEditingId ? 'Artículo actualizado' : 'Artículo agregado al inventario');
+  showToast(existing ? 'Artículo actualizado' : 'Artículo agregado al inventario');
   invEditingId = null;
+}
+
+/* ===== Lotes ===== */
+function lotRender(){
+  const body = document.getElementById('lotTableBody');
+  if (!body) return;
+  const q = ((document.getElementById('lotSearch') || {}).value || '').trim().toLowerCase();
+  const statusFilter = (document.getElementById('lotStatusFilter') || {}).value || '';
+  const alloc = invLotReservedAllocation();
+  const lots = LOTS.slice().sort(function(a,b){
+    const ea = a.expiresAt || '9999'; const eb = b.expiresAt || '9999';
+    return ea.localeCompare(eb);
+  });
+  const rows = [];
+  lots.forEach(function(l){
+    const it = invItem(l.itemId);
+    if (!it) return;
+    const st = invLotStatus(l);
+    const reserved = alloc[l.id] || 0;
+    const available = st.key === 'expired' ? 0 : Math.max(0, (Number(l.qtyRemaining) || 0) - reserved);
+    if (statusFilter && st.key !== statusFilter) return;
+    if (q && ((l.code || '') + ' ' + it.name).toLowerCase().indexOf(q) === -1) return;
+    rows.push('<tr>'
+      + '<td class="strong mono" style="font-size:12px">' + l.code + '</td>'
+      + '<td>' + it.name + '</td>'
+      + '<td>' + invDate(l.receivedAt) + '</td>'
+      + '<td>' + invDate(l.expiresAt) + '</td>'
+      + '<td class="right mono">' + l.qtyRemaining + '</td>'
+      + '<td class="right mono">' + reserved + '</td>'
+      + '<td class="right mono">' + available + '</td>'
+      + '<td class="right mono">' + invMoney(l.unitCost) + '</td>'
+      + '<td>' + (l.supplier || '—') + '</td>'
+      + '<td><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
+      + '<td><div class="inv-actions">'
+      + '<button class="icon-mini" onclick="openWasteModal(\'' + it.id + '\',\'' + l.id + '\')" title="Merma"><svg class="icon"><use href="#i-alert"></use></svg></button>'
+      + '<button class="icon-mini" onclick="openLotMoves(\'' + l.id + '\')" title="Movimientos"><svg class="icon"><use href="#i-columns"></use></svg></button>'
+      + '</div></td>'
+      + '</tr>');
+  });
+  body.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="11" class="muted">Sin lotes que coincidan.</td></tr>';
+  const activeLots = lots.filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0 && invLotStatus(l).key !== 'expired'; });
+  const expiring = lots.filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0 && invLotStatus(l).key === 'expiring'; });
+  const expired = lots.filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0 && invLotStatus(l).key === 'expired'; });
+  const value = lots.reduce(function(s,l){ return s + (Number(l.qtyRemaining) || 0) * (Number(l.unitCost) || 0); }, 0);
+  const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('lotActive', activeLots.length);
+  setText('lotExpiring', expiring.length);
+  setText('lotExpired', expired.length);
+  setText('lotValue', invMoney(value));
+  const banner = document.getElementById('lotBanner');
+  const bannerText = document.getElementById('lotBannerText');
+  if (banner && bannerText){
+    const alerts = expiring.concat(expired);
+    if (alerts.length){
+      banner.hidden = false;
+      bannerText.innerHTML = '<strong>Alerta de caducidad:</strong> ' + alerts.map(function(l){
+        const it = invItem(l.itemId);
+        return l.code + ' · ' + (it ? it.name : '') + ' (' + invLotStatus(l).label + ')';
+      }).join(' · ') + ' requieren rotación o merma.';
+    } else {
+      banner.hidden = true;
+    }
+  }
+}
+function openLotModal(_unused, itemId){
+  const sel = document.getElementById('lotItem');
+  const items = INVENTORY.filter(function(it){ return it.active && it.trackLots; });
+  if (!items.length){ showToast('Primero crea un artículo perecedero'); return; }
+  sel.innerHTML = items.map(function(it){ return '<option value="' + it.id + '">' + it.name + '</option>'; }).join('');
+  if (itemId && items.some(function(it){ return it.id === itemId; })) sel.value = itemId;
+  document.getElementById('lotQty').value = '';
+  document.getElementById('lotSupplier').value = '';
+  document.getElementById('lotNotes').value = '';
+  document.getElementById('lotReceived').value = lcfDateOnly();
+  lotModalItemChange();
+  openModal('lotModal');
+}
+function lotModalItemChange(){
+  const it = invItem((document.getElementById('lotItem') || {}).value);
+  if (!it) return;
+  document.getElementById('lotCost').value = it.cost || 0;
+  const received = document.getElementById('lotReceived').value || lcfDateOnly();
+  document.getElementById('lotExpires').value = it.perishable ? lcfAddDays(received, it.shelfLifeDays || 0) : '';
+}
+function lotModalDates(){
+  const it = invItem((document.getElementById('lotItem') || {}).value);
+  const received = document.getElementById('lotReceived').value || lcfDateOnly();
+  if (it && it.perishable) document.getElementById('lotExpires').value = lcfAddDays(received, it.shelfLifeDays || 0);
+}
+function saveLot(){
+  const itemId = (document.getElementById('lotItem') || {}).value;
+  const qty = parseInt(document.getElementById('lotQty').value, 10) || 0;
+  if (!itemId || qty <= 0){ showToast('Indica cantidad y artículo'); return; }
+  const lot = invCreateLot(itemId, qty, {
+    unitCost: parseFloat(document.getElementById('lotCost').value) || 0,
+    supplier: (document.getElementById('lotSupplier').value || '').trim(),
+    receivedAt: document.getElementById('lotReceived').value || lcfDateOnly(),
+    expiresAt: document.getElementById('lotExpires').value || null,
+    notes: (document.getElementById('lotNotes').value || '').trim(),
+    reason: 'Entrada de lote'
+  });
+  if (!lot) return;
+  closeModal('lotModal');
+  invRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Lote ' + lot.code + ' creado con ' + qty + ' unidades');
+}
+function openLotMoves(lotId){
+  const lot = LOTS.find(function(l){ return l.id === lotId; });
+  const it = lot ? invItem(lot.itemId) : null;
+  const title = document.getElementById('movesTitle');
+  if (title) title.textContent = 'Movimientos · ' + (lot ? lot.code : '');
+  const body = document.getElementById('movesBody');
+  if (!body) return;
+  const moves = STOCK_MOVES.filter(function(m){ return m.lotId === lotId; }).sort(function(a,b){ return new Date(b.at) - new Date(a.at); });
+  body.innerHTML = (it ? '<p class="muted" style="margin-bottom:8px">' + it.name + '</p>' : '')
+    + (moves.length ? moves.map(function(m){
+        return '<div class="fin-list-row"><div><strong>' + m.type + '</strong><span class="sub">' + finDate(m.at) + ' · ' + (m.reason || '') + '</span></div>'
+          + '<span class="fin-amount ' + (Number(m.qty) < 0 ? 'neg' : 'pos') + '">' + (Number(m.qty) > 0 ? '+' : '') + m.qty + '</span></div>';
+      }).join('') : '<p class="muted">Sin movimientos.</p>');
+  openModal('movesModal');
+}
+
+/* ===== Mermas ===== */
+function wasteRender(){
+  const body = document.getElementById('wasteTableBody');
+  if (!body) return;
+  const month = invMonthKey();
+  const moves = STOCK_MOVES.filter(function(m){ return m.type === 'waste'; });
+  const monthMoves = moves.filter(function(m){ return invMonthKey(m.at) === month; });
+  const todayMoves = moves.filter(function(m){ return lcfDayKey(m.at) === lcfTodayKey(); });
+  const monthCost = monthMoves.reduce(function(s,m){ return s + (Number(m.totalCost) || 0); }, 0);
+  const monthUnits = monthMoves.reduce(function(s,m){ return s + Math.abs(Number(m.qty) || 0); }, 0);
+  const todayCost = todayMoves.reduce(function(s,m){ return s + (Number(m.totalCost) || 0); }, 0);
+  const sales = ORDERS.filter(function(o){ return o.status !== 'open' && invMonthKey(o.createdAt) === month; })
+    .reduce(function(s,o){ return s + (Number(o.totals.total) || 0); }, 0);
+  const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('wasteMonth', invMoney(monthCost));
+  setText('wasteUnits', monthUnits);
+  setText('wastePct', (sales > 0 ? Math.round((monthCost / sales) * 1000) / 10 : 0) + '%');
+  setText('wasteToday', invMoney(todayCost));
+  const rows = moves.slice().sort(function(a,b){ return new Date(b.at) - new Date(a.at); });
+  body.innerHTML = rows.length ? rows.map(function(m){
+    const it = invItem(m.itemId);
+    const lot = m.lotId ? LOTS.find(function(l){ return l.id === m.lotId; }) : null;
+    return '<tr><td>' + finDate(m.at) + '</td><td>' + (it ? it.name : m.itemId) + '</td><td class="mono" style="font-size:12px">' + (lot ? lot.code : '—') + '</td>'
+      + '<td class="right mono">' + Math.abs(Number(m.qty) || 0) + '</td><td class="right mono">' + invMoney(m.totalCost) + '</td>'
+      + '<td>' + (m.reason || '—') + '</td><td>' + (m.note || '—') + '</td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted">Sin mermas registradas.</td></tr>';
+}
+function openWasteModal(itemId, lotId){
+  const sel = document.getElementById('wasteItem');
+  const items = INVENTORY.filter(function(it){ return it.active && (Number(it.stock) || 0) < 999 && !invRecipeFor(it).length; });
+  if (!items.length){ showToast('No hay artículos para dar de baja'); return; }
+  sel.innerHTML = items.map(function(it){ return '<option value="' + it.id + '">' + it.name + '</option>'; }).join('');
+  if (itemId && items.some(function(it){ return it.id === itemId; })) sel.value = itemId;
+  document.getElementById('wasteQty').value = '';
+  document.getElementById('wasteNote').value = '';
+  document.getElementById('wasteReason').value = 'Caducidad';
+  wasteItemChange();
+  if (lotId){
+    const lotSel = document.getElementById('wasteLot');
+    if (lotSel && lotSel.querySelector('option[value="' + lotId + '"]')) lotSel.value = lotId;
+  }
+  wastePreview();
+  openModal('wasteModal');
+}
+function wasteItemChange(){
+  const it = invItem((document.getElementById('wasteItem') || {}).value);
+  const field = document.getElementById('wasteLotField');
+  const sel = document.getElementById('wasteLot');
+  if (!it || !sel || !field) return;
+  if (it.trackLots){
+    field.hidden = false;
+    const lots = invLotsFor(it.id).filter(function(l){ return (Number(l.qtyRemaining) || 0) > 0; });
+    sel.innerHTML = lots.map(function(l){ return '<option value="' + l.id + '">' + l.code + ' · ' + l.qtyRemaining + ' disp.</option>'; }).join('')
+      || '<option value="">Sin lotes con existencia</option>';
+  } else {
+    field.hidden = true;
+    sel.innerHTML = '<option value="">—</option>';
+  }
+  wastePreview();
+}
+function wastePreview(){
+  const itemId = (document.getElementById('wasteItem') || {}).value;
+  const lotId = (document.getElementById('wasteLot') || {}).value;
+  const qty = parseInt((document.getElementById('wasteQty') || {}).value, 10) || 0;
+  const it = invItem(itemId);
+  const lot = lotId ? LOTS.find(function(l){ return l.id === lotId; }) : null;
+  const unit = lot ? Number(lot.unitCost) || 0 : (it ? Number(it.cost) || 0 : 0);
+  const el = document.getElementById('wasteCost');
+  if (el) el.textContent = invMoney(qty * unit);
+}
+function saveWaste(){
+  const itemId = (document.getElementById('wasteItem') || {}).value;
+  const lotId = (document.getElementById('wasteLot') || {}).value || null;
+  const qty = parseInt(document.getElementById('wasteQty').value, 10) || 0;
+  const it = invItem(itemId);
+  if (!it || qty <= 0){ showToast('Indica artículo y cantidad'); return; }
+  if (it.trackLots && !lotId){ showToast('Selecciona el lote de la merma'); return; }
+  if (it.trackLots && lotId){
+    const lot = LOTS.find(function(l){ return l.id === lotId && l.itemId === itemId; });
+    if (!lot || qty > (Number(lot.qtyRemaining) || 0)){ showToast('La cantidad excede la existencia del lote'); return; }
+  }
+  if (!it.trackLots && qty > (Number(it.stock) || 0)){ showToast('La cantidad excede la existencia disponible'); return; }
+  const ok = invRegisterWaste(itemId, lotId, qty, document.getElementById('wasteReason').value, document.getElementById('wasteNote').value);
+  if (!ok){ showToast('No se pudo registrar la merma'); return; }
+  closeModal('wasteModal');
+  invRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Merma registrada · ' + qty + ' unidades');
+}
+
+/* ===== Recepción de compras ===== */
+function openReceiveModal(){
+  const oc = PURCHASE_ORDERS.find(function(o){ return o.status === 'pending'; });
+  if (!oc){ showToast('No hay órdenes de compra pendientes'); return; }
+  receiveOrderId = oc.id;
+  const header = document.getElementById('receiveHeader');
+  if (header) header.textContent = oc.id + ' · ' + oc.supplier;
+  document.getElementById('receiveSupplier').value = oc.supplier;
+  document.getElementById('receiveDate').value = lcfDateOnly();
+  const box = document.getElementById('receiveLines');
+  box.innerHTML = oc.lines.map(function(l, i){
+    const it = invItem(l.itemId);
+    return '<div class="fin-list-row" style="align-items:flex-start"><div style="flex:1">'
+      + '<strong>' + (it ? it.name : l.itemId) + '</strong><span class="sub">Pedido: ' + l.qty + ' ' + (it ? it.unit : '') + ' · caduca en ' + (it ? (it.shelfLifeDays || 0) : 0) + ' días</span>'
+      + '<div style="display:flex;gap:8px;margin-top:6px">'
+      + '<input id="recvQty-' + i + '" type="number" min="0" step="1" value="' + l.qty + '" style="max-width:110px" title="Cantidad recibida">'
+      + '<input id="recvCost-' + i + '" type="number" min="0" step="0.01" value="' + l.cost + '" style="max-width:110px" title="Costo unitario">'
+      + '</div></div></div>';
+  }).join('');
+  openModal('receiveModal');
+}
+function receivePurchase(){
+  const oc = PURCHASE_ORDERS.find(function(o){ return o.id === receiveOrderId; });
+  if (!oc || oc.status !== 'pending'){ showToast('Orden no disponible'); return; }
+  const supplier = (document.getElementById('receiveSupplier').value || oc.supplier).trim();
+  const receivedAt = document.getElementById('receiveDate').value || lcfDateOnly();
+  let count = 0;
+  oc.lines.forEach(function(l, i){
+    const qty = parseInt(document.getElementById('recvQty-' + i).value, 10) || 0;
+    const cost = parseFloat(document.getElementById('recvCost-' + i).value) || l.cost;
+    if (qty <= 0) return;
+    const it = invItem(l.itemId);
+    if (!it) return;
+    if (it.trackLots){
+      invCreateLot(l.itemId, qty, { unitCost:cost, supplier:supplier, receivedAt:receivedAt, reason:'Recepción de compra', ref:oc.id });
+    } else {
+      it.stock = (Number(it.stock) || 0) + qty;
+      invRecordMove({ itemId:l.itemId, lotId:null, type:'in', qty:qty, unitCost:cost, totalCost:lcfRound(qty * cost), reason:'Recepción de compra', ref:oc.id, note:'' });
+    }
+    l.received = true;
+    l.receivedQty = qty;
+    count++;
+  });
+  if (!count){ showToast('Indica al menos una cantidad recibida'); return; }
+  oc.status = 'received';
+  oc.receivedAt = receivedAt;
+  lcfPersistPurchases();
+  const badge = document.getElementById('oc338Status');
+  if (badge && oc.id === 'OC-338'){ badge.textContent = 'Recibida'; badge.className = 'badge b-sage'; }
+  invPersist(); lcfPersistLots(); lcfPersistMoves();
+  closeModal('receiveModal');
+  invRender();
+  purchasesRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Mercancía recibida · ' + count + ' lote(s) creados');
+}
+function purchasesRender(){
+  const oc = PURCHASE_ORDERS.find(function(o){ return o.id === 'OC-338'; });
+  const badge = document.getElementById('oc338Status');
+  const btn = document.getElementById('receiveBtn');
+  const received = !!(oc && oc.status === 'received');
+  if (badge){
+    badge.textContent = received ? 'Recibida' : 'Pendiente de recepción';
+    badge.className = 'badge ' + (received ? 'b-sage' : 'b-amber');
+  }
+  if (btn){
+    btn.disabled = received;
+    btn.textContent = received ? 'Mercancía recibida' : 'Recibir mercancía';
+  }
+}
+
+/* ===== Conteo físico ===== */
+let invCountRows = [];
+function openCountModal(){
+  invCountRows = [];
+  INVENTORY.filter(function(it){ return it.active && (Number(it.stock) || 0) < 999 && !invRecipeFor(it).length; }).forEach(function(it){
+    if (it.trackLots){
+      invLotsFor(it.id).forEach(function(l){
+        invCountRows.push({ key:l.id, kind:'lot', itemId:it.id, lotId:l.id, label:it.name + ' · ' + l.code,
+          category:it.category, system:Number(l.qtyRemaining) || 0, counted:Number(l.qtyRemaining) || 0, unitCost:Number(l.unitCost) || 0 });
+      });
+    } else {
+      invCountRows.push({ key:'item-' + it.id, kind:'item', itemId:it.id, lotId:null, label:it.name,
+        category:it.category, system:Number(it.stock) || 0, counted:Number(it.stock) || 0, unitCost:Number(it.cost) || 0 });
+    }
+  });
+  document.getElementById('countSearch').value = '';
+  document.getElementById('countCatFilter').value = '';
+  document.getElementById('countNote').value = '';
+  document.getElementById('countMarkWaste').checked = false;
+  countRenderRows();
+  countUpdateTotal();
+  openModal('countModal');
+}
+function countRenderRows(){
+  const box = document.getElementById('countRows');
+  if (!box) return;
+  box.innerHTML = invCountRows.map(function(r){
+    const diff = r.counted - r.system;
+    return '<div class="count-row" data-key="' + r.key + '" data-cat="' + r.category + '" data-label="' + (r.label || '').toLowerCase() + '">'
+      + '<span>' + r.label + '</span>'
+      + '<span class="sys">' + r.system + '</span>'
+      + '<input type="number" min="0" step="1" value="' + r.counted + '" oninput="countInput(\'' + r.key + '\',this.value)">'
+      + '<span class="dif ' + (diff > 0 ? 'pos' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + diff + '</span>'
+      + '</div>';
+  }).join('') || '<p class="muted">No hay artículos contables.</p>';
+}
+function countInput(key, value){
+  const row = invCountRows.find(function(r){ return r.key === key; });
+  if (!row) return;
+  row.counted = parseInt(value, 10) || 0;
+  const el = document.querySelector('.count-row[data-key="' + key + '"] .dif');
+  if (el){
+    const diff = row.counted - row.system;
+    el.textContent = (diff > 0 ? '+' : '') + diff;
+    el.className = 'dif ' + (diff > 0 ? 'pos' : (diff < 0 ? 'neg' : ''));
+  }
+  countUpdateTotal();
+}
+function countUpdateTotal(){
+  const total = invCountRows.reduce(function(s,r){ return s + (r.counted - r.system); }, 0);
+  const el = document.getElementById('countDiffTotal');
+  if (el) el.textContent = (total > 0 ? '+' : '') + total;
+}
+function countFilterRows(){
+  const q = ((document.getElementById('countSearch') || {}).value || '').trim().toLowerCase();
+  const cat = (document.getElementById('countCatFilter') || {}).value || '';
+  document.querySelectorAll('#countRows .count-row').forEach(function(el){
+    const show = (!cat || el.dataset.cat === cat) && (!q || el.dataset.label.indexOf(q) !== -1);
+    el.style.display = show ? '' : 'none';
+  });
+}
+function saveCount(){
+  const lines = invCountRows.filter(function(r){ return r.counted !== r.system; });
+  if (!lines.length){ showToast('No hay diferencias que ajustar'); return; }
+  const markWaste = document.getElementById('countMarkWaste').checked;
+  const note = (document.getElementById('countNote').value || '').trim();
+  lines.forEach(function(r){
+    const diff = r.counted - r.system;
+    if (r.kind === 'lot'){
+      const lot = LOTS.find(function(l){ return l.id === r.lotId; });
+      if (!lot) return;
+      lot.qtyRemaining = r.counted;
+      invRecordMove({ itemId:r.itemId, lotId:r.lotId, type:(markWaste && diff < 0 ? 'waste' : 'count'),
+        qty:diff, unitCost:r.unitCost, totalCost:lcfRound(Math.abs(diff) * r.unitCost),
+        reason: markWaste && diff < 0 ? 'Merma por conteo' : 'Ajuste por conteo', note:note, ref:'' });
+      invSyncStockFromLots(r.itemId);
+    } else {
+      const it = invItem(r.itemId);
+      if (!it) return;
+      it.stock = r.counted;
+      invRecordMove({ itemId:r.itemId, lotId:null, type:(markWaste && diff < 0 ? 'waste' : 'count'),
+        qty:diff, unitCost:r.unitCost, totalCost:lcfRound(Math.abs(diff) * r.unitCost),
+        reason: markWaste && diff < 0 ? 'Merma por conteo' : 'Ajuste por conteo', note:note, ref:'' });
+    }
+  });
+  COUNTS.push({ id:'CNT-' + Date.now(), at:lcfNow(), user:ROLE_LABEL[currentRole] || 'Cajero', notes:note,
+    lines:lines.map(function(r){ return { itemId:r.itemId, lotId:r.lotId, label:r.label, systemQty:r.system, countedQty:r.counted,
+      difference:r.counted - r.system, markWaste:markWaste && (r.counted - r.system) < 0 }; }) });
+  invPersist(); lcfPersistLots(); lcfPersistMoves(); lcfPersistCounts();
+  closeModal('countModal');
+  invRender();
+  countRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Conteo aplicado · ' + lines.length + ' ajustes');
+}
+function countRender(){
+  const body = document.getElementById('countTableBody');
+  if (!body) return;
+  const rows = COUNTS.slice().sort(function(a,b){ return new Date(b.at) - new Date(a.at); });
+  body.innerHTML = rows.length ? rows.map(function(c){
+    const diffs = (c.lines || []).reduce(function(s,l){ return s + Math.abs(Number(l.difference) || 0); }, 0);
+    const cost = (c.lines || []).reduce(function(s,l){
+      const it = invItem(l.itemId);
+      return s + Math.abs(Number(l.difference) || 0) * (it ? Number(it.cost) || 0 : 0);
+    }, 0);
+    return '<tr><td>' + finDate(c.at) + '</td><td>' + (c.user || '—') + '</td><td class="right mono">' + (c.lines || []).length + '</td>'
+      + '<td class="right mono">' + diffs + '</td><td class="right mono">' + invMoney(cost) + '</td><td>' + (c.notes || '—') + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="muted">Sin conteos registrados.</td></tr>';
+}
+
+/* ===== Reservas ===== */
+function reservationsRender(){
+  const map = invReservationMap();
+  const orders = ORDERS.filter(function(o){ return o.status === 'open'; });
+  const rows = Object.keys(map).map(function(itemId){
+    const it = invItem(itemId);
+    if (!it) return null;
+    const reserved = map[itemId] || 0;
+    return { it:it, reserved:reserved, onHand:invOnHand(it), available:invAvailableUnits(it) };
+  }).filter(Boolean).sort(function(a,b){ return b.reserved - a.reserved; });
+  const units = rows.reduce(function(s,r){ return s + r.reserved; }, 0);
+  const value = rows.reduce(function(s,r){ return s + r.reserved * (Number(r.it.cost) || 0); }, 0);
+  const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('resOrders', orders.length);
+  setText('resUnits', units);
+  setText('resItems', rows.length);
+  setText('resValue', invMoney(value));
+  const agg = document.getElementById('resAggBody');
+  if (agg){
+    agg.innerHTML = rows.length ? rows.map(function(r){
+      return '<tr><td>' + r.it.name + '</td><td class="right mono">' + r.reserved + '</td><td class="right mono">' + r.onHand + '</td>'
+        + '<td class="right mono ' + (r.available <= 0 ? 'lot-low' : '') + '">' + r.available + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" class="muted">Sin reservas activas.</td></tr>';
+  }
+  const list = document.getElementById('resOrdersList');
+  if (list){
+    list.innerHTML = orders.length ? orders.map(function(o){
+      const names = (o.items || []).slice(0, 2).map(function(i){ return i.name + ' ×' + i.qty; }).join(', ');
+      const more = (o.items || []).length > 2 ? ' +' + ((o.items || []).length - 2) : '';
+      const totalReserved = (o.items || []).reduce(function(s,i){ return s + (Number(i.qty) || 0); }, 0);
+      return '<div class="order-row"><div><div class="id">' + o.id + '</div><div class="who">' + o.customer + '</div>'
+        + '<div class="meta">' + names + more + ' · ' + totalReserved + ' unidades</div></div>'
+        + '<div style="display:flex;align-items:center;gap:8px"><span class="fin-amount">' + invMoney(o.totals.total) + '</span>'
+        + '<button class="btn btn-secondary btn-sm" onclick="openOrderDetail(\'' + o.id + '\')">Ver pedido</button></div></div>';
+    }).join('') : '<p class="muted" style="font-size:13px">No hay pedidos abiertos reservando inventario.</p>';
+  }
+}
+function openOrderDetail(id){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  const title = document.getElementById('orderDetailTitle');
+  if (title) title.textContent = o.id + ' · ' + o.status;
+  const body = document.getElementById('orderDetailBody');
+  if (!body) return;
+  const rows = (o.items || []).map(function(i){
+    const it = i.itemId ? invItem(i.itemId) : null;
+    let extra = '';
+    if (it && invRecipeFor(it).length){
+      extra = '<div class="muted" style="font-size:11px">' + invRecipeFor(it).map(function(c){
+        const comp = invItem(c.itemId);
+        return (comp ? comp.name : c.itemId) + ' ×' + (c.qty * i.qty);
+      }).join(' · ') + '</div>';
+    }
+    return '<div class="list-row"><div><strong>' + i.name + ' ×' + i.qty + '</strong>' + extra + '</div>'
+      + '<span class="mono">' + invMoney(i.net != null ? i.net : i.price * i.qty) + '</span></div>';
+  }).join('');
+  body.innerHTML = '<p class="muted" style="margin-bottom:10px">' + o.customer + ' · ' + finDate(o.createdAt) + '</p>'
+    + '<div class="order-detail-items">' + (rows || '<p class="muted">Sin artículos.</p>') + '</div>'
+    + '<div class="summary-row total" style="margin-top:10px"><span>Total</span><span class="mono">' + invMoney(o.totals.total) + '</span></div>';
+  const actions = document.getElementById('orderDetailActions');
+  if (actions){
+    actions.innerHTML = '<button class="btn btn-ghost" data-close="orderDetailModal">Cerrar</button>'
+      + (o.status === 'open' ? '<button class="btn btn-primary" onclick="closeModal(\'orderDetailModal\');posResumeOrder(\'' + o.id + '\')">Recuperar en POS</button>' : '');
+  }
+  openModal('orderDetailModal');
 }
 
 /* ===== Cotización v2 ===== */
@@ -2430,7 +3483,7 @@ function quoteRender(){
   flowersEl.innerHTML = quoteItemsByCategory('Flores').map(function(f){
     const qty = quoteState.flowers[f.id] || 0;
     return '<div class="flower-row">'
-      + '<div><div class="fr-name">' + f.name + '</div><div class="fr-desc">' + (f.desc || '') + ' · Stock ' + f.stock + '</div></div>'
+      + '<div><div class="fr-name">' + f.name + '</div><div class="fr-desc">' + (f.desc || '') + ' · Disponible ' + invAvailableUnits(f) + '</div></div>'
       + '<div class="qty"><button onclick="quoteFlower(\'' + f.id + '\',-1)">−</button><span>' + qty + '</span><button onclick="quoteFlower(\'' + f.id + '\',1)">+</button></div>'
       + '<div class="fr-price">' + invMoney(f.price * qty) + '</div>'
       + '</div>';
@@ -2445,7 +3498,7 @@ function quoteRender(){
   extrasEl.innerHTML = quoteItemsByCategory('Extras').map(function(e){
     const qty = quoteState.extras[e.id] || 0;
     return '<div class="extra-row">'
-      + '<div><div class="fr-name">' + e.name + '</div><div class="fr-desc">' + (e.desc || '') + ' · Stock ' + e.stock + '</div></div>'
+      + '<div><div class="fr-name">' + e.name + '</div><div class="fr-desc">' + (e.desc || '') + ' · Disponible ' + invAvailableUnits(e) + '</div></div>'
       + '<div class="qty"><button onclick="quoteExtra(\'' + e.id + '\',-1)">−</button><span>' + qty + '</span><button onclick="quoteExtra(\'' + e.id + '\',1)">+</button></div>'
       + '<div class="fr-price">' + invMoney(e.price * qty) + '</div>'
       + '</div>';
@@ -2508,8 +3561,8 @@ function quoteFlower(id, delta){
   const f = invItem(id);
   const current = quoteState.flowers[id] || 0;
   const next = Math.max(0, current + delta);
-  if (delta > 0 && f && f.stock < 999 && next > f.stock){
-    showToast('Stock insuficiente de ' + f.name + ': hay ' + f.stock + '. Se permite continuar.');
+  if (delta > 0 && f && (Number(f.stock) || 0) < 999 && next > invAvailableUnits(f)){
+    showToast('Disponible insuficiente de ' + f.name + ': hay ' + invAvailableUnits(f) + '. Se permite continuar.');
   }
   quoteState.flowers[id] = next;
   quoteRender();
@@ -2518,8 +3571,8 @@ function quoteExtra(id, delta){
   const e = invItem(id);
   const current = quoteState.extras[id] || 0;
   const next = Math.max(0, current + delta);
-  if (delta > 0 && e && e.stock < 999 && next > e.stock){
-    showToast('Stock insuficiente de ' + e.name + ': hay ' + e.stock + '. Se permite continuar.');
+  if (delta > 0 && e && (Number(e.stock) || 0) < 999 && next > invAvailableUnits(e)){
+    showToast('Disponible insuficiente de ' + e.name + ': hay ' + invAvailableUnits(e) + '. Se permite continuar.');
   }
   quoteState.extras[id] = next;
   quoteRender();
@@ -2531,20 +3584,8 @@ function quoteSave(){ showToast('Cotización guardada (demo)'); }
 function quoteDeposit(){ showToast('Anticipo de ' + invMoney(quoteTotals().deposit) + ' registrado (demo)'); }
 function quoteConvert(){
   const base = invItem(quoteState.baseId);
-  if (base && base.stock < 999) base.stock = Math.max(0, base.stock - 1);
-  quoteItemsByCategory('Flores').forEach(function(f){
-    const q = quoteState.flowers[f.id] || 0;
-    if (q > 0 && f.stock < 999) f.stock = Math.max(0, f.stock - q);
-  });
   const wrap = invItem(quoteState.wrapId);
-  if (wrap && wrap.stock < 999) wrap.stock = Math.max(0, wrap.stock - 1);
   const card = quoteItemsByCategory('Tarjetas')[0];
-  if (quoteState.card && card && card.stock < 999) card.stock = Math.max(0, card.stock - 1);
-  quoteItemsByCategory('Extras').forEach(function(e){
-    const q = quoteState.extras[e.id] || 0;
-    if (q > 0 && e.stock < 999) e.stock = Math.max(0, e.stock - q);
-  });
-  invPersist();
   const ivaRate = quoteState.chargeIva ? 0.16 : 0;
   const qItems = [];
   function pushQuoteItem(it, qty){
@@ -2566,21 +3607,22 @@ function quoteConvert(){
     id:'PED-' + number, number:number, source:'quote', status:'open', customer:'María Fernanda López',
     cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId: shift ? shift.id : null,
     createdAt:lcfNow(), closedAt:null, items:qItems,
-    totals:lcfOrderTotalsFromItems(qItems, ivaRate), payments:[], refunds:[], ivaRate:ivaRate, stockReserved:true
+    totals:lcfOrderTotalsFromItems(qItems, ivaRate), payments:[], refunds:[], ivaRate:ivaRate, stockReserved:false
   });
   lcfPersistOrders();
   invRender();
   if (typeof dashRender === 'function') dashRender();
-  showToast('Pedido PED-' + number + ' creado desde cotización · inventario reservado');
+  showToast('Pedido PED-' + number + ' creado · inventario reservado hasta cobrar');
   showScreen(5);
 }
 
 document.addEventListener('DOMContentLoaded', function(){
   invRender();
   quoteRender();
+  purchasesRender();
   try {
     const invTab = new URLSearchParams(location.search).get('tab');
-    if (invTab === 'lotes' || invTab === 'articulos') inventoryTab(invTab);
+    if (['articulos','lotes','reservas','mermas','conteo'].indexOf(invTab) !== -1) inventoryTab(invTab);
   } catch(e){}
 });
 </script>
@@ -2659,8 +3701,10 @@ function posRenderProducts(){
     });
   }
   items.forEach(function(p){
-    const stockText = p.stock >= 999 ? 'Servicio' : ('Stock: ' + p.stock);
-    const stockClass = p.stock >= 999 ? '' : (p.stock <= 0 ? 'out' : (p.stock <= 5 ? 'low' : ''));
+    const avail = invAvailableUnits(p);
+    const isService = (Number(p.stock) || 0) >= 999;
+    const stockText = isService ? 'Servicio' : ('Disponible: ' + avail);
+    const stockClass = isService ? '' : (avail <= 0 ? 'out' : (avail <= (Number(p.minStock) || 0) ? 'low' : ''));
     html += '<button class="pos-tile ' + (p.tone || '') + '" onclick="posAdd(\'' + p.id + '\')">'
       + '<div class="pi"><svg class="icon"><use href="#' + (p.icon || 'i-flower') + '"></use></svg></div>'
       + '<div class="pt-name">' + p.name + '</div>'
@@ -2687,8 +3731,8 @@ function posAdd(id){
     return l.itemId === id && !l.custom && !(l.modifiers || []).length && !l.discount && !l.note;
   });
   const nextQty = (existing ? existing.qty : 0) + 1;
-  if (item.stock < 999 && nextQty > item.stock){
-    showToast('Stock insuficiente de ' + item.name + ': hay ' + item.stock + '. Se permite continuar.');
+  if ((Number(item.stock) || 0) < 999 && nextQty > invAvailableUnits(item)){
+    showToast('Disponible insuficiente de ' + item.name + ': hay ' + invAvailableUnits(item) + '. Se permite continuar.');
   }
   if (existing) existing.qty += 1;
   else posState.cart.push(posLineFromItem(item, 1));
@@ -2701,8 +3745,8 @@ function posQty(key, delta){
   const line = posState.cart[idx];
   if (delta > 0 && line.itemId){
     const item = invItem(line.itemId);
-    if (item && item.stock < 999 && line.qty + 1 > item.stock){
-      showToast('Stock insuficiente de ' + item.name + ': hay ' + item.stock + '. Se permite continuar.');
+    if (item && (Number(item.stock) || 0) < 999 && line.qty + 1 > invAvailableUnits(item)){
+      showToast('Disponible insuficiente de ' + item.name + ': hay ' + invAvailableUnits(item) + '. Se permite continuar.');
     }
   }
   line.qty += delta;
@@ -3022,6 +4066,7 @@ function posSaveOpenOrder(){
   posState.orderDiscount = null;
   posState.editingOrderId = null;
   posRender();
+  if (typeof invRender === 'function') invRender();
   showToast('Pedido ' + order.id + ' guardado como abierto');
 }
 
@@ -3163,9 +4208,7 @@ function posApplyRefund(){
   order.status = refundedQty >= totalQty ? 'refunded' : 'partially_refunded';
   if (restock){
     lines.forEach(function(l){
-      if (!l.itemId) return;
-      const it = invItem(l.itemId);
-      if (it && it.stock < 999) it.stock += l.qty;
+      if (l.itemId) invRestockItem(l.itemId, l.qty, order.id);
     });
     invPersist();
   }
@@ -3186,14 +4229,7 @@ function posCharge(){
   if (pay.error){ showToast(pay.error); return; }
   const order = posBuildOrder('paid', pay.payments);
   posStoreOrder(order);
-  if (!order.stockReserved){
-    posState.cart.forEach(function(l){
-      if (l.itemId){
-        const it = invItem(l.itemId);
-        if (it && it.stock < 999) it.stock = Math.max(0, it.stock - l.qty);
-      }
-    });
-  }
+  invConsumeOrder(order);
   invPersist();
   invRender();
   showToast('Venta ' + order.id + ' cobrada por ' + posMoney(t.total));
@@ -3908,6 +4944,35 @@ function dashRender(){
         + '<span class="status"><span class="dot dot-amber"></span>' + refunded + ' con devolución</span>'
         + '<span class="muted" style="font-size:12px;margin-left:auto">Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</span>';
     }
+  }
+
+  const expiryEl = document.getElementById('dashExpiryText');
+  if (expiryEl){
+    const alerts = LOTS.filter(function(l){
+      const st = invLotStatus(l);
+      return (Number(l.qtyRemaining) || 0) > 0 && (st.key === 'expiring' || st.key === 'expired');
+    });
+    if (alerts.length){
+      expiryEl.innerHTML = '<strong>' + alerts.length + ' lote' + (alerts.length === 1 ? '' : 's') + ' próximo' + (alerts.length === 1 ? '' : 's') + ' a caducar.</strong> '
+        + alerts.slice(0, 3).map(function(l){
+            const it = invItem(l.itemId);
+            return l.code + ' · ' + (it ? it.name : '') + ' (' + invLotStatus(l).label + ')';
+          }).join(' · ');
+    } else {
+      expiryEl.innerHTML = '<strong>Sin alertas de caducidad.</strong> Los lotes están dentro de su vida útil.';
+    }
+  }
+  const wasteValue = document.getElementById('dashWasteValue');
+  const wasteBar = document.getElementById('dashWasteBar');
+  const wasteNote = document.getElementById('dashWasteNote');
+  if (wasteValue && wasteBar && wasteNote){
+    const moves = STOCK_MOVES.filter(function(m){ return m.type === 'waste' && lcfDayKey(m.at) === lcfTodayKey(); });
+    const cost = moves.reduce(function(sum, m){ return sum + (Number(m.totalCost) || 0); }, 0);
+    const units = moves.reduce(function(sum, m){ return sum + Math.abs(Number(m.qty) || 0); }, 0);
+    const pct = s.net > 0 ? Math.round((cost / s.net) * 1000) / 10 : 0;
+    wasteValue.textContent = posMoney(cost);
+    wasteBar.style.width = Math.min(100, Math.round(pct * 10)) + '%';
+    wasteNote.textContent = pct + '% de la venta · ' + units + ' unidades dadas de baja';
   }
 }
 
