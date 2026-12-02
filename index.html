@@ -281,19 +281,23 @@ td .strong{font-weight:500}
 
 /* Dashboard editorial */
 .overline{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-weight:600;margin-bottom:6px}
-.hero{display:grid;grid-template-columns:1.25fr .85fr;background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-height:252px}
-.hero-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.hero{background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.hero-body{padding:32px 34px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px}
 .hero-amount{font-family:var(--font-serif);font-size:52px;line-height:1;color:var(--forest);font-weight:500;letter-spacing:-.01em;margin:6px 0 8px}
 .hero-delta{font-size:13px;color:var(--ink-60);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .delta-up{color:var(--green);font-weight:600;background:rgba(62,142,90,.12);padding:3px 9px;border-radius:999px;font-size:12px}
-.hero-meta{display:flex;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
-.hero-meta>div{flex:1;display:flex;flex-direction:column;gap:3px;padding-right:16px}
-.hero-meta>div+div{border-left:1px solid var(--line);padding-left:18px}
+.hero-meta{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:28px}
+.hero-meta>div{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0}
+.hero-meta>div:first-child{padding-top:0}
+.hero-meta>div:last-child{padding-bottom:0}
+.hero-meta>div+div{border-top:1px solid var(--line)}
 .meta-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-50)}
 .meta-value{font-family:var(--font-serif);font-size:22px;color:var(--forest);font-weight:500}
-.hero-photo{position:relative;min-height:252px}
-.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-caption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.93);backdrop-filter:blur(4px);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;color:var(--forest)}
+.upload-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;border:1.5px dashed rgba(62,86,68,.25);border-radius:12px;background:rgba(107,143,113,.04);cursor:pointer;transition:background .2s ease}
+.upload-zone:hover{background:var(--sage-10)}
+.upload-zone .icon{width:24px;height:24px;color:var(--sage)}
+.upload-zone strong{font-size:13px;font-weight:500;color:var(--forest)}
+.upload-zone small{font-size:11px;color:var(--ink-50)}
 .dash-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:stretch}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
@@ -317,10 +321,6 @@ td .strong{font-weight:500}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--ink-70);white-space:nowrap}
 .status .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .dot-sage{background:var(--sage)}.dot-amber{background:var(--amber)}.dot-red{background:var(--red)}.dot-forest{background:var(--forest)}
-.photo-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.photo-card img{width:100%;flex:1;min-height:190px;object-fit:cover;display:block}
-.pc-body{flex:0 0 auto;padding:16px 18px 18px}
-
 /* Modal */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(46,46,46,.35)}
 .modal.open{display:flex}
@@ -360,12 +360,10 @@ td .strong{font-weight:500}
   .report-grid{grid-template-columns:repeat(2,1fr)}
   .step-line{display:none}
   .dash-grid{grid-template-columns:1fr}
-  .hero{grid-template-columns:1fr}
-  .hero-photo{order:-1;min-height:210px}
-  .hero-body{padding:24px 22px}
+  .hero-body{padding:24px 22px;grid-template-columns:1fr;gap:18px}
   .hero-amount{font-size:38px}
-  .hero-meta{flex-wrap:wrap;gap:14px}
-  .hero-meta>div{padding:0;border:none}
+  .hero-meta{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:12px}
+  .hero-meta>div{padding:10px 0}
 }
 @media(max-width:560px){
   .product-grid{grid-template-columns:1fr}
@@ -375,20 +373,10 @@ td .strong{font-weight:500}
   .role-pill{display:none}
   h1{font-size:26px}
   .hero-amount{font-size:34px}
-  .hero-meta>div{flex:1 1 40%}
 }
 </style>
 </head>
 <body>
-
-<!-- Fotografías de demostración: Pexels (licencia gratuita, uso comercial permitido).
-  hero-rosas.jpg  · https://www.pexels.com/photo/bouquet-of-red-roses-in-close-up-view-1393437
-  ramo-eterno.jpg · https://www.pexels.com/photo/red-roses-in-bouquet-17352948
-  caja-rosas.jpg  · https://www.pexels.com/photo/a-bouquet-of-red-roses-11166470
-  tulipanes.jpg   · https://www.pexels.com/photo/a-bouquet-of-tulips-6633969
-  orquidea.jpg    · https://www.pexels.com/photo/orchid-plant-in-pot-12069513
-  arreglo-dia.jpg · https://www.pexels.com/photo/red-rose-bouquet-on-brown-wooden-table-6764324
--->
 
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 6.5 10.5 5 8.7 5.6 7 6.2 7 8.8 9 9.9"/><path d="M14.5 12c3 0 4.5-1.5 3.9-3.3-.6-1.7-3.2-1.7-4.3.3"/><path d="M12 14.5c0 3 1.5 4.5 3.3 3.9 1.7-.6 1.7-3.2-.3-4.3"/><path d="M9.5 12c-3 0-4.5 1.5-3.9 3.3.6 1.7 3.2 1.7 4.3-.3"/></symbol>
@@ -503,18 +491,16 @@ td .strong{font-weight:500}
 
         <div class="hero section-gap">
           <div class="hero-body">
-            <p class="overline">Vendido hoy</p>
-            <div class="hero-amount">$18,437.50</div>
-            <div class="hero-delta"><span class="delta-up">+9.4%</span> vs. ayer · 23 pedidos cobrados</div>
+            <div class="hero-main">
+              <p class="overline">Vendido hoy</p>
+              <div class="hero-amount">$18,437.50</div>
+              <div class="hero-delta"><span class="delta-up">+9.4%</span> vs. ayer · 23 pedidos cobrados</div>
+            </div>
             <div class="hero-meta">
               <div><span class="meta-label">Ticket promedio</span><span class="meta-value">$739.80</span></div>
               <div><span class="meta-label">Margen bruto</span><span class="meta-value">51.7%</span></div>
               <div><span class="meta-label">En producción</span><span class="meta-value">12</span></div>
             </div>
-          </div>
-          <div class="hero-photo">
-            <img src="assets/hero-rosas.jpg" alt="Ramo de rosas rojas de La Casa de las Flores">
-            <div class="hero-caption">Ramo Eterno · 24 rosas</div>
           </div>
         </div>
 
@@ -579,45 +565,30 @@ td .strong{font-weight:500}
           </div>
         </div>
 
-        <div class="dash-grid" style="align-items:start">
-          <div class="card">
-            <div class="card-head" style="margin-bottom:6px">
-              <div>
-                <h3>Pedidos de hoy</h3>
-                <p class="muted">Seguimiento hasta la entrega</p>
-              </div>
-              <button class="btn btn-ghost btn-sm" data-goto="5">Ver pipeline</button>
+        <div class="card">
+          <div class="card-head" style="margin-bottom:6px">
+            <div>
+              <h3>Pedidos de hoy</h3>
+              <p class="muted">Seguimiento hasta la entrega</p>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th class="right">Total</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr><td class="strong mono">#PED-1042</td><td>María Fernanda López</td><td>15:00–18:00</td><td class="right mono">$1,867.60</td><td><span class="status"><span class="dot dot-sage"></span>En producción</span></td></tr>
-                  <tr><td class="strong mono">#PED-1039</td><td>Roberto Díaz</td><td>16:00–18:00</td><td class="right mono">$1,240.00</td><td><span class="status"><span class="dot dot-amber"></span>En ruta</span></td></tr>
-                  <tr><td class="strong mono">#PED-1035</td><td>Ana Sofía Ramírez</td><td>17:00–19:00</td><td class="right mono">$980.40</td><td><span class="status"><span class="dot dot-red"></span>Entrega fallida</span></td></tr>
-                  <tr><td class="strong mono">#PED-1044</td><td>Corporativo Jardines</td><td>17:30</td><td class="right mono">$3,450.00</td><td><span class="status"><span class="dot dot-forest"></span>Confirmado</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-              <span class="status"><span class="dot dot-sage"></span>23 entregadas</span>
-              <span class="status"><span class="dot dot-amber"></span>1 en ruta</span>
-              <span class="status"><span class="dot dot-red"></span>1 fallida</span>
-              <span class="muted" style="font-size:12px;margin-left:auto">Actualizado 10:42 a.m.</span>
-            </div>
+            <button class="btn btn-ghost btn-sm" data-goto="5">Ver pipeline</button>
           </div>
-
-          <div class="card photo-card">
-            <img src="assets/arreglo-dia.jpg" alt="Florista preparando un arreglo">
-            <div class="pc-body">
-              <p class="overline">Arreglo del día</p>
-              <h3 style="margin-bottom:4px">Ramo Primaveral</h3>
-              <p class="muted" style="margin-bottom:12px">Tulipán y follaje de temporada · $890.00</p>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                <span class="status"><span class="dot dot-sage"></span>12 vendidos hoy</span>
-                <button class="btn btn-secondary btn-sm" data-goto="2">Vender</button>
-              </div>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th class="right">Total</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="strong mono">#PED-1042</td><td>María Fernanda López</td><td>15:00–18:00</td><td class="right mono">$1,867.60</td><td><span class="status"><span class="dot dot-sage"></span>En producción</span></td></tr>
+                <tr><td class="strong mono">#PED-1039</td><td>Roberto Díaz</td><td>16:00–18:00</td><td class="right mono">$1,240.00</td><td><span class="status"><span class="dot dot-amber"></span>En ruta</span></td></tr>
+                <tr><td class="strong mono">#PED-1035</td><td>Ana Sofía Ramírez</td><td>17:00–19:00</td><td class="right mono">$980.40</td><td><span class="status"><span class="dot dot-red"></span>Entrega fallida</span></td></tr>
+                <tr><td class="strong mono">#PED-1044</td><td>Corporativo Jardines</td><td>17:30</td><td class="right mono">$3,450.00</td><td><span class="status"><span class="dot dot-forest"></span>Confirmado</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+            <span class="status"><span class="dot dot-sage"></span>23 entregadas</span>
+            <span class="status"><span class="dot dot-amber"></span>1 en ruta</span>
+            <span class="status"><span class="dot dot-red"></span>1 fallida</span>
+            <span class="muted" style="font-size:12px;margin-left:auto">Actualizado 10:42 a.m.</span>
           </div>
         </div>
       </section>
@@ -889,6 +860,7 @@ td .strong{font-weight:500}
           </div>
           <div class="actions">
             <span class="badge b-sage">12 pedidos activos</span>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Foto de pedido subida (demo)')"><svg class="icon"><use href="#i-camera"/></svg>Subir foto</button>
             <button class="btn btn-primary btn-sm" onclick="showToast('Nuevo pedido creado (demo)')">Nuevo pedido</button>
           </div>
         </div>
@@ -1054,8 +1026,12 @@ td .strong{font-weight:500}
               <label>Notas</label>
               <textarea placeholder="Observaciones del armado…"></textarea>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" onclick="showToast('Foto adjunta al pedido (demo)')"><svg class="icon"><use href="#i-camera"/></svg>Adjuntar foto</button>
+            <div class="upload-zone" style="margin-top:14px" onclick="showToast('Foto de control de calidad subida (demo)')">
+              <svg class="icon"><use href="#i-camera"/></svg>
+              <strong>Subir foto de control de calidad</strong>
+              <small>JPG o PNG · máx. 5 MB</small>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
               <button class="btn btn-primary btn-sm" id="markReady" style="margin-left:auto" disabled onclick="showToast('Pedido #PED-1042 marcado como Listo (demo)')">Marcar listo</button>
             </div>
             <p class="muted" style="margin-top:10px;font-size:12px">“Marcar listo” se habilita al completar los 6 ítems del checklist.</p>
@@ -1129,7 +1105,6 @@ td .strong{font-weight:500}
                   <span class="badge b-sage" style="font-size:11px">En ruta</span>
                 </div>
                 <p class="muted" style="font-size:12px;margin-bottom:10px">María F. López · Zona Norte<br>Calle Juárez 145, Tamazula de Gordiano</p>
-                <div class="ph sm" style="margin-bottom:10px"><svg class="icon"><use href="#i-camera"/></svg></div>
                 <div class="sig-box">Firma del cliente</div>
                 <div class="field" style="margin-bottom:10px">
                   <textarea placeholder="Comentario de entrega…" style="min-height:52px;font-size:12px"></textarea>
@@ -1279,6 +1254,11 @@ td .strong{font-weight:500}
               <button class="btn btn-primary btn-sm" onclick="openModal('receiveModal')">Recibir mercancía</button>
               <button class="btn btn-secondary btn-sm" onclick="showToast('Pago registrado para OC-338 (demo)')">Registrar pago</button>
             </div>
+            <div class="upload-zone" style="margin-top:14px" onclick="showToast('Foto de mercancía adjuntada a OC-338 (demo)')">
+              <svg class="icon"><use href="#i-camera"/></svg>
+              <strong>Subir foto de mercancía</strong>
+              <small>JPG o PNG · máx. 5 MB</small>
+            </div>
           </div>
 
           <div class="card">
@@ -1423,13 +1403,12 @@ td .strong{font-weight:500}
   <div class="modal-card">
     <div class="modal-head"><h3>Prueba de entrega</h3><button class="icon-btn" style="box-shadow:none" data-close="proofModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <p class="muted" style="margin-bottom:14px">#PED-1042 · María F. López · Zona Norte</p>
-    <div class="field"><label>Foto de entrega</label><div class="ph sm"><svg class="icon"><use href="#i-camera"/></svg></div></div>
     <div class="field"><label>Firma del cliente</label><canvas id="sigCanvas"></canvas></div>
     <div class="field"><label>Comentario</label><textarea placeholder="Ej. Entregado en recepción del edificio"></textarea></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" data-close="proofModal">Cancelar</button>
       <button class="btn btn-secondary" onclick="clearSig()">Limpiar firma</button>
-      <button class="btn btn-primary" onclick="closeModal('proofModal');showToast('Entrega confirmada · foto y firma guardadas (demo)')">Confirmar entrega</button>
+      <button class="btn btn-primary" onclick="closeModal('proofModal');showToast('Entrega confirmada · firma y comentario guardados (demo)')">Confirmar entrega</button>
     </div>
   </div>
 </div>
@@ -1455,6 +1434,13 @@ td .strong{font-weight:500}
     <div class="field"><label>Rosa roja · pedido 200</label><input value="200 tallos"></div>
     <div class="field"><label>Gypsophila · pedido 50</label><input value="50 tallos"></div>
     <div class="field"><label>Vida útil (días)</label><input value="12"></div>
+    <div class="field"><label>Foto de la mercancía recibida</label>
+      <div class="upload-zone" onclick="showToast('Foto de recepción subida (demo)')">
+        <svg class="icon"><use href="#i-camera"/></svg>
+        <strong>Subir foto</strong>
+        <small>JPG o PNG · máx. 5 MB</small>
+      </div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" data-close="receiveModal">Cancelar</button>
       <button class="btn btn-primary" onclick="closeModal('receiveModal');showToast('Mercancía recibida · lote creado (demo)')">Generar lote</button>
