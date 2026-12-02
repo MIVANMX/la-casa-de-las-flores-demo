@@ -248,6 +248,49 @@ td .strong{font-weight:500}
 .pos-pay .btn-cobrar{width:100%;padding:14px;font-size:16px;margin-top:2px}
 .pos-pay .muted{font-size:11px;margin-top:8px}
 
+/* Inventario + cotización v2 */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:10px 16px;border:none;background:none;font-family:inherit;font-size:14px;font-weight:500;color:var(--ink-60);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--forest)}
+.tab.active{color:var(--forest);border-bottom-color:var(--sage)}
+.pt-stock{font-size:10px;color:var(--ink-50);margin-top:3px}
+.pt-stock.low{color:var(--amber)}
+.pt-stock.out{color:var(--red)}
+.cart-line .cl-price{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.price-edit{width:22px;height:22px;border-radius:6px;border:none;background:var(--sage-10);color:var(--sage);cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.price-edit .icon{width:13px;height:13px}
+.iva-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-60);padding:2px 0 10px}
+.iva-toggle .switch{width:38px;height:22px}
+.iva-toggle .switch .thumb{width:16px;height:16px;top:3px;left:3px}
+.iva-toggle .switch input:checked + .track .thumb{transform:translateX(16px)}
+.iva-toggle .switch input:checked + .track{background:var(--sage)}
+.quote-wrap{display:grid;grid-template-columns:1.55fr .85fr;gap:20px;align-items:start}
+.quote-steps{display:flex;flex-direction:column;gap:14px}
+.step-card{padding:18px 20px}
+.step-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--sage-10);color:var(--sage);display:grid;place-items:center;font-size:12px;font-weight:600;flex:0 0 auto}
+.step-title{font-family:var(--font-serif);font-size:17px;color:var(--forest);font-weight:500}
+.step-sub{font-size:12px;color:var(--ink-50);margin-left:auto}
+.base-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.base-opt{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border:1.5px solid transparent;transition:background .15s ease,border-color .15s ease}
+.base-opt:hover{background:var(--sage-10)}
+.base-opt.sel{border-color:var(--sage);background:var(--sage-10)}
+.base-opt .p{font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums}
+.flower-row,.extra-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(46,46,46,.05)}
+.flower-row:first-child,.extra-row:first-child{border-top:none}
+.fr-name{font-size:14px;font-weight:500}
+.fr-desc{font-size:11px;color:var(--ink-50)}
+.fr-price{font-size:14px;font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.quote-summary{position:sticky;top:86px}
+.quote-summary h3{margin-bottom:2px}
+.quote-lines{max-height:270px;overflow-y:auto;margin-top:10px}
+.quote-summary .btn-block{margin-top:8px}
+.margin-row{font-size:12px;color:var(--ink-60);background:var(--cream);border-radius:8px;padding:8px 10px;margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+.inv-actions{display:flex;gap:4px;justify-content:flex-end}
+.icon-mini{width:30px;height:30px;border-radius:8px;border:none;background:var(--sage-10);color:var(--sage);cursor:pointer;display:grid;place-items:center}
+.icon-mini .icon{width:15px;height:15px}
+[hidden]{display:none!important}
+
 /* Stepper */
 .stepper{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
 .step{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(46,46,46,.5);font-weight:500}
@@ -422,6 +465,8 @@ td .strong{font-weight:500}
   .pos-wrap{grid-template-columns:1fr}
   .pos-ticket{position:static}
   .pos-grid-products{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .quote-wrap{grid-template-columns:1fr}
+  .quote-summary{position:static}
   .kanban{grid-template-columns:1fr}
   .delivery-grid,.crm-grid{grid-template-columns:1fr}
   .report-grid{grid-template-columns:repeat(2,1fr)}
@@ -440,6 +485,7 @@ td .strong{font-weight:500}
   .role-pill{display:none}
   h1{font-size:26px}
   .hero-amount{font-size:34px}
+  .base-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -466,6 +512,7 @@ td .strong{font-weight:500}
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
 </svg>
 
 <div class="app">
@@ -483,7 +530,7 @@ td .strong{font-weight:500}
       <a class="nav-item active" data-goto="1" data-roles="dueno"><svg class="icon"><use href="#i-grid"/></svg>Dashboard</a>
       <a class="nav-item" data-goto="2" data-roles="cajero,dueno"><svg class="icon"><use href="#i-cart"/></svg>POS y ventas</a>
       <a class="nav-item" data-goto="3" data-roles="cajero,dueno"><svg class="icon"><use href="#i-flower"/></svg>Arreglo y cotización</a>
-      <a class="nav-item" data-goto="4" data-roles="dueno,florista"><svg class="icon"><use href="#i-leaf"/></svg>Inventario por lotes</a>
+      <a class="nav-item" data-goto="4" data-roles="dueno,florista"><svg class="icon"><use href="#i-leaf"/></svg>Inventario y catálogo</a>
       <a class="nav-item" data-goto="5" data-roles="dueno,florista"><svg class="icon"><use href="#i-columns"/></svg>Producción y pedidos</a>
       <a class="nav-item" data-goto="6" data-roles="dueno,florista"><svg class="icon"><use href="#i-check-square"/></svg>Checklist de armado</a>
       <a class="nav-item" data-goto="7" data-roles="dueno,repartidor"><svg class="icon"><use href="#i-truck"/></svg>Entregas y rutas</a>
@@ -669,6 +716,7 @@ td .strong{font-weight:500}
           </div>
           <div class="actions">
             <span class="badge b-green">Caja abierta</span>
+            <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Administrar catálogo</button>
             <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo personalizado</button>
           </div>
         </div>
@@ -687,6 +735,7 @@ td .strong{font-weight:500}
                 <span class="chip" data-cat="Plantas" onclick="posCategory(this)">Plantas</span>
                 <span class="chip" data-cat="Extras" onclick="posCategory(this)">Extras</span>
               </div>
+              <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="openModal('customItemModal')">+ Concepto libre</button>
             </div>
             <div class="pos-grid-products" id="posProducts"></div>
           </div>
@@ -715,6 +764,7 @@ td .strong{font-weight:500}
               <div class="row"><span>Subtotal</span><span class="mono" id="posSubtotal">$0.00</span></div>
               <div class="row"><span>Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
               <div class="row"><span>IVA (16%)</span><span class="mono" id="posIva">$0.00</span></div>
+              <div class="iva-toggle"><span>Cobrar IVA</span><label class="switch"><input type="checkbox" id="posIvaToggle" checked onchange="posToggleIva()"><span class="track"><span class="thumb"></span></span></label></div>
               <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="posTotal">$0.00</span></div>
             </div>
             <div class="pos-pay">
@@ -738,68 +788,74 @@ td .strong{font-weight:500}
       <section class="screen" id="s3" data-screen="3">
         <div class="page-head">
           <div>
-            <h1>Arreglo personalizado · Cotización</h1>
-            <p class="sub">Cotización #COT-512 · Cliente: María Fernanda López · Vigencia 7 días</p>
+            <h1>Arreglo personalizado</h1>
+            <p class="sub">Cotización #COT-512 · Cliente: María Fernanda López · Todos los pasos</p>
           </div>
           <div class="actions">
-            <span class="badge b-amber">Lote sugerido: 3 días</span>
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Cotización guardada (demo)')">Guardar cotización</button>
+            <span class="badge b-amber" id="quoteLotBadge">Rosas: lote de 3 días</span>
+            <button class="btn btn-secondary btn-sm" onclick="quoteSave()">Guardar cotización</button>
           </div>
         </div>
 
-        <div class="stepper">
-          <div class="step done"><span class="num">1</span>Tamaño</div><span class="step-line"></span>
-          <div class="step done"><span class="num">2</span>Color</div><span class="step-line"></span>
-          <div class="step active"><span class="num">3</span>Flores</div><span class="step-line"></span>
-          <div class="step"><span class="num">4</span>Envoltura</div><span class="step-line"></span>
-          <div class="step"><span class="num">5</span>Tarjeta</div><span class="step-line"></span>
-          <div class="step"><span class="num">6</span>Extras</div>
-        </div>
-
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Flores</h3>
-            <p class="muted" style="margin-bottom:12px">Elige la composición del arreglo</p>
-            <div class="opt-grid">
-              <div class="opt sel" onclick="showToast('Composición 24 rosas rojas seleccionada (demo)')"><span>24 rosas rojas</span><span class="p">$1,250</span></div>
-              <div class="opt" onclick="showToast('Composición 18 rosas + gypsophila (demo)')"><span>18 rosas + gypsophila</span><span class="p">$980</span></div>
-              <div class="opt" onclick="showToast('Composición 12 rosas + follaje (demo)')"><span>12 rosas + follaje</span><span class="p">$760</span></div>
-              <div class="opt" onclick="showToast('Composición mixta primaveral (demo)')"><span>Mixto primaveral</span><span class="p">$890</span></div>
+        <div class="quote-wrap">
+          <div class="quote-steps">
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">1</span><span class="step-title">Tamaño y base</span><span class="step-sub">Elige el formato</span></div>
+              <div class="base-grid" id="quoteBases"></div>
             </div>
-            <h3 style="margin-top:18px;margin-bottom:10px">Envoltura</h3>
-            <div class="chips" style="margin-bottom:0">
-              <span class="chip active">Kraft</span>
-              <span class="chip">Rosa</span>
-              <span class="chip">Blanca</span>
-              <span class="chip">Caja premium +$120</span>
+
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">2</span><span class="step-title">Flores</span><span class="step-sub">Del inventario, por tallo</span></div>
+              <div class="banner banner-amber" id="quoteLotAlert" style="margin:0 0 10px;padding:10px 12px;font-size:12px">
+                <svg class="icon"><use href="#i-alert"/></svg>
+                <span>Lote de rosas L-ROS-0234 vence en 3 días. Prioriza su rotación.</span>
+              </div>
+              <div id="quoteFlowers"></div>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">3</span><span class="step-title">Envoltura</span><span class="step-sub">Presentación</span></div>
+              <div class="base-grid" id="quoteWraps"></div>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">4</span><span class="step-title">Tarjeta y dedicatoria</span><span class="step-sub">Opcional</span></div>
+              <label class="check" style="margin-bottom:10px">
+                <input type="checkbox" id="quoteCard" checked onchange="quoteSetCard(this.checked)">
+                <span id="quoteCardLabel">Incluir tarjeta impresa (+$35.00)</span>
+              </label>
+              <div class="field" style="margin-bottom:0">
+                <label>Mensaje de la tarjeta</label>
+                <textarea id="quoteMessage" oninput="quoteSetMessage(this.value)" placeholder="Ej. Para ti, con amor">Para ti, con amor</textarea>
+              </div>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">5</span><span class="step-title">Extras</span><span class="step-sub">Suman al arreglo</span></div>
+              <div id="quoteExtras"></div>
+            </div>
+
+            <div class="card step-card">
+              <div class="step-card-head"><span class="step-num">6</span><span class="step-title">Revisión</span><span class="step-sub">Resumen a la derecha</span></div>
+              <p class="muted" style="font-size:13px">Revisa el resumen, ajusta el IVA si aplica y convierte la cotización en pedido con anticipo.</p>
             </div>
           </div>
 
-          <div class="card">
-            <h3>Vista previa</h3>
-            <p class="muted" style="margin-bottom:12px">Ramo Eterno · 24 rosas rojas</p>
-            <div class="ph rose lg"><svg class="icon"><use href="#i-flower"/></svg></div>
-            <div class="banner banner-amber" style="margin:14px 0 0;padding:12px 14px;font-size:13px">
-              <svg class="icon"><use href="#i-alert"/></svg>
-              <span>El lote L-ROS-0234 vence en 3 días. Prioriza su rotación.</span>
+          <div class="card quote-summary">
+            <h3>Resumen de la cotización</h3>
+            <p class="muted">Cliente: María Fernanda López</p>
+            <div class="quote-lines" id="quoteLines"></div>
+            <div class="pos-totals" style="padding:10px 0 0;background:none;border-top:1px solid var(--line);margin-top:12px">
+              <div class="row"><span>Subtotal</span><span class="mono" id="quoteSubtotal">$0.00</span></div>
+              <div class="row"><span>IVA (16%)</span><span class="mono" id="quoteIva">$0.00</span></div>
+              <div class="iva-toggle"><span>Cobrar IVA</span><label class="switch"><input type="checkbox" id="quoteIvaToggle" checked onchange="quoteToggleIva()"><span class="track"><span class="thumb"></span></span></label></div>
+              <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="quoteTotal">$0.00</span></div>
+              <div class="row"><span>Anticipo 50%</span><span class="mono" id="quoteDeposit">$0.00</span></div>
+              <div class="row"><span>Saldo</span><span class="mono" id="quoteBalance">$0.00</span></div>
             </div>
-          </div>
-
-          <div class="card">
-            <h3>Resumen</h3>
-            <p class="muted" style="margin-bottom:10px">Cliente: María Fernanda López</p>
-            <div class="summary-row"><span>Ramo Eterno (Grande)</span><span class="mono">$1,250.00</span></div>
-            <div class="summary-row"><span>Personalización color rojo</span><span class="mono">$180.00</span></div>
-            <div class="summary-row"><span>Envoltura kraft</span><span class="mono">$0.00</span></div>
-            <div class="summary-row"><span>Globo corazón</span><span class="mono">$60.00</span></div>
-            <div class="summary-row"><span>Chocolate Ferrero x6</span><span class="mono">$120.00</span></div>
-            <div class="summary-row"><span>Subtotal</span><span class="mono">$1,610.00</span></div>
-            <div class="summary-row"><span>IVA (16%)</span><span class="mono">$257.60</span></div>
-            <div class="summary-row total"><span>Total</span><span class="mono">$1,867.60</span></div>
-            <div class="summary-row" style="margin-top:6px"><span>Anticipo 50%</span><span class="mono">$933.80</span></div>
-            <div class="summary-row"><span>Saldo</span><span class="mono">$933.80</span></div>
-            <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="showToast('Pedido #PED-1042 creado · inventario reservado (demo)')">Convertir a pedido</button>
-            <button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="showToast('Anticipo de $933.80 registrado (demo)')">Cobrar anticipo</button>
+            <div class="margin-row" id="quoteMarginRow" style="display:none"><span>Margen estimado</span><strong id="quoteMargin">0%</strong></div>
+            <button class="btn btn-primary btn-block" onclick="quoteConvert()">Convertir a pedido</button>
+            <button class="btn btn-secondary btn-block" onclick="quoteDeposit()">Cobrar anticipo</button>
           </div>
         </div>
       </section>
@@ -808,82 +864,112 @@ td .strong{font-weight:500}
       <section class="screen" id="s4" data-screen="4">
         <div class="page-head">
           <div>
-            <h1>Inventario perecedero por lotes</h1>
-            <p class="sub">Matriz Tamazula · Control de vida útil, reservas y merma</p>
+            <h1>Inventario y catálogo</h1>
+            <p class="sub">Matriz Tamazula · Artículos, precios, caducidad y reservas</p>
           </div>
           <div class="actions">
             <button class="btn btn-secondary btn-sm" onclick="showToast('Conteo físico iniciado (demo)')">Conteo físico</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Ajuste de inventario registrado (demo)')">Ajuste</button>
+            <button class="btn btn-ghost btn-sm" onclick="invReset()">Restaurar demo</button>
+            <button class="btn btn-primary btn-sm" onclick="invNew()">Nuevo artículo</button>
           </div>
         </div>
 
-        <div class="kpi-grid section-gap">
-          <div class="kpi"><div class="label">Lotes activos</div><div class="value">42</div><div class="foot">Flores e insumos</div></div>
-          <div class="kpi"><div class="label">Por caducar</div><div class="value">4</div><div class="foot">Próximos 3 días</div></div>
-          <div class="kpi"><div class="label">Reservado</div><div class="value">128</div><div class="foot">tallos en pedidos</div></div>
-          <div class="kpi"><div class="label">Merma del mes</div><div class="value">$3,240</div><div class="foot"><span class="trend down">2.8%</span> de la venta</div></div>
+        <div class="tabs" id="invTabs">
+          <button class="tab active" data-tab="articulos" onclick="inventoryTab('articulos')">Artículos</button>
+          <button class="tab" data-tab="lotes" onclick="inventoryTab('lotes')">Lotes y caducidad</button>
         </div>
 
-        <div class="banner banner-amber">
-          <svg class="icon"><use href="#i-alert"/></svg>
-          <div class="grow"><strong>Alerta de caducidad:</strong> L-ROS-0234 (3 días) y L-GYP-0210 (2 días) requieren rotación o merma.</div>
-          <button class="btn btn-sm btn-secondary" onclick="showToast('Sugerencia: usar rosas en arreglo del día (demo)')">Ver sugerencia</button>
-        </div>
-
-        <div class="card section-gap">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Lote</th><th>Insumo</th><th>Ingreso</th><th>Vida útil</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Proveedor</th><th>Estado</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="strong mono">L-ROS-0234</td><td>Rosa roja</td><td>12 feb</td><td>12 d</td>
-                  <td class="right mono">120</td><td class="right mono">24</td><td class="right mono">96</td><td>Jardines MX</td>
-                  <td><span class="badge b-amber">3 días</span></td>
-                </tr>
-                <tr>
-                  <td class="strong mono">L-GYP-0210</td><td>Gypsophila</td><td>10 feb</td><td>14 d</td>
-                  <td class="right mono">60</td><td class="right mono">12</td><td class="right mono">48</td><td>Jardines MX</td>
-                  <td><span class="badge b-red">2 días</span></td>
-                </tr>
-                <tr>
-                  <td class="strong mono">L-TUL-0198</td><td>Tulipán</td><td>14 feb</td><td>10 d</td>
-                  <td class="right mono">80</td><td class="right mono">0</td><td class="right mono">80</td><td>FlorAndes</td>
-                  <td><span class="badge b-sage">6 días</span></td>
-                </tr>
-                <tr>
-                  <td class="strong mono">L-ORQ-0142</td><td>Orquídea</td><td>08 feb</td><td>30 d</td>
-                  <td class="right mono">30</td><td class="right mono">6</td><td class="right mono">24</td><td>Orquídeas Jalisco</td>
-                  <td><span class="badge b-green">24 días</span></td>
-                </tr>
-                <tr>
-                  <td class="strong mono">L-CAR-0119</td><td>Cartón / insumo</td><td>01 feb</td><td>—</td>
-                  <td class="right mono">200</td><td class="right mono">0</td><td class="right mono">200</td><td>Distribuidora Sur</td>
-                  <td><span class="badge b-muted">No perecedero</span></td>
-                </tr>
-              </tbody>
-            </table>
+        <div id="invArticulos">
+          <div class="kpi-grid section-gap">
+            <div class="kpi"><div class="label">Artículos activos</div><div class="value" id="invActive">0</div><div class="foot">a la venta y en producción</div></div>
+            <div class="kpi"><div class="label">Stock bajo</div><div class="value" id="invLow">0</div><div class="foot">5 piezas o menos</div></div>
+            <div class="kpi"><div class="label">Valor a precio de venta</div><div class="value" id="invValue">$0</div><div class="foot">stock × precio</div></div>
+            <div class="kpi"><div class="label">Gravados con IVA</div><div class="value" id="invTax">0</div><div class="foot">artículos con IVA</div></div>
           </div>
-        </div>
 
-        <div class="grid grid-2">
           <div class="card">
-            <h3>Detalle de lote · L-ROS-0234</h3>
-            <p class="muted" style="margin-bottom:10px">Rosa roja · Jardines MX · Ingreso 12 feb</p>
-            <div class="summary-row"><span>Stock total</span><span class="mono">120 tallos</span></div>
-            <div class="summary-row"><span>Reservado (#PED-1042)</span><span class="mono">24 tallos</span></div>
-            <div class="summary-row"><span>Disponible</span><span class="mono">96 tallos</span></div>
-            <div class="summary-row"><span>Costo unitario</span><span class="mono">$24.00</span></div>
-            <div class="summary-row total"><span>Días restantes</span><span class="mono" style="color:var(--amber)">3 días</span></div>
+            <div class="card-head" style="margin-bottom:6px">
+              <div><h3>Catálogo de artículos</h3><p class="muted">Aquí se agregan, modifican y ponen precios</p></div>
+              <button class="btn btn-secondary btn-sm" onclick="invNew()">Nuevo artículo</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>SKU</th><th>Artículo</th><th>Categoría</th><th class="right">Precio</th><th class="right">Costo</th><th>IVA</th><th class="right">Stock</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="invTableBody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="card">
-            <h3>Reservas activas</h3>
-            <p class="muted" style="margin-bottom:10px">Inventario comprometido en pedidos confirmados</p>
-            <div class="list-row"><span><strong>#PED-1042</strong> · María F. López</span><span class="badge b-sage">24 tallos</span></div>
-            <div class="list-row"><span><strong>#PED-1044</strong> · Corporativo Jardines</span><span class="badge b-sage">36 tallos</span></div>
-            <div class="list-row"><span><strong>#PED-1041</strong> · Ana Sofía Ramírez</span><span class="badge b-sage">18 tallos</span></div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Reservas exportadas (demo)')">Exportar reservas</button>
+        </div>
+
+        <div id="invLotes" hidden>
+          <div class="kpi-grid section-gap">
+            <div class="kpi"><div class="label">Lotes activos</div><div class="value">42</div><div class="foot">Flores e insumos</div></div>
+            <div class="kpi"><div class="label">Por caducar</div><div class="value">4</div><div class="foot">Próximos 3 días</div></div>
+            <div class="kpi"><div class="label">Reservado</div><div class="value">128</div><div class="foot">tallos en pedidos</div></div>
+            <div class="kpi"><div class="label">Merma del mes</div><div class="value">$3,240</div><div class="foot"><span class="trend down">2.8%</span> de la venta</div></div>
+          </div>
+
+          <div class="banner banner-amber">
+            <svg class="icon"><use href="#i-alert"/></svg>
+            <div class="grow"><strong>Alerta de caducidad:</strong> L-ROS-0234 (3 días) y L-GYP-0210 (2 días) requieren rotación o merma.</div>
+            <button class="btn btn-sm btn-secondary" onclick="showToast('Sugerencia: usar rosas en arreglo del día (demo)')">Ver sugerencia</button>
+          </div>
+
+          <div class="card section-gap">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Lote</th><th>Insumo</th><th>Ingreso</th><th>Vida útil</th><th class="right">Stock</th><th class="right">Reservado</th><th class="right">Disponible</th><th>Proveedor</th><th>Estado</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong mono">L-ROS-0234</td><td>Rosa roja</td><td>12 feb</td><td>12 d</td>
+                    <td class="right mono">120</td><td class="right mono">24</td><td class="right mono">96</td><td>Jardines MX</td>
+                    <td><span class="badge b-amber">3 días</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong mono">L-GYP-0210</td><td>Gypsophila</td><td>10 feb</td><td>14 d</td>
+                    <td class="right mono">60</td><td class="right mono">12</td><td class="right mono">48</td><td>Jardines MX</td>
+                    <td><span class="badge b-red">2 días</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong mono">L-TUL-0198</td><td>Tulipán</td><td>14 feb</td><td>10 d</td>
+                    <td class="right mono">80</td><td class="right mono">0</td><td class="right mono">80</td><td>FlorAndes</td>
+                    <td><span class="badge b-sage">6 días</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong mono">L-ORQ-0142</td><td>Orquídea</td><td>08 feb</td><td>30 d</td>
+                    <td class="right mono">30</td><td class="right mono">6</td><td class="right mono">24</td><td>Orquídeas Jalisco</td>
+                    <td><span class="badge b-green">24 días</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong mono">L-CAR-0119</td><td>Cartón / insumo</td><td>01 feb</td><td>—</td>
+                    <td class="right mono">200</td><td class="right mono">0</td><td class="right mono">200</td><td>Distribuidora Sur</td>
+                    <td><span class="badge b-muted">No perecedero</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>Detalle de lote · L-ROS-0234</h3>
+              <p class="muted" style="margin-bottom:10px">Rosa roja · Jardines MX · Ingreso 12 feb</p>
+              <div class="summary-row"><span>Stock total</span><span class="mono">120 tallos</span></div>
+              <div class="summary-row"><span>Reservado (#PED-1042)</span><span class="mono">24 tallos</span></div>
+              <div class="summary-row"><span>Disponible</span><span class="mono">96 tallos</span></div>
+              <div class="summary-row"><span>Costo unitario</span><span class="mono">$24.00</span></div>
+              <div class="summary-row total"><span>Días restantes</span><span class="mono" style="color:var(--amber)">3 días</span></div>
+            </div>
+            <div class="card">
+              <h3>Reservas activas</h3>
+              <p class="muted" style="margin-bottom:10px">Inventario comprometido en pedidos confirmados</p>
+              <div class="list-row"><span><strong>#PED-1042</strong> · María F. López</span><span class="badge b-sage">24 tallos</span></div>
+              <div class="list-row"><span><strong>#PED-1044</strong> · Corporativo Jardines</span><span class="badge b-sage">36 tallos</span></div>
+              <div class="list-row"><span><strong>#PED-1041</strong> · Ana Sofía Ramírez</span><span class="badge b-sage">18 tallos</span></div>
+              <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Reservas exportadas (demo)')">Exportar reservas</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1485,12 +1571,61 @@ td .strong{font-weight:500}
   </div>
 </div>
 
+<div class="modal" id="articleModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="articleModalTitle">Nuevo artículo</h3><button class="icon-btn" style="box-shadow:none" data-close="articleModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>Nombre del artículo</label><input id="artName" placeholder="Ej. Ramo Eterno"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>SKU</label><input id="artSku" placeholder="Ej. RAM-001"></div>
+      <div class="field"><label>Categoría</label><select id="artCategory"><option>Ramos</option><option>Arreglos</option><option>Plantas</option><option>Flores</option><option>Bases</option><option>Envolturas</option><option>Tarjetas</option><option>Extras</option><option>Servicios</option></select></div>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Precio de venta</label><input id="artPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Costo</label><input id="artCost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Unidad</label><select id="artUnit"><option>pieza</option><option>tallo</option><option>servicio</option><option>caja</option></select></div>
+      <div class="field"><label>Stock</label><input id="artStock" type="number" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="field"><label>Descripción</label><input id="artDesc" placeholder="Ej. 24 rosas rojas"></div>
+    <div class="field" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artTax" checked style="width:auto">Cobra IVA</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artActive" checked style="width:auto">Activo</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400"><input type="checkbox" id="artPos" checked style="width:auto">Se vende en POS</label>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="articleModal">Cancelar</button><button class="btn btn-primary" onclick="invSave()">Guardar artículo</button></div>
+  </div>
+</div>
+
+<div class="modal" id="customItemModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Agregar concepto libre</h3><button class="icon-btn" style="box-shadow:none" data-close="customItemModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">Para algo que no está en el catálogo.</p>
+    <div class="field"><label>Descripción</label><input id="customName" placeholder="Ej. Domicilio especial"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Precio</label><input id="customPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Cantidad</label><input id="customQty" type="number" min="1" step="1" value="1"></div>
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="customTax" checked style="width:auto"><label for="customTax" style="margin:0;font-weight:400">Cobra IVA</label></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="customItemModal">Cancelar</button><button class="btn btn-primary" onclick="posAddCustom()">Agregar al ticket</button></div>
+  </div>
+</div>
+
+<div class="modal" id="priceModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Editar precio</h3><button class="icon-btn" style="box-shadow:none" data-close="priceModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="priceModalName" style="margin-bottom:14px"></p>
+    <div class="field"><label>Nuevo precio unitario</label><input id="priceModalInput" type="number" min="0" step="0.01"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="priceModal">Cancelar</button><button class="btn btn-primary" onclick="posApplyPrice()">Aplicar precio</button></div>
+  </div>
+</div>
+
 <div id="toasts"></div>
 
 <script>
 const SCREEN_TITLES = {
-  1:'Dashboard del dueño', 2:'Punto de venta', 3:'Arreglo y cotización',
-  4:'Inventario por lotes', 5:'Producción y pedidos', 6:'Checklist de armado',
+  1:'Dashboard del dueño', 2:'Punto de venta', 3:'Arreglo personalizado',
+  4:'Inventario y catálogo', 5:'Producción y pedidos', 6:'Checklist de armado',
   7:'Entregas y rutas', 8:'CRM y recurrencia', 9:'Compras y proveedores', 10:'Finanzas y reportes'
 };
 const ROLE_LABEL = {dueno:'Dueño', cajero:'Cajero', florista:'Florista', repartidor:'Repartidor'};
@@ -1524,6 +1659,8 @@ function setRole(role, silent){
   if (avatar) avatar.textContent = ROLE_INITIALS[role];
   const allowed = allowedScreens(role);
   if (!allowed.includes(currentScreen) && allowed.length) showScreen(allowed[0]);
+  if (typeof posRender === 'function') posRender();
+  if (typeof quoteRender === 'function') quoteRender();
   if (!silent) showToast('Vista cambiada a ' + ROLE_LABEL[role] + ' (demo)');
 }
 
@@ -1688,35 +1825,369 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
-/* ===== POS v2 ===== */
-const POS_PRODUCTS = [
-  {id:'ramo', name:'Ramo Eterno', desc:'24 rosas rojas', price:1250, cat:'Ramos', icon:'i-flower', tone:'rose'},
-  {id:'primaveral', name:'Arreglo Primaveral', desc:'Tulipán y follaje', price:890, cat:'Arreglos', icon:'i-tulip', tone:''},
-  {id:'caja', name:'Caja de Rosas Premium', desc:'Rosas + chocolates', price:1690, cat:'Arreglos', icon:'i-flower', tone:'rose'},
-  {id:'tulipanes', name:'Tulipanes Holanda', desc:'Ramo de 12', price:760, cat:'Ramos', icon:'i-tulip', tone:'amber'},
-  {id:'orquidea', name:'Orquídea en maceta', desc:'Phalaenopsis', price:980, cat:'Plantas', icon:'i-leaf', tone:''},
-  {id:'personalizacion', name:'Personalización color', desc:'Color a elección', price:180, cat:'Extras', icon:'i-flower', tone:'rose'},
-  {id:'globo', name:'Globo corazón', desc:'Helio incluido', price:60, cat:'Extras', icon:'i-heart', tone:'rose'},
-  {id:'chocolate', name:'Chocolate Ferrero x6', desc:'Caja de 6', price:120, cat:'Extras', icon:'i-box', tone:'amber'},
-  {id:'tarjeta', name:'Tarjeta dedicatoria', desc:'Mensaje impreso', price:35, cat:'Extras', icon:'i-check-square', tone:''},
-  {id:'envoltura', name:'Envoltura premium', desc:'Caja o papel', price:120, cat:'Extras', icon:'i-box', tone:''}
+/* ===== Inventario y cotización v2 ===== */
+const INV_SEED = [
+  {id:'ramo', sku:'RAM-001', name:'Ramo Eterno', desc:'24 rosas rojas', category:'Ramos', posCat:'Ramos', unit:'pieza', price:1250, cost:580, taxable:true, stock:12, active:true, pos:true, icon:'i-flower', tone:'rose'},
+  {id:'primaveral', sku:'ARR-002', name:'Arreglo Primaveral', desc:'Tulipán y follaje', category:'Arreglos', posCat:'Arreglos', unit:'pieza', price:890, cost:410, taxable:true, stock:8, active:true, pos:true, icon:'i-tulip', tone:''},
+  {id:'caja', sku:'ARR-003', name:'Caja de Rosas Premium', desc:'Rosas + chocolates', category:'Arreglos', posCat:'Arreglos', unit:'caja', price:1690, cost:760, taxable:true, stock:5, active:true, pos:true, icon:'i-flower', tone:'rose'},
+  {id:'tulipanes', sku:'RAM-004', name:'Tulipanes Holanda', desc:'Ramo de 12', category:'Ramos', posCat:'Ramos', unit:'pieza', price:760, cost:350, taxable:true, stock:10, active:true, pos:true, icon:'i-tulip', tone:'amber'},
+  {id:'orquidea', sku:'PLA-005', name:'Orquídea en maceta', desc:'Phalaenopsis', category:'Plantas', posCat:'Plantas', unit:'pieza', price:980, cost:470, taxable:true, stock:6, active:true, pos:true, icon:'i-leaf', tone:''},
+  {id:'personalizacion', sku:'SER-006', name:'Personalización color', desc:'Color a elección', category:'Servicios', posCat:'Extras', unit:'servicio', price:180, cost:0, taxable:true, stock:999, active:true, pos:true, icon:'i-flower', tone:'rose'},
+  {id:'globo', sku:'EXT-007', name:'Globo corazón', desc:'Helio incluido', category:'Extras', posCat:'Extras', unit:'pieza', price:60, cost:18, taxable:true, stock:40, active:true, pos:true, icon:'i-heart', tone:'rose'},
+  {id:'chocolate', sku:'EXT-008', name:'Chocolate Ferrero x6', desc:'Caja de 6', category:'Extras', posCat:'Extras', unit:'pieza', price:120, cost:62, taxable:true, stock:25, active:true, pos:true, icon:'i-box', tone:'amber'},
+  {id:'tarjeta', sku:'TAR-009', name:'Tarjeta dedicatoria', desc:'Mensaje impreso', category:'Tarjetas', posCat:'Extras', unit:'pieza', price:35, cost:8, taxable:true, stock:100, active:true, pos:true, icon:'i-check-square', tone:''},
+  {id:'envoltura-premium', sku:'ENV-010', name:'Envoltura premium', desc:'Caja o papel', category:'Envolturas', posCat:'Extras', unit:'pieza', price:120, cost:40, taxable:true, stock:20, active:true, pos:true, icon:'i-box', tone:''},
+  {id:'base-chica', sku:'BAS-011', name:'Base ramo chico', desc:'Formato chico', category:'Bases', posCat:'Bases', unit:'pieza', price:120, cost:45, taxable:true, stock:30, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'base-mediana', sku:'BAS-012', name:'Base ramo mediano', desc:'Formato mediano', category:'Bases', posCat:'Bases', unit:'pieza', price:180, cost:70, taxable:true, stock:25, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'base-grande', sku:'BAS-013', name:'Base ramo grande', desc:'Formato grande', category:'Bases', posCat:'Bases', unit:'pieza', price:250, cost:90, taxable:true, stock:20, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'base-premium', sku:'BAS-014', name:'Base premium', desc:'Formato premium', category:'Bases', posCat:'Bases', unit:'pieza', price:420, cost:160, taxable:true, stock:10, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'rosa', sku:'FLO-015', name:'Rosa roja', desc:'Por tallo', category:'Flores', posCat:'Flores', unit:'tallo', price:45, cost:24, taxable:true, stock:96, active:true, pos:false, icon:'i-flower', tone:'rose'},
+  {id:'tulipan', sku:'FLO-016', name:'Tulipán', desc:'Por tallo', category:'Flores', posCat:'Flores', unit:'tallo', price:32, cost:15, taxable:true, stock:80, active:true, pos:false, icon:'i-tulip', tone:'amber'},
+  {id:'gypsophila', sku:'FLO-017', name:'Gypsophila', desc:'Por tallo', category:'Flores', posCat:'Flores', unit:'tallo', price:20, cost:9, taxable:true, stock:48, active:true, pos:false, icon:'i-leaf', tone:''},
+  {id:'follaje', sku:'FLO-018', name:'Follaje verde', desc:'Por tallo', category:'Flores', posCat:'Flores', unit:'tallo', price:12, cost:5, taxable:true, stock:100, active:true, pos:false, icon:'i-leaf', tone:''},
+  {id:'envoltura-kraft', sku:'ENV-019', name:'Envoltura kraft', desc:'Papel kraft', category:'Envolturas', posCat:'Envolturas', unit:'pieza', price:15, cost:4, taxable:true, stock:50, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'envoltura-rosa', sku:'ENV-020', name:'Envoltura rosa', desc:'Papel rosa', category:'Envolturas', posCat:'Envolturas', unit:'pieza', price:20, cost:6, taxable:true, stock:40, active:true, pos:false, icon:'i-box', tone:'rose'},
+  {id:'envoltura-blanca', sku:'ENV-021', name:'Envoltura blanca', desc:'Papel blanco', category:'Envolturas', posCat:'Envolturas', unit:'pieza', price:20, cost:6, taxable:true, stock:40, active:true, pos:false, icon:'i-box', tone:''},
+  {id:'cinta', sku:'EXT-022', name:'Listón decorativo', desc:'Listón de seda', category:'Extras', posCat:'Extras', unit:'pieza', price:25, cost:8, taxable:true, stock:60, active:true, pos:false, icon:'i-box', tone:''}
 ];
 
+let INVENTORY = INV_SEED.map(function(i){ return Object.assign({}, i); });
+try {
+  const savedInv = localStorage.getItem('lcf_inventory_v1');
+  if (savedInv){
+    const parsedInv = JSON.parse(savedInv);
+    if (Array.isArray(parsedInv) && parsedInv.length) INVENTORY = parsedInv;
+  }
+} catch(e){}
+
+function invItem(id){ return INVENTORY.find(function(i){ return i.id === id; }); }
+function invMoney(n){ return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function invPersist(){ try { localStorage.setItem('lcf_inventory_v1', JSON.stringify(INVENTORY)); } catch(e){} }
+
+function inventoryTab(name){
+  const art = document.getElementById('invArticulos');
+  const lot = document.getElementById('invLotes');
+  if (!art || !lot) return;
+  art.hidden = name !== 'articulos';
+  lot.hidden = name !== 'lotes';
+  document.querySelectorAll('#invTabs .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === name); });
+}
+
+function invRender(){
+  const body = document.getElementById('invTableBody');
+  if (!body) return;
+  const items = INVENTORY.slice().sort(function(a,b){ return String(a.category).localeCompare(String(b.category)) || String(a.name).localeCompare(String(b.name)); });
+  body.innerHTML = items.map(function(it){
+    let stockBadge;
+    if (!it.active) stockBadge = '<span class="badge b-muted">Inactivo</span>';
+    else if (it.stock <= 0) stockBadge = '<span class="badge b-red">Agotado</span>';
+    else if (it.stock <= 5) stockBadge = '<span class="badge b-amber">Bajo</span>';
+    else stockBadge = '<span class="badge b-green">Disponible</span>';
+    const stockText = it.stock >= 999 ? '—' : it.stock;
+    return '<tr>'
+      + '<td class="mono" style="font-size:12px">' + (it.sku || '—') + '</td>'
+      + '<td><div class="strong">' + it.name + '</div><div class="muted" style="font-size:12px">' + (it.desc || '') + '</div></td>'
+      + '<td>' + it.category + '</td>'
+      + '<td class="right mono">' + invMoney(it.price) + '</td>'
+      + '<td class="right mono">' + invMoney(it.cost) + '</td>'
+      + '<td>' + (it.taxable ? '<span class="badge b-sage">Sí</span>' : '<span class="badge b-muted">No</span>') + '</td>'
+      + '<td class="right mono">' + stockText + '</td>'
+      + '<td>' + stockBadge + '</td>'
+      + '<td><div class="inv-actions"><button class="icon-mini" onclick="invEdit(\'' + it.id + '\')" title="Editar"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td>'
+      + '</tr>';
+  }).join('');
+  const active = items.filter(function(i){ return i.active; });
+  const low = active.filter(function(i){ return i.stock <= 5 && i.stock < 999; }).length;
+  const value = active.reduce(function(s,i){ return s + (i.price * (i.stock >= 999 ? 0 : i.stock)); }, 0);
+  const tax = active.filter(function(i){ return i.taxable; }).length;
+  const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('invActive', active.length);
+  setText('invLow', low);
+  setText('invValue', invMoney(value));
+  setText('invTax', tax);
+  if (typeof posRenderProducts === 'function') posRenderProducts();
+  if (typeof quoteRender === 'function') quoteRender();
+}
+
+let invEditingId = null;
+function invNew(){
+  invEditingId = null;
+  document.getElementById('articleModalTitle').textContent = 'Nuevo artículo';
+  ['artName','artSku','artPrice','artCost','artStock','artDesc'].forEach(function(id){ document.getElementById(id).value = ''; });
+  document.getElementById('artCategory').value = 'Ramos';
+  document.getElementById('artUnit').value = 'pieza';
+  document.getElementById('artTax').checked = true;
+  document.getElementById('artActive').checked = true;
+  document.getElementById('artPos').checked = true;
+  openModal('articleModal');
+}
+
+function invEdit(id){
+  const it = invItem(id);
+  if (!it) return;
+  invEditingId = id;
+  document.getElementById('articleModalTitle').textContent = 'Editar artículo';
+  document.getElementById('artName').value = it.name;
+  document.getElementById('artSku').value = it.sku || '';
+  document.getElementById('artCategory').value = it.category;
+  document.getElementById('artUnit').value = it.unit || 'pieza';
+  document.getElementById('artPrice').value = it.price;
+  document.getElementById('artCost').value = it.cost;
+  document.getElementById('artStock').value = it.stock;
+  document.getElementById('artDesc').value = it.desc || '';
+  document.getElementById('artTax').checked = !!it.taxable;
+  document.getElementById('artActive').checked = !!it.active;
+  document.getElementById('artPos').checked = !!it.pos;
+  openModal('articleModal');
+}
+
+function invReset(){
+  INVENTORY = INV_SEED.map(function(i){ return Object.assign({}, i); });
+  invPersist();
+  invRender();
+  showToast('Inventario restaurado al demo');
+}
+
+function invSave(){
+  const name = (document.getElementById('artName').value || '').trim();
+  const price = parseFloat(document.getElementById('artPrice').value) || 0;
+  if (!name){ showToast('Escribe el nombre del artículo'); return; }
+  if (price <= 0){ showToast('El precio debe ser mayor a 0'); return; }
+  const category = document.getElementById('artCategory').value;
+  const posCat = ['Ramos','Arreglos','Plantas','Extras'].indexOf(category) !== -1 ? category : 'Extras';
+  const data = {
+    name: name,
+    sku: (document.getElementById('artSku').value || '').trim() || ('ART-' + String(Date.now()).slice(-5)),
+    category: category,
+    posCat: posCat,
+    unit: document.getElementById('artUnit').value,
+    price: price,
+    cost: parseFloat(document.getElementById('artCost').value) || 0,
+    stock: parseInt(document.getElementById('artStock').value, 10) || 0,
+    desc: (document.getElementById('artDesc').value || '').trim(),
+    taxable: document.getElementById('artTax').checked,
+    active: document.getElementById('artActive').checked,
+    pos: document.getElementById('artPos').checked
+  };
+  if (invEditingId){
+    const it = invItem(invEditingId);
+    if (it) Object.assign(it, data);
+  } else {
+    data.id = 'itm-' + Date.now();
+    data.icon = 'i-flower';
+    data.tone = '';
+    INVENTORY.push(data);
+  }
+  invPersist();
+  invRender();
+  closeModal('articleModal');
+  showToast(invEditingId ? 'Artículo actualizado' : 'Artículo agregado al inventario');
+  invEditingId = null;
+}
+
+/* ===== Cotización v2 ===== */
+const quoteState = {
+  baseId: 'base-grande',
+  flowers: { rosa: 24, follaje: 2 },
+  wrapId: 'envoltura-kraft',
+  card: true,
+  message: 'Para ti, con amor',
+  extras: { globo: 1, chocolate: 1 },
+  chargeIva: true
+};
+
+function quoteItemsByCategory(cat){
+  return INVENTORY.filter(function(i){ return i.active && i.category === cat; });
+}
+function quoteEnsure(){
+  const bases = quoteItemsByCategory('Bases');
+  if (bases.length && !bases.some(function(b){ return b.id === quoteState.baseId; })) quoteState.baseId = bases[0].id;
+  const wraps = quoteItemsByCategory('Envolturas');
+  if (wraps.length && !wraps.some(function(w){ return w.id === quoteState.wrapId; })) quoteState.wrapId = wraps[0].id;
+}
+function quoteTotals(){
+  let subtotal = 0, cost = 0, taxable = 0;
+  const base = invItem(quoteState.baseId);
+  if (base){ subtotal += base.price; cost += base.cost; if (base.taxable) taxable += base.price; }
+  quoteItemsByCategory('Flores').forEach(function(f){
+    const q = quoteState.flowers[f.id] || 0;
+    subtotal += f.price * q; cost += f.cost * q; if (f.taxable) taxable += f.price * q;
+  });
+  const wrap = invItem(quoteState.wrapId);
+  if (wrap){ subtotal += wrap.price; cost += wrap.cost; if (wrap.taxable) taxable += wrap.price; }
+  const cardItem = quoteItemsByCategory('Tarjetas')[0];
+  if (quoteState.card && cardItem){ subtotal += cardItem.price; cost += cardItem.cost; if (cardItem.taxable) taxable += cardItem.price; }
+  quoteItemsByCategory('Extras').forEach(function(e){
+    const q = quoteState.extras[e.id] || 0;
+    subtotal += e.price * q; cost += e.cost * q; if (e.taxable) taxable += e.price * q;
+  });
+  const iva = quoteState.chargeIva ? Math.round(taxable * 0.16 * 100) / 100 : 0;
+  const total = subtotal + iva;
+  const deposit = Math.round((total / 2) * 100) / 100;
+  return {subtotal: subtotal, cost: cost, iva: iva, total: total, deposit: deposit};
+}
+
+function quoteRender(){
+  const basesEl = document.getElementById('quoteBases');
+  if (!basesEl) return;
+  quoteEnsure();
+  const bases = quoteItemsByCategory('Bases');
+  basesEl.innerHTML = bases.map(function(b){
+    return '<div class="base-opt ' + (quoteState.baseId === b.id ? 'sel' : '') + '" onclick="quoteSetBase(\'' + b.id + '\')"><span>' + b.name + '</span><span class="p">' + invMoney(b.price) + '</span></div>';
+  }).join('');
+
+  const flowersEl = document.getElementById('quoteFlowers');
+  flowersEl.innerHTML = quoteItemsByCategory('Flores').map(function(f){
+    const qty = quoteState.flowers[f.id] || 0;
+    return '<div class="flower-row">'
+      + '<div><div class="fr-name">' + f.name + '</div><div class="fr-desc">' + (f.desc || '') + ' · Stock ' + f.stock + '</div></div>'
+      + '<div class="qty"><button onclick="quoteFlower(\'' + f.id + '\',-1)">−</button><span>' + qty + '</span><button onclick="quoteFlower(\'' + f.id + '\',1)">+</button></div>'
+      + '<div class="fr-price">' + invMoney(f.price * qty) + '</div>'
+      + '</div>';
+  }).join('');
+
+  const wrapsEl = document.getElementById('quoteWraps');
+  wrapsEl.innerHTML = quoteItemsByCategory('Envolturas').map(function(w){
+    return '<div class="base-opt ' + (quoteState.wrapId === w.id ? 'sel' : '') + '" onclick="quoteSetWrap(\'' + w.id + '\')"><span>' + w.name + '</span><span class="p">' + invMoney(w.price) + '</span></div>';
+  }).join('');
+
+  const extrasEl = document.getElementById('quoteExtras');
+  extrasEl.innerHTML = quoteItemsByCategory('Extras').map(function(e){
+    const qty = quoteState.extras[e.id] || 0;
+    return '<div class="extra-row">'
+      + '<div><div class="fr-name">' + e.name + '</div><div class="fr-desc">' + (e.desc || '') + ' · Stock ' + e.stock + '</div></div>'
+      + '<div class="qty"><button onclick="quoteExtra(\'' + e.id + '\',-1)">−</button><span>' + qty + '</span><button onclick="quoteExtra(\'' + e.id + '\',1)">+</button></div>'
+      + '<div class="fr-price">' + invMoney(e.price * qty) + '</div>'
+      + '</div>';
+  }).join('');
+
+  const cardEl = document.getElementById('quoteCard');
+  if (cardEl) cardEl.checked = quoteState.card;
+  const msgEl = document.getElementById('quoteMessage');
+  if (msgEl && document.activeElement !== msgEl) msgEl.value = quoteState.message;
+  const cardItem = quoteItemsByCategory('Tarjetas')[0];
+  const cardLabel = document.getElementById('quoteCardLabel');
+  if (cardLabel && cardItem) cardLabel.textContent = 'Incluir tarjeta impresa (+' + invMoney(cardItem.price) + ')';
+
+  const roseQty = quoteState.flowers.rosa || 0;
+  const lotAlert = document.getElementById('quoteLotAlert');
+  if (lotAlert) lotAlert.hidden = roseQty <= 0;
+  const lotBadge = document.getElementById('quoteLotBadge');
+  if (lotBadge) lotBadge.hidden = roseQty <= 0;
+
+  const t = quoteTotals();
+  const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('quoteSubtotal', invMoney(t.subtotal));
+  setText('quoteIva', invMoney(t.iva));
+  setText('quoteTotal', invMoney(t.total));
+  setText('quoteDeposit', invMoney(t.deposit));
+  setText('quoteBalance', invMoney(t.total - t.deposit));
+  const ivaEl = document.getElementById('quoteIvaToggle');
+  if (ivaEl) ivaEl.checked = quoteState.chargeIva;
+
+  const lines = [];
+  const base = invItem(quoteState.baseId);
+  if (base) lines.push([base.name, base.price]);
+  quoteItemsByCategory('Flores').forEach(function(f){
+    const q = quoteState.flowers[f.id] || 0;
+    if (q > 0) lines.push([f.name + ' × ' + q, f.price * q]);
+  });
+  const wrap = invItem(quoteState.wrapId);
+  if (wrap) lines.push([wrap.name, wrap.price]);
+  if (quoteState.card && cardItem) lines.push(['Tarjeta impresa', cardItem.price]);
+  quoteItemsByCategory('Extras').forEach(function(e){
+    const q = quoteState.extras[e.id] || 0;
+    if (q > 0) lines.push([e.name + ' × ' + q, e.price * q]);
+  });
+  const linesEl = document.getElementById('quoteLines');
+  if (linesEl) linesEl.innerHTML = lines.map(function(l){ return '<div class="summary-row"><span>' + l[0] + '</span><span class="mono">' + invMoney(l[1]) + '</span></div>'; }).join('');
+
+  const marginRow = document.getElementById('quoteMarginRow');
+  if (marginRow){
+    marginRow.style.display = (typeof currentRole !== 'undefined' && currentRole === 'dueno') ? 'flex' : 'none';
+    const marginEl = document.getElementById('quoteMargin');
+    if (marginEl && t.subtotal > 0){
+      marginEl.textContent = (Math.round(((t.subtotal - t.cost) / t.subtotal) * 1000) / 10) + '%';
+    }
+  }
+}
+
+function quoteSetBase(id){ quoteState.baseId = id; quoteRender(); }
+function quoteSetWrap(id){ quoteState.wrapId = id; quoteRender(); }
+function quoteFlower(id, delta){
+  const f = invItem(id);
+  const current = quoteState.flowers[id] || 0;
+  const next = Math.max(0, current + delta);
+  if (delta > 0 && f && f.stock < 999 && next > f.stock){
+    showToast('Stock insuficiente de ' + f.name + ': hay ' + f.stock + '. Se permite continuar.');
+  }
+  quoteState.flowers[id] = next;
+  quoteRender();
+}
+function quoteExtra(id, delta){
+  const e = invItem(id);
+  const current = quoteState.extras[id] || 0;
+  const next = Math.max(0, current + delta);
+  if (delta > 0 && e && e.stock < 999 && next > e.stock){
+    showToast('Stock insuficiente de ' + e.name + ': hay ' + e.stock + '. Se permite continuar.');
+  }
+  quoteState.extras[id] = next;
+  quoteRender();
+}
+function quoteSetCard(v){ quoteState.card = v; quoteRender(); }
+function quoteSetMessage(v){ quoteState.message = v; }
+function quoteToggleIva(){ quoteState.chargeIva = !quoteState.chargeIva; quoteRender(); }
+function quoteSave(){ showToast('Cotización guardada (demo)'); }
+function quoteDeposit(){ showToast('Anticipo de ' + invMoney(quoteTotals().deposit) + ' registrado (demo)'); }
+function quoteConvert(){
+  const base = invItem(quoteState.baseId);
+  if (base && base.stock < 999) base.stock = Math.max(0, base.stock - 1);
+  quoteItemsByCategory('Flores').forEach(function(f){
+    const q = quoteState.flowers[f.id] || 0;
+    if (q > 0 && f.stock < 999) f.stock = Math.max(0, f.stock - q);
+  });
+  const wrap = invItem(quoteState.wrapId);
+  if (wrap && wrap.stock < 999) wrap.stock = Math.max(0, wrap.stock - 1);
+  const card = quoteItemsByCategory('Tarjetas')[0];
+  if (quoteState.card && card && card.stock < 999) card.stock = Math.max(0, card.stock - 1);
+  quoteItemsByCategory('Extras').forEach(function(e){
+    const q = quoteState.extras[e.id] || 0;
+    if (q > 0 && e.stock < 999) e.stock = Math.max(0, e.stock - q);
+  });
+  invPersist();
+  invRender();
+  showToast('Pedido creado desde cotización · inventario reservado (demo)');
+  showScreen(5);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  invRender();
+  quoteRender();
+  try {
+    const invTab = new URLSearchParams(location.search).get('tab');
+    if (invTab === 'lotes' || invTab === 'articulos') inventoryTab(invTab);
+  } catch(e){}
+});
+</script>
+
+<script>
+/* ===== POS v2 (inventario compartido) ===== */
 const posState = {
   cat: 'Todos',
   method: 'efectivo',
-  cart: [
-    {id:'ramo', qty:1},
-    {id:'personalizacion', qty:1},
-    {id:'globo', qty:1},
-    {id:'chocolate', qty:1}
-  ]
+  chargeIva: true,
+  cart: []
 };
 
 function posMoney(n){
   return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
-function posFind(id){ return POS_PRODUCTS.find(function(p){ return p.id === id; }); }
+function posLineFromItem(item, qty){
+  return {key:'item-' + item.id, itemId:item.id, name:item.name, desc:item.desc, price:item.price, taxable:!!item.taxable, qty:qty || 1, custom:false};
+}
+function posSeedCart(){
+  return ['ramo','personalizacion','globo','chocolate'].map(function(id){ return invItem(id); }).filter(Boolean).map(function(it){ return posLineFromItem(it, 1); });
+}
 
 function posRenderProducts(){
   const grid = document.getElementById('posProducts');
@@ -1733,19 +2204,26 @@ function posRenderProducts(){
       + '<div class="pt-price" style="color:var(--rose)">Cotizar →</div>'
       + '</button>';
   }
-  const items = POS_PRODUCTS.filter(function(p){
-    return (cat === 'Todos' || p.cat === cat) && (!q || (p.name + ' ' + p.desc).toLowerCase().indexOf(q) !== -1);
+  const items = INVENTORY.filter(function(p){
+    if (!p.active || !p.pos) return false;
+    const pc = p.posCat || p.category;
+    if (!(cat === 'Todos' || pc === cat)) return false;
+    if (q && (p.name + ' ' + (p.desc || '')).toLowerCase().indexOf(q) === -1) return false;
+    return true;
   });
   items.forEach(function(p){
+    const stockText = p.stock >= 999 ? 'Servicio' : ('Stock: ' + p.stock);
+    const stockClass = p.stock >= 999 ? '' : (p.stock <= 0 ? 'out' : (p.stock <= 5 ? 'low' : ''));
     html += '<button class="pos-tile ' + (p.tone || '') + '" onclick="posAdd(\'' + p.id + '\')">'
-      + '<div class="pi"><svg class="icon"><use href="#' + p.icon + '"></use></svg></div>'
+      + '<div class="pi"><svg class="icon"><use href="#' + (p.icon || 'i-flower') + '"></use></svg></div>'
       + '<div class="pt-name">' + p.name + '</div>'
-      + '<div class="pt-desc">' + p.desc + '</div>'
+      + '<div class="pt-desc">' + (p.desc || '') + '</div>'
+      + '<div class="pt-stock ' + stockClass + '">' + stockText + '</div>'
       + '<div class="pt-price">' + posMoney(p.price) + '</div>'
       + '<span class="pt-add"><svg class="icon"><use href="#i-plus"></use></svg></span>'
       + '</button>';
   });
-  grid.innerHTML = html || '<div class="empty" style="grid-column:1/-1"><strong>Sin productos</strong>Prueba con otro término.</div>';
+  grid.innerHTML = html || '<div class="empty" style="grid-column:1/-1"><strong>Sin productos</strong>Agrega artículos en Inventario o prueba otro término.</div>';
 }
 
 function posCategory(el){
@@ -1756,17 +2234,30 @@ function posCategory(el){
 }
 
 function posAdd(id){
-  const line = posState.cart.find(function(l){ return l.id === id; });
-  if (line) line.qty += 1;
-  else posState.cart.push({id:id, qty:1});
+  const item = invItem(id);
+  if (!item){ showToast('Artículo no encontrado en inventario'); return; }
+  const existing = posState.cart.find(function(l){ return l.itemId === id; });
+  const nextQty = (existing ? existing.qty : 0) + 1;
+  if (item.stock < 999 && nextQty > item.stock){
+    showToast('Stock insuficiente de ' + item.name + ': hay ' + item.stock + '. Se permite continuar.');
+  }
+  if (existing) existing.qty += 1;
+  else posState.cart.push(posLineFromItem(item, 1));
   posRender();
 }
 
-function posQty(id, delta){
-  const idx = posState.cart.findIndex(function(l){ return l.id === id; });
+function posQty(key, delta){
+  const idx = posState.cart.findIndex(function(l){ return l.key === key; });
   if (idx < 0) return;
-  posState.cart[idx].qty += delta;
-  if (posState.cart[idx].qty <= 0) posState.cart.splice(idx, 1);
+  const line = posState.cart[idx];
+  if (delta > 0 && line.itemId){
+    const item = invItem(line.itemId);
+    if (item && item.stock < 999 && line.qty + 1 > item.stock){
+      showToast('Stock insuficiente de ' + item.name + ': hay ' + item.stock + '. Se permite continuar.');
+    }
+  }
+  line.qty += delta;
+  if (line.qty <= 0) posState.cart.splice(idx, 1);
   posRender();
 }
 
@@ -1784,10 +2275,16 @@ function posCustomerChange(){
 }
 
 function posTotals(){
-  const subtotal = posState.cart.reduce(function(s, l){ return s + (posFind(l.id).price * l.qty); }, 0);
+  let subtotal = 0, taxable = 0;
+  posState.cart.forEach(function(l){
+    const amount = l.price * l.qty;
+    subtotal += amount;
+    if (l.taxable) taxable += amount;
+  });
   const discount = 0;
-  const iva = Math.round((subtotal - discount) * 0.16 * 100) / 100;
-  const total = subtotal - discount + iva;
+  const base = Math.max(0, subtotal - discount);
+  const iva = posState.chargeIva ? Math.round(taxable * 0.16 * 100) / 100 : 0;
+  const total = base + iva;
   return {subtotal: subtotal, discount: discount, iva: iva, total: total};
 }
 
@@ -1798,11 +2295,13 @@ function posRender(){
     cartEl.innerHTML = '<div class="cart-empty">Agrega productos para comenzar</div>';
   } else {
     cartEl.innerHTML = posState.cart.map(function(l){
-      const p = posFind(l.id);
+      const editBtn = (typeof currentRole !== 'undefined' && currentRole === 'dueno')
+        ? '<button class="price-edit" onclick="posEditPrice(\'' + l.key + '\')" title="Editar precio"><svg class="icon"><use href="#i-edit"></use></svg></button>'
+        : '';
       return '<div class="cart-line">'
-        + '<div><div class="cl-name">' + p.name + '</div><div class="cl-meta">' + p.desc + '</div></div>'
-        + '<div class="qty"><button onclick="posQty(\'' + p.id + '\',-1)">−</button><span>' + l.qty + '</span><button onclick="posQty(\'' + p.id + '\',1)">+</button></div>'
-        + '<div class="cl-price">' + posMoney(p.price * l.qty) + '</div>'
+        + '<div><div class="cl-name">' + l.name + '</div><div class="cl-meta">' + (l.desc || '') + (l.custom ? ' · libre' : '') + '</div></div>'
+        + '<div class="qty"><button onclick="posQty(\'' + l.key + '\',-1)">−</button><span>' + l.qty + '</span><button onclick="posQty(\'' + l.key + '\',1)">+</button></div>'
+        + '<div class="cl-price"><span>' + posMoney(l.price * l.qty) + '</span>' + editBtn + '</div>'
         + '</div>';
     }).join('');
   }
@@ -1813,10 +2312,17 @@ function posRender(){
   document.getElementById('posDiscount').textContent = '-' + posMoney(t.discount);
   document.getElementById('posIva').textContent = posMoney(t.iva);
   document.getElementById('posTotal').textContent = posMoney(t.total);
+  const ivaToggle = document.getElementById('posIvaToggle');
+  if (ivaToggle) ivaToggle.checked = posState.chargeIva;
   const btn = document.getElementById('posCobrar');
   btn.textContent = 'Cobrar ' + posMoney(t.total);
   btn.disabled = posState.cart.length === 0;
   posRenderPay();
+}
+
+function posToggleIva(){
+  posState.chargeIva = !posState.chargeIva;
+  posRender();
 }
 
 function posMethod(m){
@@ -1871,17 +2377,74 @@ function posSetCashExact(){
   posSetCash(posTotals().total.toFixed(2));
 }
 
+function posAddCustom(){
+  const name = (document.getElementById('customName').value || '').trim();
+  const price = parseFloat(document.getElementById('customPrice').value) || 0;
+  const qty = Math.max(1, parseInt(document.getElementById('customQty').value, 10) || 1);
+  if (!name){ showToast('Escribe la descripción del concepto'); return; }
+  if (price <= 0){ showToast('El precio debe ser mayor a 0'); return; }
+  posState.cart.push({
+    key: 'custom-' + Date.now(),
+    itemId: null,
+    name: name,
+    desc: 'Concepto libre',
+    price: price,
+    taxable: document.getElementById('customTax').checked,
+    qty: qty,
+    custom: true
+  });
+  document.getElementById('customName').value = '';
+  document.getElementById('customPrice').value = '';
+  document.getElementById('customQty').value = 1;
+  document.getElementById('customTax').checked = true;
+  closeModal('customItemModal');
+  posRender();
+  showToast('Concepto libre agregado al ticket');
+}
+
+let posPriceKey = null;
+function posEditPrice(key){
+  if (typeof currentRole !== 'undefined' && currentRole !== 'dueno') return;
+  const line = posState.cart.find(function(l){ return l.key === key; });
+  if (!line) return;
+  posPriceKey = key;
+  document.getElementById('priceModalName').textContent = line.name;
+  document.getElementById('priceModalInput').value = line.price;
+  openModal('priceModal');
+}
+function posApplyPrice(){
+  const line = posState.cart.find(function(l){ return l.key === posPriceKey; });
+  const price = parseFloat(document.getElementById('priceModalInput').value) || 0;
+  if (!line){ closeModal('priceModal'); return; }
+  if (price <= 0){ showToast('El precio debe ser mayor a 0'); return; }
+  line.price = price;
+  line.edited = true;
+  closeModal('priceModal');
+  posRender();
+  showToast('Precio actualizado en el ticket');
+}
+
 function posCharge(){
   const t = posTotals();
   if (!posState.cart.length){ showToast('Agrega al menos un producto para cobrar'); return; }
+  posState.cart.forEach(function(l){
+    if (l.itemId){
+      const it = invItem(l.itemId);
+      if (it && it.stock < 999) it.stock = Math.max(0, it.stock - l.qty);
+    }
+  });
+  invPersist();
+  invRender();
   showToast('Venta cobrada por ' + posMoney(t.total) + ' · inventario y caja actualizados (demo)');
   posState.cart = [];
   posState.method = 'efectivo';
+  posState.chargeIva = true;
   document.querySelectorAll('#posMethods button').forEach(function(b){ b.classList.toggle('on', b.dataset.method === 'efectivo'); });
   posRender();
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  posState.cart = posSeedCart();
   posRenderProducts();
   posRender();
 });
