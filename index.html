@@ -569,6 +569,20 @@ td .strong{font-weight:500}
 .count-row .dif.neg{color:var(--red)}
 .lot-low{color:var(--amber);font-weight:600}
 .order-detail-items .list-row{gap:12px}
+.kcol-body{min-height:90px}
+.kcard{cursor:grab}
+.kcard.dragging{opacity:.45}
+.kcol.over{outline:2px dashed var(--sage);outline-offset:2px;border-radius:12px}
+.kcard .k-meta-line{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-50);margin-top:4px}
+.stage-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-grid .field{margin-bottom:0}
+.purchase-line{display:grid;grid-template-columns:minmax(0,1fr) 70px 80px 80px 32px;gap:8px;align-items:center;margin-bottom:8px}
+.purchase-line input{text-align:right;padding:6px 8px}
+.purchase-line .sub{text-align:right;font-size:12px;color:var(--forest);font-weight:600}
+.stage-history{list-style:none;padding:0;margin:8px 0 0;font-size:12px;color:var(--ink-60)}
+.stage-history li{padding:5px 0;border-top:1px solid rgba(46,46,46,.06)}
+.stage-history li:first-child{border-top:none}
 #toasts{z-index:300}
 </style>
 </head>
@@ -615,9 +629,8 @@ td .strong{font-weight:500}
       <a class="nav-item" data-goto="3" data-roles="cajero,dueno"><svg class="icon"><use href="#i-flower"/></svg>Arreglo y cotización</a>
       <a class="nav-item" data-goto="4" data-roles="dueno,florista"><svg class="icon"><use href="#i-leaf"/></svg>Inventario y catálogo</a>
       <a class="nav-item" data-goto="5" data-roles="dueno,florista"><svg class="icon"><use href="#i-columns"/></svg>Producción y pedidos</a>
-      <a class="nav-item" data-goto="6" data-roles="dueno,florista"><svg class="icon"><use href="#i-check-square"/></svg>Checklist de armado</a>
-      <a class="nav-item" data-goto="7" data-roles="dueno,repartidor"><svg class="icon"><use href="#i-truck"/></svg>Entregas y rutas</a>
-      <a class="nav-item" data-goto="8" data-roles="dueno,cajero"><svg class="icon"><use href="#i-heart"/></svg>CRM y recurrencia</a>
+      <a class="nav-item" data-goto="7" data-roles="dueno,repartidor"><svg class="icon"><use href="#i-truck"/></svg>Entregas</a>
+      <a class="nav-item" data-goto="8" data-roles="dueno,cajero"><svg class="icon"><use href="#i-heart"/></svg>Clientes</a>
       <a class="nav-item" data-goto="9" data-roles="dueno"><svg class="icon"><use href="#i-bag"/></svg>Compras y proveedores</a>
       <a class="nav-item" data-goto="10" data-roles="dueno,cajero"><svg class="icon"><use href="#i-chart"/></svg>Finanzas y reportes</a>
     </nav>
@@ -653,7 +666,7 @@ td .strong{font-weight:500}
         <option>Esta semana</option>
         <option>Este mes</option>
       </select>
-      <button class="icon-btn" onclick="showToast('3 alertas: 4 lotes por caducar, 1 entrega fallida, capacidad al 72%')" title="Alertas">
+      <button class="icon-btn" onclick="showToast('Revisa lotes por caducar, stock bajo y entregas pendientes')" title="Alertas">
         <svg class="icon"><use href="#i-bell"/></svg><span class="dot"></span>
       </button>
       <span class="role-pill" id="rolePill">Dueño</span>
@@ -764,14 +777,14 @@ td .strong{font-weight:500}
                 <span class="pulse-note" id="dashWasteNote">Sin mermas registradas hoy</span>
               </div>
               <div class="pulse-row">
-                <div class="pulse-top"><span>Cumplimiento de entregas</span><strong>92%</strong></div>
-                <div class="pulse-bar"><span style="width:92%;background:var(--sage)"></span></div>
-                <span class="pulse-note">23 de 25 entregadas · 1 fallida · 1 en ruta</span>
+                <div class="pulse-top"><span>Cumplimiento de entregas</span><strong id="dashDeliveryPct">0%</strong></div>
+                <div class="pulse-bar"><span id="dashDeliveryBar" style="width:0%;background:var(--sage)"></span></div>
+                <span class="pulse-note" id="dashDeliveryNote">Sin entregas registradas</span>
               </div>
               <div class="pulse-row">
-                <div class="pulse-top"><span>Capacidad del día</span><strong>72%</strong></div>
-                <div class="pulse-bar"><span style="width:72%;background:var(--forest)"></span></div>
-                <span class="pulse-note">18 de 25 pedidos · quedan 7 cupos</span>
+                <div class="pulse-top"><span>En producción</span><strong id="dashProdCount">0</strong></div>
+                <div class="pulse-bar"><span id="dashProdBar" style="width:0%;background:var(--forest)"></span></div>
+                <span class="pulse-note" id="dashProdNote">Sin pedidos en producción</span>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" style="margin-top:16px" data-goto="5">Abrir producción</button>
@@ -850,11 +863,7 @@ td .strong{font-weight:500}
                 <span class="lbl">Cliente</span>
                 <span class="nm" id="posCustomerName">María Fernanda López</span>
               </div>
-              <select id="posCustomer" onchange="posCustomerChange()">
-                <option>María Fernanda López</option>
-                <option>Público general</option>
-                <option>+ Nuevo cliente…</option>
-              </select>
+              <select id="posCustomer" onchange="posCustomerChange()"></select>
             </div>
             <div class="pos-lines" id="posCart"></div>
             <div class="pos-totals">
@@ -1107,365 +1116,85 @@ td .strong{font-weight:500}
         </div>
       </section>
 
-      <!-- ===================== 5. PIPELINE ===================== -->
+            <!-- ===================== 5. PRODUCCIÓN ===================== -->
       <section class="screen" id="s5" data-screen="5">
         <div class="page-head">
           <div>
-            <h1>Pipeline de producción y pedidos</h1>
-            <p class="sub">Matriz Tamazula · Hoy, 1 de diciembre</p>
+            <h1>Producción y pedidos</h1>
+            <p class="sub" id="pipelineSub">Pedidos registrados desde caja</p>
           </div>
           <div class="actions">
-            <span class="badge b-sage">12 pedidos activos</span>
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Foto de pedido subida (demo)')"><svg class="icon"><use href="#i-camera"/></svg>Subir foto</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Nuevo pedido creado (demo)')">Nuevo pedido</button>
+            <span class="badge b-sage" id="pipelineActive">0 activos</span>
           </div>
         </div>
 
-        <div class="card section-gap">
-          <div class="capacity">
-            <strong style="font-size:14px">Capacidad del día</strong>
-            <div class="progress"><span style="width:72%"></span></div>
-            <span class="badge b-amber">18 / 25 · 72%</span>
-            <span class="muted">Quedan 7 cupos</span>
-          </div>
+        <div class="inv-toolbar">
+          <input id="pipelineSearch" placeholder="Buscar pedido o cliente…" oninput="pipelineRender()">
+          <select id="pipelineDate" onchange="pipelineRender()" style="max-width:180px">
+            <option value="today">Hoy</option>
+            <option value="all" selected>Todos</option>
+          </select>
         </div>
 
-        <div class="kanban">
-          <div class="kcol">
-            <div class="kcol-head"><span>Cotizado</span><span class="badge b-muted">2</span></div>
-            <div class="kcard">
-              <div class="id">#PED-1045</div><div class="who">Laura Gómez</div>
-              <div class="meta"><span>Ramo 12 rosas</span><span class="badge b-muted">$760</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1046</div><div class="who">Corporativo Jardines</div>
-              <div class="meta"><span>Centro de mesa</span><span class="badge b-muted">$2,400</span></div>
-            </div>
-          </div>
-
-          <div class="kcol">
-            <div class="kcol-head"><span>Confirmado</span><span class="badge b-sage">3</span></div>
-            <div class="kcard">
-              <div class="id">#PED-1043</div><div class="who">Roberto Díaz</div>
-              <div class="meta"><span>15:00–18:00</span><span class="badge b-sage">Anticipo</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1044</div><div class="who">Corporativo Jardines</div>
-              <div class="meta"><span>17:30</span><span class="badge b-sage">Anticipo</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1041</div><div class="who">Ana Sofía Ramírez</div>
-              <div class="meta"><span>Boda · 14:00</span><span class="badge b-sage">Anticipo</span></div>
-            </div>
-          </div>
-
-          <div class="kcol">
-            <div class="kcol-head"><span>En producción</span><span class="badge b-sage">5</span></div>
-            <div class="kcard">
-              <div class="id">#PED-1042</div><div class="who">María F. López</div>
-              <div class="meta"><span>Ana Ruiz · 15:00–18:00</span><span class="badge b-sage">En producción</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1040</div><div class="who">Luis Hernández</div>
-              <div class="meta"><span>Ana Ruiz · 16:00</span><span class="badge b-sage">En producción</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1039</div><div class="who">Roberto Díaz</div>
-              <div class="meta"><span>Karla Soto · 16:10</span><span class="badge b-amber">Atrasado</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1038</div><div class="who">Sofía Torres</div>
-              <div class="meta"><span>Ana Ruiz · 17:00</span><span class="badge b-sage">En producción</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1037</div><div class="who">Jorge Medina</div>
-              <div class="meta"><span>Karla Soto · 17:30</span><span class="badge b-sage">En producción</span></div>
-            </div>
-          </div>
-
-          <div class="kcol">
-            <div class="kcol-head"><span>Listo</span><span class="badge b-green">4</span></div>
-            <div class="kcard">
-              <div class="id">#PED-1036</div><div class="who">Paola Ríos</div>
-              <div class="meta"><span>Listo 14:40</span><span class="badge b-green">Listo</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1034</div><div class="who">Carlos Vega</div>
-              <div class="meta"><span>Listo 14:10</span><span class="badge b-green">Listo</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1033</div><div class="who">Marta Lozano</div>
-              <div class="meta"><span>Listo 13:50</span><span class="badge b-green">Listo</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1032</div><div class="who">Iván Castro</div>
-              <div class="meta"><span>Listo 13:20</span><span class="badge b-green">Listo</span></div>
-            </div>
-          </div>
-
-          <div class="kcol">
-            <div class="kcol-head"><span>Entregado</span><span class="badge b-muted">8</span></div>
-            <div class="kcard">
-              <div class="id">#PED-1031</div><div class="who">Rosa Martínez</div>
-              <div class="meta"><span>12:30</span><span class="badge b-muted">Entregado</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1030</div><div class="who">Diego Núñez</div>
-              <div class="meta"><span>12:00</span><span class="badge b-muted">Entregado</span></div>
-            </div>
-            <div class="kcard">
-              <div class="id">#PED-1029</div><div class="who">Elena Vargas</div>
-              <div class="meta"><span>11:30</span><span class="badge b-muted">Entregado</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== 6. CHECKLIST ===================== -->
-      <section class="screen" id="s6" data-screen="6">
-        <div class="page-head">
-          <div>
-            <h1>Checklist de armado</h1>
-            <p class="sub">Pedido #PED-1042 · Entrega hoy 15:00–18:00</p>
-          </div>
-          <div class="actions">
-            <span class="badge b-sage" id="chkBadge">En producción</span>
-          </div>
-        </div>
-
-        <div class="grid grid-2">
-          <div>
-            <div class="card section-gap">
-              <h3>Detalle del pedido</h3>
-              <p class="muted" style="margin-bottom:12px">Cliente: María Fernanda López · +52 55 1234 5678</p>
-              <div class="summary-row"><span>Arreglo</span><span>Ramo Eterno · 24 rosas rojas</span></div>
-              <div class="summary-row"><span>Tamaño / color</span><span>Grande · rojo</span></div>
-              <div class="summary-row"><span>Envoltura</span><span>Kraft</span></div>
-              <div class="summary-row"><span>Tarjeta</span><span>“Para ti, con amor”</span></div>
-              <div class="summary-row"><span>Extras</span><span>Globo corazón + chocolates</span></div>
-              <div class="summary-row"><span>Entrega</span><span>Zona Norte · 15:00–18:00</span></div>
-              <div class="summary-row"><span>Lote asignado</span><span class="mono">L-ROS-0234</span></div>
-            </div>
-
-            <div class="card">
-              <h3>Asignación</h3>
-              <div class="field" style="margin-top:10px">
-                <label>Florista</label>
-                <select>
-                  <option>Ana Ruiz</option>
-                  <option>Karla Soto</option>
-                  <option>Mariana Pérez</option>
-                </select>
-              </div>
-              <div class="banner banner-amber" style="margin:0;padding:12px 14px;font-size:13px">
-                <svg class="icon"><use href="#i-alert"/></svg>
-                <span>El lote L-ROS-0234 vence en 3 días. Confirma la calidad antes de armar.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-              <h3>Checklist de armado</h3>
-              <span class="badge b-sage"><span id="chkCount">4/6</span> · <span id="chkPct">67%</span></span>
-            </div>
-            <div class="progress-line"><span id="chkBar" style="width:67%"></span></div>
-            <div id="checklist">
-              <label class="check done"><input type="checkbox" checked><span>Seleccionar 24 rosas rojas (lote L-ROS-0234)</span></label>
-              <label class="check done"><input type="checkbox" checked><span>Hidratar y limpiar tallos</span></label>
-              <label class="check done"><input type="checkbox" checked><span>Armar ramo y envoltura kraft</span></label>
-              <label class="check done"><input type="checkbox" checked><span>Colocar tarjeta “Para ti, con amor”</span></label>
-              <label class="check"><input type="checkbox"><span>Agregar globo corazón + chocolates</span></label>
-              <label class="check"><input type="checkbox"><span>Foto de control de calidad</span></label>
-            </div>
-            <div class="field" style="margin-top:14px">
-              <label>Notas</label>
-              <textarea placeholder="Observaciones del armado…"></textarea>
-            </div>
-            <div class="upload-zone" style="margin-top:14px" onclick="showToast('Foto de control de calidad subida (demo)')">
-              <svg class="icon"><use href="#i-camera"/></svg>
-              <strong>Subir foto de control de calidad</strong>
-              <small>JPG o PNG · máx. 5 MB</small>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-              <button class="btn btn-primary btn-sm" id="markReady" style="margin-left:auto" disabled onclick="showToast('Pedido #PED-1042 marcado como Listo (demo)')">Marcar listo</button>
-            </div>
-            <p class="muted" style="margin-top:10px;font-size:12px">“Marcar listo” se habilita al completar los 6 ítems del checklist.</p>
-          </div>
-        </div>
+        <div class="kanban" id="pipelineBoard"></div>
       </section>
 
       <!-- ===================== 7. ENTREGAS ===================== -->
       <section class="screen" id="s7" data-screen="7">
         <div class="page-head">
           <div>
-            <h1>Entregas, rutas y prueba de entrega</h1>
-            <p class="sub">Matriz Tamazula · Ruta de hoy · Repartidor: Luis Méndez</p>
+            <h1>Entregas</h1>
+            <p class="sub" id="deliverySub">Pedidos y datos de envío</p>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Notificación WhatsApp enviada a 3 clientes (demo)')">Notificar WhatsApp</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Ruta optimizada para hoy (demo)')">Optimizar ruta</button>
+            <span class="badge b-sage" id="deliveryCount">0 por entregar</span>
           </div>
         </div>
 
-        <div class="delivery-grid">
-          <div>
-            <div class="card section-gap">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-                <h3>Ruta de hoy</h3>
-                <select style="width:auto">
-                  <option>Luis Méndez</option>
-                  <option>Carlos Ortiz</option>
-                </select>
-              </div>
-              <div class="map">
-                <svg viewBox="0 0 400 300" preserveAspectRatio="none">
-                  <path d="M90 80 C 160 90, 180 150, 200 160 S 270 210, 300 220" fill="none" stroke="#6B8F71" stroke-width="2.5" stroke-dasharray="7 7" opacity=".55"/>
-                </svg>
-                <div class="pin p1">1</div>
-                <div class="pin p2">2</div>
-                <div class="pin p3">3</div>
-              </div>
-            </div>
+        <div class="inv-toolbar">
+          <input id="deliverySearch" placeholder="Buscar pedido, cliente o dirección…" oninput="deliveryRender()">
+          <select id="deliveryFilter" onchange="deliveryRender()" style="max-width:190px">
+            <option value="active">Por entregar</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="en_ruta">En ruta</option>
+            <option value="entregado">Entregados</option>
+            <option value="fallido">Fallidos</option>
+            <option value="all">Todos</option>
+          </select>
+        </div>
 
-            <div class="card">
-              <h3>Entregas asignadas</h3>
-              <p class="muted" style="margin-bottom:10px">3 paradas · Zona Norte y Centro</p>
-              <div class="list-row">
-                <span><strong>#PED-1042</strong> · María F. López<br><span class="muted" style="font-size:12px">Zona Norte · $80 · 15:00–18:00</span></span>
-                <span class="badge b-sage">Notificado</span>
-              </div>
-              <div class="list-row">
-                <span><strong>#PED-1039</strong> · Roberto Díaz<br><span class="muted" style="font-size:12px">Zona Centro · $50 · 16:00–18:00</span></span>
-                <span class="badge b-amber">En ruta</span>
-              </div>
-              <div class="list-row">
-                <span><strong>#PED-1035</strong> · Ana Sofía Ramírez<br><span class="muted" style="font-size:12px">Zona Sur · $70 · 17:00–19:00</span></span>
-                <span class="badge b-muted">Pendiente</span>
-              </div>
-              <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-                <button class="btn btn-secondary btn-sm" onclick="openModal('proofModal')">Prueba de entrega</button>
-                <button class="btn btn-ghost btn-sm" onclick="openModal('failModal')">Reportar fallida</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Vista del repartidor</h3>
-            <p class="muted" style="margin-bottom:14px">Prueba de entrega en móvil</p>
-            <div class="phone">
-              <div class="notch"></div>
-              <div class="screen-inner">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <strong style="font-size:14px">#PED-1042</strong>
-                  <span class="badge b-sage" style="font-size:11px">En ruta</span>
-                </div>
-                <p class="muted" style="font-size:12px;margin-bottom:10px">María F. López · Zona Norte<br>Calle Juárez 145, Tamazula de Gordiano</p>
-                <div class="sig-box">Firma del cliente</div>
-                <div class="field" style="margin-bottom:10px">
-                  <textarea placeholder="Comentario de entrega…" style="min-height:52px;font-size:12px"></textarea>
-                </div>
-                <button class="btn btn-primary btn-sm btn-block" onclick="openModal('proofModal')">Confirmar entrega</button>
-                <button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" onclick="openModal('failModal')">Entrega fallida</button>
-              </div>
-            </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Teléfono</th><th>Dirección</th><th>Fecha</th><th>Ventana</th><th>Repartidor</th><th>Entrega</th><th class="right">Total</th><th></th></tr></thead>
+              <tbody id="deliveryTableBody"></tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <!-- ===================== 8. CRM ===================== -->
+      <!-- ===================== 8. CLIENTES ===================== -->
       <section class="screen" id="s8" data-screen="8">
         <div class="page-head">
           <div>
-            <h1>CRM · Fechas importantes y recordatorios</h1>
-            <p class="sub">Matriz Tamazula · Recurrencia y campañas</p>
+            <h1>Clientes</h1>
+            <p class="sub">Registro de clientes y datos de contacto</p>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Recordatorio creado para el 12 de marzo (demo)')">Nuevo recordatorio</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Campaña creada en borrador (demo)')">Nueva campaña</button>
+            <button class="btn btn-primary btn-sm" onclick="openCustomerModal()">Nuevo cliente</button>
           </div>
         </div>
 
-        <div class="crm-grid">
-          <div class="card">
-            <h3>Clientes</h3>
-            <p class="muted" style="margin-bottom:10px">Segmentos: recurrentes, corporativos, bodas</p>
-            <div class="chips" style="margin-bottom:10px">
-              <span class="chip active">Todos</span>
-              <span class="chip">Recurrentes</span>
-              <span class="chip">Corporativos</span>
-              <span class="chip">Bodas</span>
-            </div>
-            <div class="client active">
-              <div class="av">MF</div>
-              <div><div class="nm">María Fernanda López</div><div class="sm">5 pedidos · recurrente</div></div>
-            </div>
-            <div class="client">
-              <div class="av">CJ</div>
-              <div><div class="nm">Corporativo Jardines</div><div class="sm">12 pedidos · corporativo</div></div>
-            </div>
-            <div class="client">
-              <div class="av">AR</div>
-              <div><div class="nm">Ana Sofía Ramírez</div><div class="sm">3 pedidos · boda</div></div>
-            </div>
-            <div class="client">
-              <div class="av">RD</div>
-              <div><div class="nm">Roberto Díaz</div><div class="sm">2 pedidos · nuevo</div></div>
-            </div>
-          </div>
+        <div class="inv-toolbar">
+          <input id="customerSearch" placeholder="Buscar nombre, teléfono o email…" oninput="customersRender()">
+        </div>
 
-          <div style="display:grid;gap:18px">
-            <div class="card">
-              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-                <div class="client" style="padding:0">
-                  <div class="av" style="width:52px;height:52px;font-size:16px">MF</div>
-                </div>
-                <div style="flex:1;min-width:180px">
-                  <h3 style="margin-bottom:2px">María Fernanda López</h3>
-                  <p class="muted">+52 55 1234 5678 · maria.lopez@correo.com</p>
-                </div>
-                <span class="badge b-rose">Recurrente</span>
-              </div>
-              <div style="margin-top:14px">
-                <span class="pref">Prefiere rosas rojas</span>
-                <span class="pref">Envoltura kraft</span>
-                <span class="pref">Entrega en casa</span>
-              </div>
-              <p class="muted" style="margin-top:10px;font-size:13px">Dirección: Calle Juárez 145, Col. Centro, Tamazula de Gordiano, Jal.</p>
-            </div>
-
-            <div class="grid grid-2">
-              <div class="card">
-                <h3>Fechas importantes</h3>
-                <div class="list-row" style="margin-top:8px"><span>Cumpleaños</span><span><strong>12 de marzo</strong> <span class="badge b-amber">en 7 días</span></span></div>
-                <div class="list-row"><span>Aniversario</span><span><strong>20 de abril</strong></span></div>
-                <div class="list-row"><span>Día de las Madres</span><span><strong>10 de mayo</strong></span></div>
-              </div>
-              <div class="card">
-                <h3>Recordatorios</h3>
-                <div class="list-row" style="margin-top:8px"><span>Cumpleaños · 7 días antes</span><span class="badge b-sage">WhatsApp</span></div>
-                <div class="list-row"><span>Aniversario · 3 días antes</span><span class="badge b-sage">WhatsApp</span></div>
-                <div class="list-row"><span>Reposición de flores · mensual</span><span class="badge b-muted">Email</span></div>
-              </div>
-            </div>
-
-            <div class="grid grid-2">
-              <div class="card">
-                <h3>Historial de pedidos</h3>
-                <ul class="timeline" style="margin-top:10px">
-                  <li><strong>#PED-1042</strong> · Ramo Eterno · $1,867.60 <br><span class="muted" style="font-size:12px">Hoy · en producción</span></li>
-                  <li><strong>#PED-0987</strong> · Arreglo Primaveral · $890.00 <br><span class="muted" style="font-size:12px">12 nov · entregado</span></li>
-                  <li><strong>#PED-0912</strong> · Caja de Rosas · $1,690.00 <br><span class="muted" style="font-size:12px">20 sep · entregado</span></li>
-                </ul>
-              </div>
-              <div class="card">
-                <h3>Campañas</h3>
-                <div class="list-row" style="margin-top:8px"><span>Día de las Madres</span><span class="badge b-sage">Programada</span></div>
-                <div class="list-row"><span>San Valentín</span><span class="badge b-green">Enviada</span></div>
-                <div class="list-row"><span>Clientes corporativos</span><span class="badge b-muted">Borrador</span></div>
-                <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Campaña de cumpleaños programada (demo)')">Programar campaña</button>
-              </div>
-            </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Teléfono</th><th>Email</th><th>Dirección</th><th>Tipo</th><th class="right">Pedidos</th><th>Notas</th><th></th></tr></thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1475,84 +1204,49 @@ td .strong{font-weight:500}
         <div class="page-head">
           <div>
             <h1>Compras y proveedores</h1>
-            <p class="sub">Matriz Tamazula · Órdenes, recepción y cuentas por pagar</p>
+            <p class="sub">Registro de compras y directorio de proveedores</p>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm" onclick="showToast('Comparación de precios actualizada (demo)')">Comparar precios</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Orden de compra #OC-339 creada (demo)')">Nueva orden</button>
+            <button class="btn btn-secondary btn-sm" id="purchasesAction" onclick="openPurchaseModal()">Nueva compra</button>
+            <button class="btn btn-primary btn-sm" id="suppliersAction" onclick="openSupplierModal()" hidden>Nuevo proveedor</button>
           </div>
         </div>
 
-        <div class="chips" style="margin-bottom:18px">
-          <span class="chip active">Órdenes de compra</span>
-          <span class="chip">Recepción</span>
-          <span class="chip">Comparación</span>
-          <span class="chip">Cuentas por pagar</span>
+        <div class="tabs" id="purchaseTabs">
+          <button class="tab active" data-ptab="compras" onclick="purchasesTab('compras')">Compras</button>
+          <button class="tab" data-ptab="proveedores" onclick="purchasesTab('proveedores')">Proveedores</button>
         </div>
 
-        <div class="grid grid-2 section-gap" style="align-items:start">
+        <div id="purchasesPanel">
+          <div class="inv-toolbar">
+            <input id="purchaseSearch" placeholder="Buscar folio, proveedor o artículo…" oninput="purchasesRender()">
+          </div>
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <div><h3>OC #OC-338</h3><p class="muted">Proveedor: Jardines MX</p></div>
-              <span class="badge b-amber" id="oc338Status">Pendiente de recepción</span>
-            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Insumo</th><th class="right">Cant.</th><th class="right">Costo</th><th class="right">Importe</th></tr></thead>
-                <tbody>
-                  <tr><td>Rosa roja</td><td class="right mono">200</td><td class="right mono">$24.00</td><td class="right mono">$4,800.00</td></tr>
-                  <tr><td>Gypsophila</td><td class="right mono">50</td><td class="right mono">$18.00</td><td class="right mono">$900.00</td></tr>
-                </tbody>
+                <thead><tr><th>Fecha</th><th>Folio</th><th>Proveedor</th><th>Artículos</th><th class="right">Total</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="purchasesTableBody"></tbody>
               </table>
             </div>
-            <div class="summary-row total" style="margin-top:12px"><span>Total OC</span><span class="mono">$5,700.00</span></div>
-            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-              <button class="btn btn-primary btn-sm" id="receiveBtn" onclick="openReceiveModal()">Recibir mercancía</button>
-              <button class="btn btn-secondary btn-sm" onclick="showToast('Pago registrado para OC-338 (demo)')">Registrar pago</button>
-            </div>
-            <div class="upload-zone" style="margin-top:14px" onclick="showToast('Foto de mercancía adjuntada a OC-338 (demo)')">
-              <svg class="icon"><use href="#i-camera"/></svg>
-              <strong>Subir foto de mercancía</strong>
-              <small>JPG o PNG · máx. 5 MB</small>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Comparación de precios</h3>
-            <p class="muted" style="margin-bottom:10px">Rosa roja · costo por tallo</p>
-            <div class="table-wrap">
-              <table class="compare">
-                <thead><tr><th>Proveedor</th><th class="right">Costo/tallo</th><th>Calidad</th></tr></thead>
-                <tbody>
-                  <tr><td>FlorAndes</td><td class="right best mono">$22.00</td><td><span class="badge b-green">Mejor precio</span></td></tr>
-                  <tr><td>Jardines MX</td><td class="right mono">$24.00</td><td><span class="badge b-sage">Actual</span></td></tr>
-                  <tr><td>Rosa de Jalisco</td><td class="right mono">$25.00</td><td><span class="badge b-muted">Alterno</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h3 style="margin-top:18px;margin-bottom:10px">Cuentas por pagar</h3>
-            <div class="list-row"><span><strong>OC-338</strong> · Jardines MX<br><span class="muted" style="font-size:12px">Vence 28 feb</span></span><span class="badge b-amber">$5,700</span></div>
-            <div class="list-row"><span><strong>OC-331</strong> · FlorAndes<br><span class="muted" style="font-size:12px">Vence 20 feb</span></span><span class="badge b-green">Pagada</span></div>
-            <div class="list-row"><span><strong>OC-329</strong> · Orquídeas Jalisco<br><span class="muted" style="font-size:12px">Vence 18 feb</span></span><span class="badge b-red">Vencida</span></div>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Proveedores frecuentes</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Proveedor</th><th>Producto principal</th><th class="right">Último costo</th><th>Contacto</th><th>Estado</th></tr></thead>
-              <tbody>
-                <tr><td class="strong">Jardines MX</td><td>Rosa roja</td><td class="right mono">$24.00</td><td>+52 33 1122 3344</td><td><span class="badge b-sage">Activo</span></td></tr>
-                <tr><td class="strong">FlorAndes</td><td>Tulipán</td><td class="right mono">$22.00</td><td>+52 33 5566 7788</td><td><span class="badge b-sage">Activo</span></td></tr>
-                <tr><td class="strong">Orquídeas Jalisco</td><td>Orquídea</td><td class="right mono">$95.00</td><td>+52 33 9900 1122</td><td><span class="badge b-amber">Por revisar</span></td></tr>
-              </tbody>
-            </table>
+        <div id="suppliersPanel" hidden>
+          <div class="inv-toolbar">
+            <input id="supplierSearch" placeholder="Buscar proveedor o contacto…" oninput="suppliersRender()">
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Proveedor</th><th>Contacto</th><th>Teléfono</th><th>Email</th><th>Dirección</th><th>Notas</th><th></th></tr></thead>
+                <tbody id="suppliersTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ===================== 10. FINANZAS ===================== -->
+<!-- ===================== 10. FINANZAS ===================== -->
       <section class="screen" id="s10" data-screen="10">
         <div class="page-head">
           <div>
@@ -1954,13 +1648,80 @@ td .strong{font-weight:500}
   </div>
 </div>
 
+<div class="modal" id="customerModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="customerModalTitle">Nuevo cliente</h3><button class="icon-btn" style="box-shadow:none" data-close="customerModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>Nombre</label><input id="custName" placeholder="Nombre del cliente"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Teléfono</label><input id="custPhone" placeholder="+52 ..."></div>
+      <div class="field"><label>Email</label><input id="custEmail" type="email" placeholder="correo@ejemplo.com"></div>
+    </div>
+    <div class="field"><label>Dirección</label><input id="custAddress" placeholder="Calle, número, colonia"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Tipo</label><select id="custType"><option>Particular</option><option>Empresa</option></select></div>
+      <div class="field"><label>Notas</label><input id="custNotes" placeholder="Opcional"></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="customerModal">Cancelar</button><button class="btn btn-primary" onclick="saveCustomer()">Guardar cliente</button></div>
+  </div>
+</div>
+
+<div class="modal" id="supplierModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="supplierModalTitle">Nuevo proveedor</h3><button class="icon-btn" style="box-shadow:none" data-close="supplierModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>Nombre</label><input id="supName" placeholder="Nombre del proveedor"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Contacto</label><input id="supContact" placeholder="Persona de contacto"></div>
+      <div class="field"><label>Teléfono</label><input id="supPhone" placeholder="+52 ..."></div>
+    </div>
+    <div class="field"><label>Email</label><input id="supEmail" type="email" placeholder="correo@ejemplo.com"></div>
+    <div class="field"><label>Dirección</label><input id="supAddress" placeholder="Ciudad, estado"></div>
+    <div class="field"><label>Notas</label><input id="supNotes" placeholder="Productos o condiciones"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="supplierModal">Cancelar</button><button class="btn btn-primary" onclick="saveSupplier()">Guardar proveedor</button></div>
+  </div>
+</div>
+
+<div class="modal" id="purchaseModal">
+  <div class="modal-card" style="max-width:620px">
+    <div class="modal-head"><h3>Nueva compra</h3><button class="icon-btn" style="box-shadow:none" data-close="purchaseModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Proveedor</label><select id="purchaseSupplier"></select></div>
+      <div class="field"><label>Fecha</label><input id="purchaseDate" type="date"></div>
+    </div>
+    <div class="field"><label>Artículos comprados</label><div id="purchaseLines"></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="purchaseAddLine()">+ Agregar artículo</button>
+    </div>
+    <div class="field"><label>Notas</label><input id="purchaseNotes" placeholder="Opcional"></div>
+    <div class="summary-row total"><span>Total de la compra</span><span class="mono" id="purchaseTotal">$0.00</span></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="purchaseModal">Cancelar</button><button class="btn btn-primary" onclick="savePurchase()">Guardar compra</button></div>
+  </div>
+</div>
+
+<div class="modal" id="purchaseDetailModal">
+  <div class="modal-card" style="max-width:600px">
+    <div class="modal-head"><h3 id="purchaseDetailTitle">Compra</h3><button class="icon-btn" style="box-shadow:none" data-close="purchaseDetailModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div id="purchaseDetailBody"></div>
+    <div class="modal-actions" id="purchaseDetailActions"></div>
+  </div>
+</div>
+
+<div class="modal" id="deliveryFailModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Entrega fallida</h3><button class="icon-btn" style="box-shadow:none" data-close="deliveryFailModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="deliveryFailLabel" style="margin-bottom:12px"></p>
+    <div class="field"><label>Motivo</label><select id="deliveryFailReason"><option>Nadie en el domicilio</option><option>Dirección incorrecta</option><option>Cliente rechazó el pedido</option><option>Problema con el arreglo</option><option>Otro</option></select></div>
+    <div class="field"><label>Reprogramar para</label><input id="deliveryFailDate" type="date"></div>
+    <div class="field"><label>Nota</label><input id="deliveryFailNote" placeholder="Opcional"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close="deliveryFailModal">Cancelar</button><button class="btn btn-primary" onclick="saveDeliveryFail()">Reportar fallida</button></div>
+  </div>
+</div>
+
 <div id="toasts"></div>
 
 <script>
 const SCREEN_TITLES = {
   1:'Dashboard del dueño', 2:'Punto de venta', 3:'Arreglo personalizado',
-  4:'Inventario y catálogo', 5:'Producción y pedidos', 6:'Checklist de armado',
-  7:'Entregas y rutas', 8:'CRM y recurrencia', 9:'Compras y proveedores', 10:'Finanzas y reportes'
+  4:'Inventario y catálogo', 5:'Producción y pedidos',
+  7:'Entregas', 8:'Clientes', 9:'Compras y proveedores', 10:'Finanzas y reportes'
 };
 const ROLE_LABEL = {dueno:'Dueño', cajero:'Cajero', florista:'Florista', repartidor:'Repartidor'};
 const ROLE_INITIALS = {dueno:'RM', cajero:'MF', florista:'AR', repartidor:'LM'};
@@ -2268,15 +2029,76 @@ const hasSavedMoves = !!localStorage.getItem('lcf_stock_moves_v1');
 let LOTS = hasSavedLots ? lcfLoad('lcf_lots_v1', []) : (hadSavedInventory ? [] : lcfSeedLots());
 let STOCK_MOVES = hasSavedMoves ? lcfLoad('lcf_stock_moves_v1', []) : (hadSavedInventory ? [] : lcfSeedMoves());
 let COUNTS = lcfLoad('lcf_counts_v1', []);
-let PURCHASE_ORDERS = lcfLoad('lcf_purchase_orders_v1', [
-  { id:'OC-338', supplier:'Jardines MX', status:'pending', lines:[
-    { itemId:'rosa', qty:200, cost:24, received:false },
-    { itemId:'gypsophila', qty:50, cost:18, received:false }
-  ] }
-]);
+const CUSTOMERS_SEED = [
+  { id:'c-maria', name:'María Fernanda López', phone:'+52 55 1234 5678', email:'maria.lopez@correo.com', address:'Calle Juárez 145, Col. Centro, Tamazula de Gordiano, Jal.', type:'Particular', notes:'Prefiere rosas rojas y envoltura kraft' },
+  { id:'c-corporativo', name:'Corporativo Jardines', phone:'+52 33 1122 3344', email:'compras@jardines.mx', address:'Av. Vallarta 1200, Guadalajara, Jal.', type:'Empresa', notes:'Pedidos corporativos' },
+  { id:'c-ana', name:'Ana Sofía Ramírez', phone:'+52 33 5566 7788', email:'ana.ramirez@correo.com', address:'Calle Hidalgo 88, Zona Sur', type:'Particular', notes:'Boda' },
+  { id:'c-roberto', name:'Roberto Díaz', phone:'+52 33 9900 1122', email:'roberto.diaz@correo.com', address:'Calle Morelos 32, Zona Centro', type:'Particular', notes:'' },
+  { id:'c-luis', name:'Luis Hernández', phone:'+52 33 4455 6677', email:'luis.hernandez@correo.com', address:'Calle Zaragoza 210, Zona Norte', type:'Particular', notes:'' },
+  { id:'c-laura', name:'Laura Gómez', phone:'+52 33 7788 9900', email:'laura.gomez@correo.com', address:'Av. Juárez 455, Zona Centro', type:'Particular', notes:'' },
+  { id:'c-sofia', name:'Sofía Torres', phone:'+52 33 2233 4455', email:'sofia.torres@correo.com', address:'Calle Allende 77, Zona Sur', type:'Particular', notes:'' },
+  { id:'c-evento', name:'Evento Corporativo', phone:'+52 33 6677 8899', email:'eventos@corporativo.mx', address:'Salón Jardín, Tamazula de Gordiano', type:'Empresa', notes:'' }
+];
+const SUPPLIERS_SEED = [
+  { id:'s-jardines', name:'Jardines MX', contact:'Laura Jiménez', phone:'+52 33 1122 3344', email:'ventas@jardines.mx', address:'Guadalajara, Jal.', notes:'Rosa roja y gypsophila' },
+  { id:'s-florandes', name:'FlorAndes', contact:'Carlos Méndez', phone:'+52 33 5566 7788', email:'pedidos@florandes.mx', address:'Ciudad de México', notes:'Tulipanes' },
+  { id:'s-orquideas', name:'Orquídeas Jalisco', contact:'Ana Ruiz', phone:'+52 33 9900 1122', email:'contacto@orquideas.mx', address:'Jalisco', notes:'Orquídeas' },
+  { id:'s-distribuidora', name:'Distribuidora Sur', contact:'Marta Solís', phone:'+52 33 4455 1122', email:'ventas@distribuidorasur.mx', address:'Tamazula de Gordiano, Jal.', notes:'Insumos y envolturas' }
+];
+const ORDER_STAGES = [
+  { key:'cotizado', label:'Cotizado', cls:'b-muted' },
+  { key:'confirmado', label:'Confirmado', cls:'b-sage' },
+  { key:'en_produccion', label:'En producción', cls:'b-sage' },
+  { key:'listo', label:'Listo', cls:'b-green' },
+  { key:'entregado', label:'Entregado', cls:'b-muted' }
+];
+const STAGE_LABEL = { cotizado:'Cotizado', confirmado:'Confirmado', en_produccion:'En producción', listo:'Listo', entregado:'Entregado', cancelado:'Cancelado' };
+const DELIVERY_LABEL = { pendiente:'Pendiente', en_ruta:'En ruta', entregado:'Entregado', fallido:'Fallido' };
+const DELIVERY_CLS = { pendiente:'b-muted', en_ruta:'b-amber', entregado:'b-green', fallido:'b-red' };
+
+function lcfSeedPurchases(){
+  return [{
+    id:'OC-338', supplierId:'s-jardines', supplierName:'Jardines MX', date:lcfDateOnly(), status:'pending',
+    lines:[{ itemId:'rosa', name:'Rosa roja', qty:200, cost:24 }, { itemId:'gypsophila', name:'Gypsophila', qty:50, cost:18 }],
+    notes:'Compra demo', receivedAt:null, paidAt:null
+  }];
+}
+function lcfMigrateLegacyPurchases(){
+  const legacy = lcfLoad('lcf_purchase_orders_v1', null);
+  if (!legacy || !Array.isArray(legacy)) return null;
+  return legacy.map(function(p){
+    const supplier = SUPPLIERS_SEED.find(function(s){ return s.name === p.supplier; }) || {};
+    return {
+      id:p.id, supplierId:supplier.id || '', supplierName:p.supplier || 'Proveedor',
+      date:p.receivedAt || lcfDateOnly(),
+      status: p.status === 'received' ? 'received' : (p.status === 'paid' ? 'paid' : 'pending'),
+      lines:(p.lines || []).map(function(l){
+        const it = invItem(l.itemId);
+        return { itemId:l.itemId, name:it ? it.name : l.itemId, qty:Number(l.qty) || 0, cost:Number(l.cost) || 0 };
+      }),
+      notes:p.notes || 'Migrado', receivedAt:p.receivedAt || null, paidAt:p.paidAt || null
+    };
+  });
+}
+let CUSTOMERS = lcfLoad('lcf_customers_v1', lcfClone(CUSTOMERS_SEED));
+let SUPPLIERS = lcfLoad('lcf_suppliers_v1', lcfClone(SUPPLIERS_SEED));
+let PURCHASES = lcfLoad('lcf_purchases_v1', lcfLoad('lcf_purchase_orders_v1', null) ? lcfMigrateLegacyPurchases() : lcfSeedPurchases());
 let INV_FILTER = { q:'', category:'', low:false };
-let receiveOrderId = null;
-function lcfPersistPurchases(){ lcfSave('lcf_purchase_orders_v1', PURCHASE_ORDERS); }
+let receivePurchaseId = null;
+function lcfPersistPurchases(){ lcfSave('lcf_purchases_v1', PURCHASES); }
+function lcfPersistCustomers(){ lcfSave('lcf_customers_v1', CUSTOMERS); }
+function lcfPersistSuppliers(){ lcfSave('lcf_suppliers_v1', SUPPLIERS); }
+function lcfCustomerByName(name){ return CUSTOMERS.find(function(c){ return c.name === name; }) || null; }
+function lcfCustomerById(id){ return CUSTOMERS.find(function(c){ return c.id === id; }) || null; }
+function lcfSupplierById(id){ return SUPPLIERS.find(function(s){ return s.id === id; }) || null; }
+function lcfPurchaseTotal(p){
+  return lcfRound((p.lines || []).reduce(function(s, l){ return s + (Number(l.qty) || 0) * (Number(l.cost) || 0); }, 0));
+}
+function lcfNextPurchaseNumber(){
+  let max = 338;
+  PURCHASES.forEach(function(p){ const n = parseInt(String(p.id).replace(/\D/g, ''), 10); if (n > max) max = n; });
+  return 'OC-' + (max + 1);
+}
 
 function lcfPersistLots(){ lcfSave('lcf_lots_v1', LOTS); }
 function lcfPersistMoves(){ lcfSave('lcf_stock_moves_v1', STOCK_MOVES); }
@@ -2539,14 +2361,14 @@ function invResetInventoryData(){
   LOTS = lcfSeedLots();
   STOCK_MOVES = lcfSeedMoves();
   COUNTS = [];
-  PURCHASE_ORDERS = [{ id:'OC-338', supplier:'Jardines MX', status:'pending', lines:[
-    { itemId:'rosa', qty:200, cost:24, received:false },
-    { itemId:'gypsophila', qty:50, cost:18, received:false }
-  ] }];
-  receiveOrderId = null;
+  PURCHASES = lcfSeedPurchases();
+  SUPPLIERS = lcfClone(SUPPLIERS_SEED);
+  CUSTOMERS = lcfClone(CUSTOMERS_SEED);
+  receivePurchaseId = null;
   invEnsureInitialLots();
   invSyncAllStock();
-  lcfPersistLots(); lcfPersistMoves(); lcfPersistCounts(); lcfPersistPurchases(); invPersist();
+  lcfPersistLots(); lcfPersistMoves(); lcfPersistCounts();
+  lcfPersistPurchases(); lcfPersistSuppliers(); lcfPersistCustomers(); invPersist();
 }
 
 /* ===== TPV v3: datos compartidos (órdenes, turnos, modificadores, layout) ===== */
@@ -2640,6 +2462,15 @@ function lcfBuildSeedOrder(number, customer, lines, opts){
   const totals = lcfOrderTotalsFromItems(items, ivaRate);
   const createdAt = opts.createdAt || lcfNow();
   const status = opts.status || 'paid';
+  const customerObj = lcfCustomerByName(customer);
+  const stage = opts.stage || (status === 'open' ? 'cotizado' : 'entregado');
+  const delivery = Object.assign({
+    status: stage === 'entregado' ? 'entregado' : (opts.deliveryStatus || 'pendiente'),
+    recipient: customer, phone: customerObj ? customerObj.phone : '', address: customerObj ? customerObj.address : '',
+    zone: opts.zone || '', date: opts.deliveryDate || lcfDateOnly(createdAt), window: opts.window || '',
+    driver: opts.driver || '', notes: opts.deliveryNotes || '', failedReason: opts.failedReason || '', rescheduleAt: opts.rescheduleAt || ''
+  }, opts.delivery || {});
+  const stageHistory = [{ at:createdAt, from:null, to:stage, user:'Sistema' }];
   const refunds = [];
   if (opts.refund && items.length){
     const line = items[0];
@@ -2650,31 +2481,67 @@ function lcfBuildSeedOrder(number, customer, lines, opts){
   }
   return {
     id:'PED-' + number, number:number, source:'pos', status: refunds.length ? 'partially_refunded' : status,
-    customer:customer, cashier:opts.cashier || 'María Fernanda López', shiftId:opts.shiftId || null,
+    stage:stage, customerId:customerObj ? customerObj.id : '', customer:customer,
+    cashier:opts.cashier || 'María Fernanda López', shiftId:opts.shiftId || null, assignedTo:opts.assignedTo || '',
     createdAt:createdAt, closedAt: status === 'open' ? null : createdAt, items:items, totals:totals,
     payments: status === 'open' ? [] : [{method:opts.method || 'efectivo', amount:totals.total}],
-    refunds:refunds, ivaRate:ivaRate
+    refunds:refunds, ivaRate:ivaRate, delivery:delivery, stageHistory:stageHistory, notes:opts.notes || ''
   };
 }
 function lcfSeedOrders(){
   return [
-    lcfBuildSeedOrder(1042, 'María Fernanda López', [{id:'ramo', qty:1}, {id:'globo', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(4)}),
-    lcfBuildSeedOrder(1043, 'Roberto Díaz', [{id:'caja', qty:1}], {method:'tarjeta', shiftId:'T-118', createdAt:lcfHoursAgo(3)}),
-    lcfBuildSeedOrder(1044, 'Corporativo Jardines', [{id:'primaveral', qty:1}, {id:'chocolate', qty:1}], {method:'transferencia', shiftId:'T-118', createdAt:lcfHoursAgo(2)}),
-    lcfBuildSeedOrder(1045, 'Laura Gómez', [{id:'tulipanes', qty:1}], {status:'open', shiftId:null}),
-    lcfBuildSeedOrder(1046, 'Evento Corporativo', [{id:'rosa', qty:24}, {id:'follaje', qty:2}, {id:'base-grande', qty:1}], {status:'open', shiftId:null}),
+    lcfBuildSeedOrder(1042, 'María Fernanda López', [{id:'ramo', qty:1}, {id:'globo', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(4),
+      stage:'en_produccion', assignedTo:'Ana Ruiz', zone:'Zona Norte', window:'15:00–18:00', driver:'Luis Méndez'}),
+    lcfBuildSeedOrder(1043, 'Roberto Díaz', [{id:'caja', qty:1}], {method:'tarjeta', shiftId:'T-118', createdAt:lcfHoursAgo(3),
+      stage:'confirmado', zone:'Zona Centro', window:'16:00–18:00', driver:'Luis Méndez', deliveryStatus:'en_ruta'}),
+    lcfBuildSeedOrder(1044, 'Corporativo Jardines', [{id:'primaveral', qty:1}, {id:'chocolate', qty:1}], {method:'transferencia', shiftId:'T-118', createdAt:lcfHoursAgo(2),
+      stage:'en_produccion', assignedTo:'Karla Soto', zone:'Corporativo', window:'17:30'}),
+    lcfBuildSeedOrder(1045, 'Laura Gómez', [{id:'tulipanes', qty:1}], {status:'open', shiftId:null,
+      stage:'cotizado', zone:'Zona Centro', window:'17:00–19:00'}),
+    lcfBuildSeedOrder(1046, 'Evento Corporativo', [{id:'rosa', qty:24}, {id:'follaje', qty:2}, {id:'base-grande', qty:1}], {status:'open', shiftId:null,
+      stage:'cotizado', zone:'Evento', window:'12:00–14:00'}),
     lcfBuildSeedOrder(1040, 'Luis Hernández', [{id:'ramo', qty:1}, {id:'tarjeta', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(3),
+      stage:'listo', assignedTo:'Ana Ruiz', zone:'Zona Norte', window:'16:00',
       refund:{qty:1, method:'efectivo', reason:'Tarjeta dañada'}}),
-    lcfBuildSeedOrder(1039, 'Ana Sofía Ramírez', [{id:'primaveral', qty:1}], {method:'tarjeta', createdAt:lcfDaysAgo(1)}),
-    lcfBuildSeedOrder(1038, 'Sofía Torres', [{id:'ramo', qty:1}], {method:'efectivo', createdAt:lcfDaysAgo(1)})
+    lcfBuildSeedOrder(1039, 'Ana Sofía Ramírez', [{id:'primaveral', qty:1}], {method:'tarjeta', createdAt:lcfDaysAgo(1),
+      stage:'en_produccion', assignedTo:'Karla Soto', zone:'Zona Centro', window:'16:00–18:00', driver:'Carlos Ortiz',
+      deliveryStatus:'fallido', failedReason:'Nadie en el domicilio', rescheduleAt:lcfDateOnly()}),
+    lcfBuildSeedOrder(1038, 'Sofía Torres', [{id:'ramo', qty:1}], {method:'efectivo', createdAt:lcfDaysAgo(1),
+      stage:'entregado', zone:'Zona Sur', window:'11:30', driver:'Luis Méndez'})
   ];
 }
 let ORDERS = lcfLoad('lcf_orders_v1', lcfSeedOrders());
 
+function lcfMigrateOrders(){
+  let changed = false;
+  ORDERS.forEach(function(o){
+    if (!o.stage){
+      o.stage = o.status === 'open' ? 'cotizado' : (o.status === 'cancelled' ? 'cancelado' : 'entregado');
+      changed = true;
+    }
+    if (!o.delivery){
+      const c = lcfCustomerByName(o.customer);
+      o.delivery = { status: o.stage === 'entregado' ? 'entregado' : 'pendiente', recipient:o.customer,
+        phone:c ? c.phone : '', address:c ? c.address : '', zone:'', date:lcfDateOnly(o.createdAt),
+        window:'', driver:'', notes:'', failedReason:'', rescheduleAt:'' };
+      changed = true;
+    }
+    if (!Array.isArray(o.stageHistory)){
+      o.stageHistory = [{ at:o.createdAt || lcfNow(), from:null, to:o.stage, user:'Sistema' }];
+      changed = true;
+    }
+    if (o.assignedTo == null){ o.assignedTo = ''; changed = true; }
+    if (o.notes == null){ o.notes = ''; changed = true; }
+    if (o.customerId == null){ const c = lcfCustomerByName(o.customer); o.customerId = c ? c.id : ''; changed = true; }
+  });
+  if (changed) lcfPersistOrders();
+}
+lcfMigrateOrders();
+
 function lcfFinalizeSeedShift(){
   const shift = SHIFTS.find(function(s){ return s.id === 'T-118' && s.expected == null; });
   if (!shift) return;
-  const orders = ORDERS.filter(function(o){ return o.shiftId === shift.id && o.status !== 'open'; });
+  const orders = ORDERS.filter(function(o){ return o.shiftId === shift.id && o.status !== 'open' && o.status !== 'cancelled'; });
   let cash = 0, refunds = 0, total = 0, tickets = 0;
   orders.forEach(function(o){
     (o.payments || []).forEach(function(p){ if (p.method === 'efectivo') cash += Number(p.amount) || 0; });
@@ -2909,9 +2776,14 @@ function invReset(){
   invRender();
   if (typeof posRenderCats === 'function') posRenderCats();
   if (typeof posRender === 'function') posRender();
+  if (typeof posRenderCustomers === 'function') posRenderCustomers();
+  if (typeof pipelineRender === 'function') pipelineRender();
+  if (typeof deliveryRender === 'function') deliveryRender();
+  if (typeof customersRender === 'function') customersRender();
+  if (typeof suppliersRender === 'function') suppliersRender();
   if (typeof finRender === 'function') finRender();
   if (typeof dashRender === 'function') dashRender();
-  showToast('Datos demo restaurados: inventario, lotes, ventas y caja');
+  showToast('Datos demo restaurados: inventario, pedidos, clientes y compras');
 }
 
 function invSave(){
@@ -3101,7 +2973,7 @@ function wasteRender(){
   const monthCost = monthMoves.reduce(function(s,m){ return s + (Number(m.totalCost) || 0); }, 0);
   const monthUnits = monthMoves.reduce(function(s,m){ return s + Math.abs(Number(m.qty) || 0); }, 0);
   const todayCost = todayMoves.reduce(function(s,m){ return s + (Number(m.totalCost) || 0); }, 0);
-  const sales = ORDERS.filter(function(o){ return o.status !== 'open' && invMonthKey(o.createdAt) === month; })
+  const sales = ORDERS.filter(function(o){ return o.status !== 'open' && o.status !== 'cancelled' && invMonthKey(o.createdAt) === month; })
     .reduce(function(s,o){ return s + (Number(o.totals.total) || 0); }, 0);
   const setText = function(id, v){ const el = document.getElementById(id); if (el) el.textContent = v; };
   setText('wasteMonth', invMoney(monthCost));
@@ -3603,14 +3475,21 @@ function quoteConvert(){
   quoteItemsByCategory('Extras').forEach(function(e){ pushQuoteItem(e, quoteState.extras[e.id] || 0); });
   const number = lcfNextOrderNumber();
   const shift = lcfActiveShift();
+  const now = lcfNow();
+  const cust = lcfCustomerByName('María Fernanda López');
   ORDERS.push({
     id:'PED-' + number, number:number, source:'quote', status:'open', customer:'María Fernanda López',
-    cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId: shift ? shift.id : null,
-    createdAt:lcfNow(), closedAt:null, items:qItems,
+    customerId:cust ? cust.id : '', cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId: shift ? shift.id : null,
+    createdAt:now, closedAt:null, items:qItems, stage:'cotizado', assignedTo:'', notes:'',
+    stageHistory:[{ at:now, from:null, to:'cotizado', user:'Cotización' }],
+    delivery:{ status:'pendiente', recipient:'María Fernanda López', phone:cust ? cust.phone : '', address:cust ? cust.address : '',
+      zone:'', date:lcfDateOnly(now), window:'', driver:'', notes:'', failedReason:'', rescheduleAt:'' },
     totals:lcfOrderTotalsFromItems(qItems, ivaRate), payments:[], refunds:[], ivaRate:ivaRate, stockReserved:false
   });
   lcfPersistOrders();
   invRender();
+  if (typeof pipelineRender === 'function') pipelineRender();
+  if (typeof deliveryRender === 'function') deliveryRender();
   if (typeof dashRender === 'function') dashRender();
   showToast('Pedido PED-' + number + ' creado · inventario reservado hasta cobrar');
   showScreen(5);
@@ -4067,6 +3946,9 @@ function posSaveOpenOrder(){
   posState.editingOrderId = null;
   posRender();
   if (typeof invRender === 'function') invRender();
+  if (typeof pipelineRender === 'function') pipelineRender();
+  if (typeof deliveryRender === 'function') deliveryRender();
+  if (typeof dashRender === 'function') dashRender();
   showToast('Pedido ' + order.id + ' guardado como abierto');
 }
 
@@ -4079,7 +3961,10 @@ function posResumeOrder(id){
       modifiers:(i.modifiers || []).slice(), note:i.note || '', discount:i.discount || null };
   });
   posState.editingOrderId = order.id;
+  const cust = order.customerId ? lcfCustomerById(order.customerId) : lcfCustomerByName(order.customer);
+  posState.customerId = cust ? cust.id : '';
   posState.orderDiscount = order.orderDiscount ? { type:order.orderDiscount.type, value:order.orderDiscount.value, reason:order.orderDiscount.reason || '' } : null;
+  if (typeof posRenderCustomers === 'function') posRenderCustomers();
   closeModal('ordersModal');
   posRender();
   showScreen(2);
@@ -4106,7 +3991,7 @@ function posRenderHistory(){
   if (!box) return;
   const q = ((document.getElementById('historySearch') || {}).value || '').trim().toLowerCase();
   const list = ORDERS.filter(function(o){
-    if (o.status === 'open') return false;
+    if (o.status === 'open' || o.status === 'cancelled') return false;
     if (!q) return true;
     return (o.id + ' ' + o.customer).toLowerCase().indexOf(q) !== -1;
   }).sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); });
@@ -4241,6 +4126,8 @@ function posCharge(){
   document.querySelectorAll('#posMethods button').forEach(function(b){ b.classList.toggle('on', b.dataset.method === 'efectivo'); });
   posRender();
   if (typeof finRender === 'function') finRender();
+  if (typeof pipelineRender === 'function') pipelineRender();
+  if (typeof deliveryRender === 'function') deliveryRender();
   if (typeof dashRender === 'function') dashRender();
 }
 
@@ -4488,7 +4375,7 @@ function layoutReset(){
 
 /* ===== Caja y turnos ===== */
 function lcfShiftOrders(shiftId){
-  return ORDERS.filter(function(o){ return o.shiftId === shiftId && o.status !== 'open'; });
+  return ORDERS.filter(function(o){ return o.shiftId === shiftId && o.status !== 'open' && o.status !== 'cancelled'; });
 }
 function lcfShiftPayments(shiftId, method){
   let sum = 0;
@@ -4539,7 +4426,7 @@ function lcfSalesSummary(list){
     margin: gross > 0 ? Math.round(((gross - cost) / gross) * 1000) / 10 : 0, byMethod:byMethod };
 }
 function lcfOrdersForDay(dayKey){
-  return ORDERS.filter(function(o){ return o.status !== 'open' && lcfDayKey(o.createdAt) === dayKey; });
+  return ORDERS.filter(function(o){ return o.status !== 'open' && o.status !== 'cancelled' && lcfDayKey(o.createdAt) === dayKey; });
 }
 function finDate(iso){
   if (!iso) return '—';
@@ -4902,7 +4789,7 @@ function dashRender(){
   const margin = document.getElementById('dashMargin');
   if (margin) margin.textContent = s.margin + '%';
   const prod = document.getElementById('dashProduction');
-  if (prod) prod.textContent = ORDERS.filter(function(o){ return o.status === 'open'; }).length;
+  if (prod) prod.textContent = ORDERS.filter(function(o){ return o.stage === 'en_produccion' && o.status !== 'cancelled'; }).length;
 
   const summary = document.getElementById('dashSalesSummary');
   if (summary){
@@ -4929,8 +4816,8 @@ function dashRender(){
   if (body){
     const list = today.slice().sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); }).slice(0, 5);
     body.innerHTML = list.length ? list.map(function(o){
-      const label = o.status === 'paid' ? 'Pagado' : (o.status === 'refunded' ? 'Devuelto' : 'Devolución parcial');
-      const dot = o.status === 'paid' ? 'dot-sage' : (o.status === 'refunded' ? 'dot-red' : 'dot-amber');
+      const label = (typeof orderStageLabel === 'function' ? orderStageLabel(o.stage) : (o.stage || orderPaymentLabel(o)));
+      const dot = o.stage === 'entregado' ? 'dot-forest' : (o.stage === 'listo' ? 'dot-sage' : (o.stage === 'cotizado' ? 'dot-amber' : 'dot-sage'));
       return '<tr><td class="strong mono">' + o.id + '</td><td>' + o.customer + '</td>'
         + '<td class="mono">' + new Date(o.createdAt).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</td>'
         + '<td class="right mono">' + posMoney(o.totals.total) + '</td>'
@@ -4974,6 +4861,27 @@ function dashRender(){
     wasteBar.style.width = Math.min(100, Math.round(pct * 10)) + '%';
     wasteNote.textContent = pct + '% de la venta · ' + units + ' unidades dadas de baja';
   }
+  const validOrders = ORDERS.filter(function(o){ return o.status !== 'cancelled' && o.stage !== 'cancelado'; });
+  const deliveryOrders = validOrders.filter(function(o){ return o.delivery; });
+  const delivered = deliveryOrders.filter(function(o){ return o.delivery.status === 'entregado'; }).length;
+  const failed = deliveryOrders.filter(function(o){ return o.delivery.status === 'fallido'; }).length;
+  const enRoute = deliveryOrders.filter(function(o){ return o.delivery.status === 'en_ruta'; }).length;
+  const deliveryPct = deliveryOrders.length ? Math.round((delivered / deliveryOrders.length) * 100) : 0;
+  const dp = document.getElementById('dashDeliveryPct');
+  const db = document.getElementById('dashDeliveryBar');
+  const dn = document.getElementById('dashDeliveryNote');
+  if (dp) dp.textContent = deliveryPct + '%';
+  if (db) db.style.width = deliveryPct + '%';
+  if (dn) dn.textContent = delivered + ' de ' + deliveryOrders.length + ' entregadas · ' + failed + ' fallidas · ' + enRoute + ' en ruta';
+  const inProd = validOrders.filter(function(o){ return o.stage === 'en_produccion'; }).length;
+  const activeOrders = validOrders.filter(function(o){ return o.stage !== 'entregado'; }).length;
+  const prodPct = activeOrders ? Math.round((inProd / activeOrders) * 100) : 0;
+  const pc = document.getElementById('dashProdCount');
+  const pb = document.getElementById('dashProdBar');
+  const pn = document.getElementById('dashProdNote');
+  if (pc) pc.textContent = inProd;
+  if (pb) pb.style.width = prodPct + '%';
+  if (pn) pn.textContent = inProd + ' pedidos en producción · ' + activeOrders + ' activos';
 }
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -4984,6 +4892,723 @@ document.addEventListener('DOMContentLoaded', function(){
   finRender();
   dashRender();
 });
+</script>
+<script>
+/* ===== Producción, entregas, clientes y compras v2 ===== */
+let pipelineDragging = false;
+let pipelineDragId = null;
+let deliveryFailOrderId = null;
+let customerEditingId = null;
+let customerSelectPending = false;
+let supplierEditingId = null;
+let purchaseEditingId = null;
+let purchaseDraft = [];
+
+function lcfAttr(v){
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function orderStageMeta(stage){
+  return ORDER_STAGES.find(function(s){ return s.key === stage; }) || { key:stage, label:STAGE_LABEL[stage] || stage || '—', cls:'b-muted' };
+}
+function orderStageLabel(stage){ return orderStageMeta(stage).label; }
+function orderPaymentLabel(o){
+  if (o.status === 'open') return 'Por cobrar';
+  if (o.status === 'paid') return 'Pagado';
+  if (o.status === 'partially_refunded') return 'Dev. parcial';
+  if (o.status === 'refunded') return 'Devuelto';
+  if (o.status === 'cancelled') return 'Cancelado';
+  return o.status || '—';
+}
+function orderPaymentCls(o){
+  if (o.status === 'paid') return 'b-green';
+  if (o.status === 'open') return 'b-amber';
+  return 'b-muted';
+}
+function orderIsActive(o){ return o.status !== 'cancelled' && o.stage !== 'cancelado'; }
+function orderItemsSummary(o){
+  const items = o.items || [];
+  const names = items.slice(0,2).map(function(i){ return i.name + ' ×' + i.qty; }).join(', ');
+  return names + (items.length > 2 ? ' +' + (items.length - 2) : '');
+}
+function pipelineFilteredOrders(){
+  const q = ((document.getElementById('pipelineSearch') || {}).value || '').trim().toLowerCase();
+  const date = ((document.getElementById('pipelineDate') || {}).value || 'all');
+  const today = lcfDateOnly();
+  return ORDERS.filter(function(o){
+    if (!orderIsActive(o)) return false;
+    if (date === 'today'){
+      const d = (o.delivery && o.delivery.date) || lcfDateOnly(o.createdAt);
+      if (d !== today) return false;
+    }
+    if (q){
+      const d = o.delivery || {};
+      if ((o.id + ' ' + o.customer + ' ' + (d.address || '') + ' ' + (d.phone || '')).toLowerCase().indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+function pipelineCard(o){
+  const d = o.delivery || {};
+  const late = d.date && d.date < lcfDateOnly() && o.stage !== 'entregado';
+  return '<div class="kcard" draggable="true" data-order-id="' + o.id + '" ondragstart="pipelineDragStart(event,\'' + o.id + '\')" ondragend="pipelineDragEnd(event)" onclick="pipelineCardClick(event,\'' + o.id + '\')">'
+    + '<div class="id">' + o.id + ' <span class="badge ' + orderPaymentCls(o) + '" style="font-size:10px">' + orderPaymentLabel(o) + '</span></div>'
+    + '<div class="who">' + lcfAttr(o.customer) + '</div>'
+    + '<div class="k-meta-line"><span>' + lcfAttr(orderItemsSummary(o)) + '</span><span>' + invMoney(o.totals.total) + '</span></div>'
+    + '<div class="k-meta-line"><span>' + (d.date ? invDate(d.date) : 'Sin fecha') + ' ' + (d.window || '') + '</span><span>' + lcfAttr(d.driver || o.assignedTo || '') + '</span></div>'
+    + (late ? '<span class="badge b-red" style="margin-top:6px">Atrasado</span>' : '')
+    + '</div>';
+}
+function pipelineRender(){
+  const board = document.getElementById('pipelineBoard');
+  if (!board) return;
+  const list = pipelineFilteredOrders();
+  const active = ORDERS.filter(function(o){ return orderIsActive(o) && o.stage !== 'entregado'; }).length;
+  const activeEl = document.getElementById('pipelineActive');
+  if (activeEl) activeEl.textContent = active + ' activos';
+  const sub = document.getElementById('pipelineSub');
+  if (sub) sub.textContent = ORDERS.filter(orderIsActive).length + ' pedidos registrados · ' + active + ' en proceso';
+  board.innerHTML = ORDER_STAGES.map(function(st){
+    const cards = list.filter(function(o){ return o.stage === st.key; });
+    return '<div class="kcol" data-stage="' + st.key + '" ondragover="pipelineDragOver(event)" ondragleave="pipelineDragLeave(event)" ondrop="pipelineDrop(event,\'' + st.key + '\')">'
+      + '<div class="kcol-head"><span>' + st.label + '</span><span class="badge ' + st.cls + '">' + cards.length + '</span></div>'
+      + '<div class="kcol-body">' + (cards.length ? cards.map(pipelineCard).join('') : '<p class="muted" style="font-size:12px;padding:8px 0">Sin pedidos</p>') + '</div>'
+      + '</div>';
+  }).join('');
+}
+function pipelineDragStart(e, id){
+  pipelineDragging = true; pipelineDragId = id;
+  e.dataTransfer.setData('text/plain', id);
+  if (e.currentTarget) e.currentTarget.classList.add('dragging');
+  setTimeout(function(){ pipelineDragging = false; }, 250);
+}
+function pipelineDragEnd(e){ if (e.currentTarget) e.currentTarget.classList.remove('dragging'); }
+function pipelineDragOver(e){ e.preventDefault(); if (e.currentTarget) e.currentTarget.classList.add('over'); }
+function pipelineDragLeave(e){ if (e.currentTarget) e.currentTarget.classList.remove('over'); }
+function pipelineDrop(e, stage){
+  e.preventDefault();
+  if (e.currentTarget) e.currentTarget.classList.remove('over');
+  const id = e.dataTransfer.getData('text/plain') || pipelineDragId;
+  if (id){ pipelineDragging = false; setOrderStage(id, stage); }
+}
+function pipelineCardClick(e, id){ if (pipelineDragging) return; openOrderDetail(id); }
+function setOrderStage(id, stage){
+  const o = lcfFindOrder(id);
+  if (!o || !stage || o.stage === stage) return;
+  const from = o.stage || '';
+  o.stage = stage;
+  o.stageHistory = o.stageHistory || [];
+  o.stageHistory.push({ at:lcfNow(), from:from, to:stage, user:ROLE_LABEL[currentRole] || 'Sistema' });
+  if (stage === 'entregado'){
+    o.delivery = o.delivery || {};
+    o.delivery.status = 'entregado';
+    o.delivery.deliveredAt = lcfNow();
+  }
+  if (stage === 'cancelado'){
+    if (o.status === 'open') o.status = 'cancelled';
+    o.cancelledAt = lcfNow();
+  }
+  lcfPersistOrders();
+  pipelineRender(); deliveryRender(); customersRender();
+  if (typeof invRender === 'function') invRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Pedido ' + id + ' → ' + orderStageLabel(stage));
+}
+
+function openOrderDetail(id){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  const st = orderStageMeta(o.stage);
+  const d = o.delivery || {};
+  const title = document.getElementById('orderDetailTitle');
+  if (title) title.textContent = o.id + ' · ' + o.customer;
+  const body = document.getElementById('orderDetailBody');
+  if (!body) return;
+  const rows = (o.items || []).map(function(i){
+    const it = i.itemId ? invItem(i.itemId) : null;
+    let extra = '';
+    if (it && invRecipeFor(it).length){
+      extra = '<div class="muted" style="font-size:11px">' + invRecipeFor(it).map(function(c){
+        const comp = invItem(c.itemId);
+        return (comp ? comp.name : c.itemId) + ' ×' + (c.qty * i.qty);
+      }).join(' · ') + '</div>';
+    }
+    return '<div class="list-row"><div><strong>' + lcfAttr(i.name) + ' ×' + i.qty + '</strong>' + extra
+      + (i.note ? '<div class="muted" style="font-size:11px">“' + lcfAttr(i.note) + '”</div>' : '') + '</div>'
+      + '<span class="mono">' + invMoney(i.net != null ? i.net : i.price * i.qty) + '</span></div>';
+  }).join('');
+  const history = (o.stageHistory || []).slice().reverse().map(function(h){
+    return '<li><strong>' + orderStageLabel(h.to) + '</strong> · ' + finDate(h.at) + ' · ' + lcfAttr(h.user || '') + '</li>';
+  }).join('');
+  const stageOptions = ORDER_STAGES.map(function(s){
+    const sel = s.key === o.stage ? ' selected' : '';
+    return '<option value="' + s.key + '"' + sel + '>' + s.label + '</option>';
+  }).join('');
+  body.innerHTML = ''
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
+    + '<span class="badge ' + st.cls + '">' + st.label + '</span>'
+    + '<span class="badge ' + orderPaymentCls(o) + '">' + orderPaymentLabel(o) + '</span>'
+    + '<span class="badge ' + (DELIVERY_CLS[d.status] || 'b-muted') + '">' + (DELIVERY_LABEL[d.status] || 'Sin envío') + '</span>'
+    + '</div>'
+    + '<div class="summary-row"><span>Cliente</span><span>' + lcfAttr(o.customer) + '</span></div>'
+    + '<div class="summary-row"><span>Teléfono</span><span>' + lcfAttr(d.phone || '—') + '</span></div>'
+    + '<div class="summary-row"><span>Dirección</span><span>' + lcfAttr(d.address || '—') + '</span></div>'
+    + '<div class="order-detail-items" style="margin-top:10px">' + (rows || '<p class="muted">Sin artículos.</p>') + '</div>'
+    + '<div class="summary-row"><span>Subtotal</span><span class="mono">' + invMoney(o.totals.gross) + '</span></div>'
+    + '<div class="summary-row"><span>Descuentos</span><span class="mono">-' + invMoney(o.totals.discounts) + '</span></div>'
+    + '<div class="summary-row"><span>IVA</span><span class="mono">' + invMoney(o.totals.iva) + '</span></div>'
+    + '<div class="summary-row total"><span>Total</span><span class="mono">' + invMoney(o.totals.total) + '</span></div>'
+    + '<div class="card" style="margin-top:12px;box-shadow:none;background:var(--cream)">'
+    + '<h3 style="font-size:16px;margin-bottom:8px">Datos de envío</h3>'
+    + '<div class="detail-grid">'
+    + '<div class="field"><label>Destinatario</label><input id="odRecipient" value="' + lcfAttr(d.recipient || o.customer) + '"></div>'
+    + '<div class="field"><label>Teléfono</label><input id="odPhone" value="' + lcfAttr(d.phone) + '"></div>'
+    + '<div class="field"><label>Fecha</label><input id="odDate" type="date" value="' + lcfAttr(d.date) + '"></div>'
+    + '<div class="field"><label>Ventana</label><input id="odWindow" value="' + lcfAttr(d.window) + '"></div>'
+    + '<div class="field"><label>Repartidor</label><input id="odDriver" value="' + lcfAttr(d.driver) + '"></div>'
+    + '<div class="field"><label>Asignado a</label><input id="odAssignedTo" value="' + lcfAttr(o.assignedTo) + '"></div>'
+    + '</div>'
+    + '<div class="field"><label>Dirección</label><input id="odAddress" value="' + lcfAttr(d.address) + '"></div>'
+    + '<div class="field"><label>Notas</label><input id="odNotes" value="' + lcfAttr(o.notes) + '"></div>'
+    + '<button class="btn btn-secondary btn-sm" onclick="saveOrderDetail(\'' + o.id + '\')">Guardar datos</button>'
+    + '</div>'
+    + '<div class="card" style="margin-top:12px;box-shadow:none;background:var(--cream)">'
+    + '<h3 style="font-size:16px;margin-bottom:8px">Etapa</h3>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+    + '<select id="odStage" style="max-width:190px">' + stageOptions + '</select>'
+    + '<button class="btn btn-primary btn-sm" onclick="applyOrderStage(\'' + o.id + '\')">Actualizar etapa</button>'
+    + '</div>'
+    + '<ul class="stage-history">' + (history || '<li>Sin historial.</li>') + '</ul>'
+    + '</div>';
+  const actions = document.getElementById('orderDetailActions');
+  if (actions){
+    let html = '<button class="btn btn-ghost" data-close="orderDetailModal">Cerrar</button>';
+    if (o.status === 'open'){
+      html += '<button class="btn btn-secondary" onclick="cancelOrder(\'' + o.id + '\')">Cancelar pedido</button>'
+        + '<button class="btn btn-primary" onclick="closeModal(\'orderDetailModal\');posResumeOrder(\'' + o.id + '\')">Cobrar en POS</button>';
+    }
+    actions.innerHTML = html;
+  }
+  openModal('orderDetailModal');
+}
+function saveOrderDetail(id){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  o.delivery = o.delivery || {};
+  o.delivery.recipient = (document.getElementById('odRecipient').value || '').trim() || o.customer;
+  o.delivery.phone = (document.getElementById('odPhone').value || '').trim();
+  o.delivery.date = document.getElementById('odDate').value || '';
+  o.delivery.window = (document.getElementById('odWindow').value || '').trim();
+  o.delivery.driver = (document.getElementById('odDriver').value || '').trim();
+  o.delivery.address = (document.getElementById('odAddress').value || '').trim();
+  o.assignedTo = (document.getElementById('odAssignedTo').value || '').trim();
+  o.notes = (document.getElementById('odNotes').value || '').trim();
+  lcfPersistOrders();
+  pipelineRender(); deliveryRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Datos del pedido actualizados');
+  openOrderDetail(id);
+}
+function applyOrderStage(id){
+  const sel = document.getElementById('odStage');
+  if (!sel) return;
+  setOrderStage(id, sel.value);
+  openOrderDetail(id);
+}
+function cancelOrder(id){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  if (o.status !== 'open'){ showToast('Solo se pueden cancelar pedidos sin cobrar'); return; }
+  if (!confirm('¿Cancelar el pedido ' + id + '? Se liberará el inventario reservado.')) return;
+  o.status = 'cancelled';
+  o.stage = 'cancelado';
+  o.cancelledAt = lcfNow();
+  o.stageHistory = o.stageHistory || [];
+  o.stageHistory.push({ at:lcfNow(), from:'', to:'cancelado', user:ROLE_LABEL[currentRole] || 'Sistema' });
+  lcfPersistOrders();
+  closeModal('orderDetailModal');
+  pipelineRender(); deliveryRender(); customersRender();
+  if (typeof invRender === 'function') invRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Pedido ' + id + ' cancelado · reserva liberada');
+}
+
+function deliveryRender(){
+  const body = document.getElementById('deliveryTableBody');
+  if (!body) return;
+  const filter = ((document.getElementById('deliveryFilter') || {}).value || 'active');
+  const q = ((document.getElementById('deliverySearch') || {}).value || '').trim().toLowerCase();
+  let list = ORDERS.filter(function(o){ return orderIsActive(o) && o.delivery; });
+  if (filter === 'active') list = list.filter(function(o){ return (o.delivery.status || 'pendiente') !== 'entregado'; });
+  else if (filter !== 'all') list = list.filter(function(o){ return (o.delivery.status || 'pendiente') === filter; });
+  if (q){
+    list = list.filter(function(o){
+      const d = o.delivery || {};
+      return (o.id + ' ' + o.customer + ' ' + (d.address || '') + ' ' + (d.phone || '') + ' ' + (d.driver || '')).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+  list = list.slice().sort(function(a,b){
+    const da = (a.delivery && a.delivery.date) || '';
+    const db = (b.delivery && b.delivery.date) || '';
+    return da.localeCompare(db) || a.id.localeCompare(b.id);
+  });
+  const pending = ORDERS.filter(function(o){ return orderIsActive(o) && o.delivery && (o.delivery.status || 'pendiente') !== 'entregado'; }).length;
+  const countEl = document.getElementById('deliveryCount');
+  if (countEl) countEl.textContent = pending + ' por entregar';
+  const sub = document.getElementById('deliverySub');
+  if (sub) sub.textContent = list.length + ' pedidos en esta vista · ' + pending + ' pendientes';
+  body.innerHTML = list.length ? list.map(function(o){
+    const d = o.delivery || {};
+    const status = d.status || 'pendiente';
+    const actions = '<div class="inv-actions">'
+      + (status !== 'en_ruta' && status !== 'entregado' ? '<button class="icon-mini" title="En ruta" onclick="setDeliveryStatus(\'' + o.id + '\',\'en_ruta\')"><svg class="icon"><use href="#i-truck"></use></svg></button>' : '')
+      + (status !== 'entregado' ? '<button class="icon-mini" title="Entregado" onclick="setDeliveryStatus(\'' + o.id + '\',\'entregado\')"><svg class="icon"><use href="#i-check"></use></svg></button>' : '')
+      + (status !== 'entregado' ? '<button class="icon-mini" title="Fallido" onclick="openDeliveryFail(\'' + o.id + '\')"><svg class="icon"><use href="#i-x"></use></svg></button>' : '')
+      + '<button class="icon-mini" title="Ver pedido" onclick="openOrderDetail(\'' + o.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button>'
+      + '</div>';
+    return '<tr><td class="strong mono" style="font-size:12px">' + o.id + (o.status === 'open' ? ' <span class="badge b-amber" style="font-size:9px">Por cobrar</span>' : '') + '</td>'
+      + '<td>' + lcfAttr(o.customer) + '</td><td>' + lcfAttr(d.phone || '—') + '</td><td>' + lcfAttr(d.address || '—') + '</td>'
+      + '<td>' + (d.date ? invDate(d.date) : '—') + '</td><td>' + lcfAttr(d.window || '—') + '</td>'
+      + '<td>' + lcfAttr(d.driver || '—') + '</td>'
+      + '<td><span class="badge ' + (DELIVERY_CLS[status] || 'b-muted') + '">' + (DELIVERY_LABEL[status] || status) + '</span>'
+      + (d.failedReason ? '<div class="muted" style="font-size:10px">' + lcfAttr(d.failedReason) + '</div>' : '') + '</td>'
+      + '<td class="right mono">' + invMoney(o.totals.total) + '</td><td>' + actions + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" class="muted">Sin entregas en esta vista.</td></tr>';
+}
+function setDeliveryStatus(id, status){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  o.delivery = o.delivery || {};
+  o.delivery.status = status;
+  if (status === 'en_ruta'){
+    o.delivery.enRouteAt = lcfNow();
+    lcfPersistOrders();
+    deliveryRender(); pipelineRender();
+    if (typeof dashRender === 'function') dashRender();
+    showToast('Pedido ' + id + ' en ruta');
+    return;
+  }
+  if (status === 'entregado'){
+    setOrderStage(id, 'entregado');
+    return;
+  }
+}
+function openDeliveryFail(id){
+  const o = lcfFindOrder(id);
+  if (!o) return;
+  deliveryFailOrderId = id;
+  const label = document.getElementById('deliveryFailLabel');
+  if (label) label.textContent = o.id + ' · ' + o.customer;
+  document.getElementById('deliveryFailReason').value = (o.delivery && o.delivery.failedReason) || 'Nadie en el domicilio';
+  document.getElementById('deliveryFailDate').value = lcfAddDays(lcfDateOnly(), 1);
+  document.getElementById('deliveryFailNote').value = '';
+  openModal('deliveryFailModal');
+}
+function saveDeliveryFail(){
+  const o = lcfFindOrder(deliveryFailOrderId);
+  if (!o){ closeModal('deliveryFailModal'); return; }
+  o.delivery = o.delivery || {};
+  o.delivery.status = 'fallido';
+  o.delivery.failedReason = document.getElementById('deliveryFailReason').value;
+  o.delivery.rescheduleAt = document.getElementById('deliveryFailDate').value || '';
+  o.delivery.notes = (document.getElementById('deliveryFailNote').value || '').trim();
+  lcfPersistOrders();
+  closeModal('deliveryFailModal');
+  deliveryRender(); pipelineRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Entrega ' + o.id + ' reportada como fallida');
+}
+
+function customersRender(){
+  const body = document.getElementById('customersTableBody');
+  if (!body) return;
+  const q = ((document.getElementById('customerSearch') || {}).value || '').trim().toLowerCase();
+  const list = CUSTOMERS.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).filter(function(c){
+    if (!q) return true;
+    return (c.name + ' ' + (c.phone || '') + ' ' + (c.email || '') + ' ' + (c.address || '')).toLowerCase().indexOf(q) !== -1;
+  });
+  body.innerHTML = list.length ? list.map(function(c){
+    const orders = ORDERS.filter(function(o){ return o.status !== 'cancelled' && (o.customerId === c.id || o.customer === c.name); }).length;
+    return '<tr><td><div class="strong">' + lcfAttr(c.name) + '</div></td>'
+      + '<td>' + lcfAttr(c.phone || '—') + '</td><td>' + lcfAttr(c.email || '—') + '</td><td>' + lcfAttr(c.address || '—') + '</td>'
+      + '<td><span class="badge ' + (c.type === 'Empresa' ? 'b-sage' : 'b-muted') + '">' + lcfAttr(c.type || 'Particular') + '</span></td>'
+      + '<td class="right mono">' + orders + '</td><td>' + lcfAttr(c.notes || '—') + '</td>'
+      + '<td><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openCustomerModal(\'' + c.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
+  }).join('') : '<tr><td colspan="8" class="muted">Sin clientes registrados.</td></tr>';
+}
+function openCustomerModal(id){
+  customerEditingId = id || null;
+  customerSelectPending = false;
+  const c = id ? lcfCustomerById(id) : null;
+  document.getElementById('customerModalTitle').textContent = c ? 'Editar cliente' : 'Nuevo cliente';
+  document.getElementById('custName').value = c ? c.name : '';
+  document.getElementById('custPhone').value = c ? (c.phone || '') : '';
+  document.getElementById('custEmail').value = c ? (c.email || '') : '';
+  document.getElementById('custAddress').value = c ? (c.address || '') : '';
+  document.getElementById('custType').value = c ? (c.type || 'Particular') : 'Particular';
+  document.getElementById('custNotes').value = c ? (c.notes || '') : '';
+  openModal('customerModal');
+}
+function saveCustomer(){
+  const name = (document.getElementById('custName').value || '').trim();
+  if (!name){ showToast('Escribe el nombre del cliente'); return; }
+  const data = {
+    name:name,
+    phone:(document.getElementById('custPhone').value || '').trim(),
+    email:(document.getElementById('custEmail').value || '').trim(),
+    address:(document.getElementById('custAddress').value || '').trim(),
+    type:document.getElementById('custType').value,
+    notes:(document.getElementById('custNotes').value || '').trim()
+  };
+  let saved = null;
+  if (customerEditingId){
+    saved = lcfCustomerById(customerEditingId);
+    if (saved) Object.assign(saved, data);
+  } else {
+    data.id = 'c-' + Date.now();
+    saved = data;
+    CUSTOMERS.push(saved);
+  }
+  if (!saved) return;
+  lcfPersistCustomers();
+  closeModal('customerModal');
+  customersRender();
+  posRenderCustomers();
+  if (customerSelectPending){
+    posState.customerId = saved.id;
+    posRenderCustomers();
+    customerSelectPending = false;
+  }
+  showToast(customerEditingId ? 'Cliente actualizado' : 'Cliente agregado');
+  customerEditingId = null;
+}
+function posRenderCustomers(){
+  const sel = document.getElementById('posCustomer');
+  if (!sel) return;
+  if (posState.customerId && !lcfCustomerById(posState.customerId)){
+    posState.customerId = CUSTOMERS.length ? CUSTOMERS[0].id : '';
+  }
+  const current = posState.customerId || '';
+  sel.innerHTML = '<option value="">Público general</option>'
+    + CUSTOMERS.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(c){
+        return '<option value="' + c.id + '">' + lcfAttr(c.name) + '</option>';
+      }).join('')
+    + '<option value="__new">+ Nuevo cliente…</option>';
+  sel.value = current;
+  const c = lcfCustomerById(current);
+  const nameEl = document.getElementById('posCustomerName');
+  if (nameEl) nameEl.textContent = c ? c.name : 'Público general';
+}
+function posCustomerChange(){
+  const sel = document.getElementById('posCustomer');
+  if (!sel) return;
+  if (sel.value === '__new'){
+    openCustomerModal();
+    customerSelectPending = true;
+    sel.value = posState.customerId || '';
+    return;
+  }
+  posState.customerId = sel.value || '';
+  const c = lcfCustomerById(posState.customerId);
+  const nameEl = document.getElementById('posCustomerName');
+  if (nameEl) nameEl.textContent = c ? c.name : 'Público general';
+}
+
+function purchasesTab(name){
+  document.querySelectorAll('#purchaseTabs .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.ptab === name); });
+  const compras = document.getElementById('purchasesPanel');
+  const proveedores = document.getElementById('suppliersPanel');
+  if (compras) compras.hidden = name !== 'compras';
+  if (proveedores) proveedores.hidden = name !== 'proveedores';
+  const pAction = document.getElementById('purchasesAction');
+  const sAction = document.getElementById('suppliersAction');
+  if (pAction) pAction.hidden = name !== 'compras';
+  if (sAction) sAction.hidden = name !== 'proveedores';
+  if (name === 'compras') purchasesRender(); else suppliersRender();
+}
+function purchaseStatusMeta(status){
+  if (status === 'paid') return { label:'Pagada', cls:'b-green' };
+  if (status === 'received') return { label:'Recibida', cls:'b-sage' };
+  return { label:'Pendiente', cls:'b-amber' };
+}
+function purchaseReceived(p){ return !!p.receivedAt || p.status === 'received'; }
+function purchasePaid(p){ return !!p.paidAt || p.status === 'paid'; }
+function purchaseDisplayStatus(p){ return purchasePaid(p) ? 'paid' : (purchaseReceived(p) ? 'received' : 'pending'); }
+function purchasesRender(){
+  const body = document.getElementById('purchasesTableBody');
+  if (!body) return;
+  const q = ((document.getElementById('purchaseSearch') || {}).value || '').trim().toLowerCase();
+  let list = PURCHASES.slice().sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  if (q) list = list.filter(function(p){
+    return (p.id + ' ' + p.supplierName + ' ' + (p.lines || []).map(function(l){ return l.name; }).join(' ')).toLowerCase().indexOf(q) !== -1;
+  });
+  body.innerHTML = list.length ? list.map(function(p){
+    const st = purchaseStatusMeta(purchaseDisplayStatus(p));
+    const items = (p.lines || []).slice(0,2).map(function(l){ return l.name + ' ×' + l.qty; }).join(', ') + ((p.lines || []).length > 2 ? ' +' + ((p.lines || []).length - 2) : '');
+    return '<tr><td>' + invDate(p.date) + '</td><td class="strong mono" style="font-size:12px">' + p.id + '</td><td>' + lcfAttr(p.supplierName) + '</td>'
+      + '<td class="muted" style="font-size:12px">' + lcfAttr(items) + '</td><td class="right mono">' + invMoney(lcfPurchaseTotal(p)) + '</td>'
+      + '<td><span class="badge ' + st.cls + '">' + st.label + '</span></td>'
+      + '<td><div class="inv-actions">'
+      + '<button class="icon-mini" title="Ver" onclick="openPurchaseDetail(\'' + p.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button>'
+      + (!purchaseReceived(p) ? '<button class="icon-mini" title="Recibir" onclick="openReceiveModal(\'' + p.id + '\')"><svg class="icon"><use href="#i-box"></use></svg></button>' : '')
+      + (!purchasePaid(p) ? '<button class="icon-mini" title="Registrar pago" onclick="payPurchase(\'' + p.id + '\')"><svg class="icon"><use href="#i-check"></use></svg></button>' : '')
+      + '</div></td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted">Sin compras registradas.</td></tr>';
+}
+function openPurchaseModal(){
+  if (!SUPPLIERS.length){ showToast('Primero registra un proveedor'); purchasesTab('proveedores'); return; }
+  purchaseEditingId = null;
+  const sel = document.getElementById('purchaseSupplier');
+  sel.innerHTML = SUPPLIERS.map(function(s){ return '<option value="' + s.id + '">' + lcfAttr(s.name) + '</option>'; }).join('');
+  document.getElementById('purchaseDate').value = lcfDateOnly();
+  document.getElementById('purchaseNotes').value = '';
+  const first = INVENTORY.find(function(i){ return i.active && i.trackLots; }) || INVENTORY.find(function(i){ return i.active; });
+  purchaseDraft = first ? [{ itemId:first.id, qty:1, cost:Number(first.cost) || 0 }] : [];
+  purchaseRenderLines();
+  openModal('purchaseModal');
+}
+function purchaseRenderLines(){
+  const box = document.getElementById('purchaseLines');
+  if (!box) return;
+  const options = INVENTORY.filter(function(it){ return it.active; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  box.innerHTML = purchaseDraft.map(function(r, i){
+    const it = invItem(r.itemId);
+    return '<div class="purchase-line">'
+      + '<select onchange="purchaseSet(' + i + ',\'itemId\',this.value)">'
+      + options.map(function(o){ return '<option value="' + o.id + '"' + (r.itemId === o.id ? ' selected' : '') + '>' + lcfAttr(o.name) + '</option>'; }).join('')
+      + '</select>'
+      + '<input type="number" min="1" step="1" value="' + (r.qty || 1) + '" onchange="purchaseSet(' + i + ',\'qty\',this.value)" title="Cantidad">'
+      + '<input type="number" min="0" step="0.01" value="' + (r.cost || 0) + '" onchange="purchaseSet(' + i + ',\'cost\',this.value)" title="Costo">'
+      + '<span class="sub">' + invMoney((Number(r.qty) || 0) * (Number(r.cost) || 0)) + '</span>'
+      + '<button type="button" class="mini-btn danger" onclick="purchaseRemoveLine(' + i + ')">×</button>'
+      + '</div>';
+  }).join('') || '<p class="muted" style="font-size:12px">Sin artículos. Agrega al menos uno.</p>';
+  purchaseUpdateTotal();
+}
+function purchaseSet(i, field, value){
+  if (!purchaseDraft[i]) return;
+  if (field === 'itemId'){
+    purchaseDraft[i].itemId = value;
+    const it = invItem(value);
+    if (it) purchaseDraft[i].cost = Number(it.cost) || 0;
+  } else if (field === 'qty') purchaseDraft[i].qty = parseInt(value, 10) || 1;
+  else if (field === 'cost') purchaseDraft[i].cost = parseFloat(value) || 0;
+  purchaseRenderLines();
+}
+function purchaseAddLine(){
+  const first = INVENTORY.find(function(i){ return i.active && i.trackLots; }) || INVENTORY.find(function(i){ return i.active; });
+  if (!first){ showToast('No hay artículos en inventario'); return; }
+  purchaseDraft.push({ itemId:first.id, qty:1, cost:Number(first.cost) || 0 });
+  purchaseRenderLines();
+}
+function purchaseRemoveLine(i){ purchaseDraft.splice(i, 1); purchaseRenderLines(); }
+function purchaseUpdateTotal(){
+  const total = purchaseDraft.reduce(function(s, r){ return s + (Number(r.qty) || 0) * (Number(r.cost) || 0); }, 0);
+  const el = document.getElementById('purchaseTotal');
+  if (el) el.textContent = invMoney(total);
+}
+function savePurchase(){
+  const supplierId = document.getElementById('purchaseSupplier').value;
+  const supplier = lcfSupplierById(supplierId);
+  if (!supplier){ showToast('Selecciona un proveedor'); return; }
+  const lines = purchaseDraft.filter(function(r){ return r.itemId && Number(r.qty) > 0; }).map(function(r){
+    const it = invItem(r.itemId);
+    return { itemId:r.itemId, name:it ? it.name : r.itemId, qty:Number(r.qty) || 0, cost:Number(r.cost) || 0 };
+  });
+  if (!lines.length){ showToast('Agrega al menos un artículo'); return; }
+  const p = {
+    id:lcfNextPurchaseNumber(), supplierId:supplier.id, supplierName:supplier.name,
+    date:document.getElementById('purchaseDate').value || lcfDateOnly(), status:'pending',
+    lines:lines, notes:(document.getElementById('purchaseNotes').value || '').trim(),
+    receivedAt:null, paidAt:null
+  };
+  PURCHASES.push(p);
+  lcfPersistPurchases();
+  closeModal('purchaseModal');
+  purchasesRender();
+  showToast('Compra ' + p.id + ' registrada');
+}
+function openPurchaseDetail(id){
+  const p = PURCHASES.find(function(x){ return x.id === id; });
+  if (!p) return;
+  const st = purchaseStatusMeta(purchaseDisplayStatus(p));
+  const title = document.getElementById('purchaseDetailTitle');
+  if (title) title.textContent = p.id + ' · ' + p.supplierName;
+  const body = document.getElementById('purchaseDetailBody');
+  if (!body) return;
+  body.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+    + '<span class="badge ' + st.cls + '">' + st.label + '</span>'
+    + '<span class="badge b-muted">' + invDate(p.date) + '</span></div>'
+    + '<div class="table-wrap"><table><thead><tr><th>Artículo</th><th class="right">Cant.</th><th class="right">Costo</th><th class="right">Importe</th></tr></thead><tbody>'
+    + (p.lines || []).map(function(l){ return '<tr><td>' + lcfAttr(l.name) + '</td><td class="right mono">' + l.qty + '</td><td class="right mono">' + invMoney(l.cost) + '</td><td class="right mono">' + invMoney((Number(l.qty) || 0) * (Number(l.cost) || 0)) + '</td></tr>'; }).join('')
+    + '</tbody></table></div>'
+    + '<div class="summary-row total"><span>Total</span><span class="mono">' + invMoney(lcfPurchaseTotal(p)) + '</span></div>'
+    + (p.notes ? '<p class="muted" style="margin-top:8px">' + lcfAttr(p.notes) + '</p>' : '');
+  const actions = document.getElementById('purchaseDetailActions');
+  if (actions){
+    actions.innerHTML = '<button class="btn btn-ghost" data-close="purchaseDetailModal">Cerrar</button>'
+      + (!purchaseReceived(p) ? '<button class="btn btn-secondary" onclick="closeModal(\'purchaseDetailModal\');openReceiveModal(\'' + p.id + '\')">Recibir</button>' : '')
+      + (!purchasePaid(p) ? '<button class="btn btn-primary" onclick="payPurchase(\'' + p.id + '\')">Registrar pago</button>' : '');
+  }
+  openModal('purchaseDetailModal');
+}
+function payPurchase(id){
+  const p = PURCHASES.find(function(x){ return x.id === id; });
+  if (!p) return;
+  p.status = 'paid';
+  p.paidAt = lcfNow();
+  lcfPersistPurchases();
+  purchasesRender();
+  closeModal('purchaseDetailModal');
+  showToast('Pago registrado para ' + p.id);
+}
+function openReceiveModal(id){
+  const p = PURCHASES.find(function(x){ return x.id === (id || receivePurchaseId); }) || PURCHASES.find(function(x){ return !purchaseReceived(x); });
+  if (!p){ showToast('No hay compras pendientes'); return; }
+  receivePurchaseId = p.id;
+  const header = document.getElementById('receiveHeader');
+  if (header) header.textContent = p.id + ' · ' + p.supplierName;
+  document.getElementById('receiveSupplier').value = p.supplierName;
+  document.getElementById('receiveDate').value = lcfDateOnly();
+  const box = document.getElementById('receiveLines');
+  box.innerHTML = (p.lines || []).map(function(l, i){
+    const it = invItem(l.itemId);
+    return '<div class="fin-list-row" style="align-items:flex-start"><div style="flex:1">'
+      + '<strong>' + lcfAttr(l.name) + '</strong><span class="sub">Pedido: ' + l.qty + ' ' + (it ? it.unit : '') + '</span>'
+      + '<div style="display:flex;gap:8px;margin-top:6px">'
+      + '<input id="recvQty-' + i + '" type="number" min="0" step="1" value="' + l.qty + '" style="max-width:110px" title="Cantidad recibida">'
+      + '<input id="recvCost-' + i + '" type="number" min="0" step="0.01" value="' + l.cost + '" style="max-width:110px" title="Costo unitario">'
+      + '</div></div></div>';
+  }).join('');
+  openModal('receiveModal');
+}
+function receivePurchase(){
+  const p = PURCHASES.find(function(x){ return x.id === receivePurchaseId; });
+  if (!p){ showToast('Compra no disponible'); return; }
+  if (purchaseReceived(p)){ showToast('Esta compra ya fue recibida'); closeModal('receiveModal'); return; }
+  const supplier = (document.getElementById('receiveSupplier').value || p.supplierName).trim();
+  const receivedAt = document.getElementById('receiveDate').value || lcfDateOnly();
+  let count = 0;
+  (p.lines || []).forEach(function(l, i){
+    const qty = parseInt(document.getElementById('recvQty-' + i).value, 10) || 0;
+    const cost = parseFloat(document.getElementById('recvCost-' + i).value) || l.cost;
+    if (qty <= 0) return;
+    const it = invItem(l.itemId);
+    if (!it) return;
+    if (it.trackLots){
+      invCreateLot(l.itemId, qty, { unitCost:cost, supplier:supplier, receivedAt:receivedAt, reason:'Recepción de compra', ref:p.id });
+    } else {
+      it.stock = (Number(it.stock) || 0) + qty;
+      invRecordMove({ itemId:l.itemId, lotId:null, type:'in', qty:qty, unitCost:cost, totalCost:lcfRound(qty * cost), reason:'Recepción de compra', ref:p.id, note:'' });
+    }
+    l.received = true; l.receivedQty = qty; count++;
+  });
+  if (!count){ showToast('Indica al menos una cantidad recibida'); return; }
+  p.receivedAt = receivedAt;
+  p.status = purchasePaid(p) ? 'paid' : 'received';
+  lcfPersistPurchases();
+  invPersist(); lcfPersistLots(); lcfPersistMoves();
+  closeModal('receiveModal');
+  purchasesRender();
+  if (typeof invRender === 'function') invRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Compra ' + p.id + ' recibida · ' + count + ' lote(s) creados');
+}
+function suppliersRender(){
+  const body = document.getElementById('suppliersTableBody');
+  if (!body) return;
+  const q = ((document.getElementById('supplierSearch') || {}).value || '').trim().toLowerCase();
+  const list = SUPPLIERS.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).filter(function(s){
+    if (!q) return true;
+    return (s.name + ' ' + (s.contact || '') + ' ' + (s.phone || '') + ' ' + (s.email || '')).toLowerCase().indexOf(q) !== -1;
+  });
+  body.innerHTML = list.length ? list.map(function(s){
+    return '<tr><td class="strong">' + lcfAttr(s.name) + '</td><td>' + lcfAttr(s.contact || '—') + '</td><td>' + lcfAttr(s.phone || '—') + '</td>'
+      + '<td>' + lcfAttr(s.email || '—') + '</td><td>' + lcfAttr(s.address || '—') + '</td><td>' + lcfAttr(s.notes || '—') + '</td>'
+      + '<td><div class="inv-actions"><button class="icon-mini" title="Editar" onclick="openSupplierModal(\'' + s.id + '\')"><svg class="icon"><use href="#i-edit"></use></svg></button></div></td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted">Sin proveedores registrados.</td></tr>';
+}
+function openSupplierModal(id){
+  supplierEditingId = id || null;
+  const s = id ? lcfSupplierById(id) : null;
+  document.getElementById('supplierModalTitle').textContent = s ? 'Editar proveedor' : 'Nuevo proveedor';
+  document.getElementById('supName').value = s ? s.name : '';
+  document.getElementById('supContact').value = s ? (s.contact || '') : '';
+  document.getElementById('supPhone').value = s ? (s.phone || '') : '';
+  document.getElementById('supEmail').value = s ? (s.email || '') : '';
+  document.getElementById('supAddress').value = s ? (s.address || '') : '';
+  document.getElementById('supNotes').value = s ? (s.notes || '') : '';
+  openModal('supplierModal');
+}
+function saveSupplier(){
+  const name = (document.getElementById('supName').value || '').trim();
+  if (!name){ showToast('Escribe el nombre del proveedor'); return; }
+  const data = {
+    name:name, contact:(document.getElementById('supContact').value || '').trim(),
+    phone:(document.getElementById('supPhone').value || '').trim(), email:(document.getElementById('supEmail').value || '').trim(),
+    address:(document.getElementById('supAddress').value || '').trim(), notes:(document.getElementById('supNotes').value || '').trim()
+  };
+  if (supplierEditingId){
+    const s = lcfSupplierById(supplierEditingId);
+    if (s) Object.assign(s, data);
+  } else {
+    data.id = 's-' + Date.now();
+    SUPPLIERS.push(data);
+  }
+  lcfPersistSuppliers();
+  closeModal('supplierModal');
+  suppliersRender();
+  showToast(supplierEditingId ? 'Proveedor actualizado' : 'Proveedor agregado');
+  supplierEditingId = null;
+}
+
+/* POS: alta de pedidos con etapa y envío */
+function posBuildOrder(status, payments){
+  const t = posTotals();
+  const existing = posState.editingOrderId ? lcfFindOrder(posState.editingOrderId) : null;
+  const number = existing ? existing.number : lcfNextOrderNumber();
+  const now = lcfNow();
+  const shift = lcfActiveShift();
+  const customer = (document.getElementById('posCustomerName').textContent || 'Público general').trim();
+  const cust = lcfCustomerById(posState.customerId) || lcfCustomerByName(customer);
+  let stage = existing ? (existing.stage || (status === 'open' ? 'cotizado' : 'confirmado')) : (status === 'open' ? 'cotizado' : 'confirmado');
+  if (existing && existing.stage === 'cotizado' && status !== 'open') stage = 'confirmado';
+  const stageHistory = existing && Array.isArray(existing.stageHistory) ? existing.stageHistory.slice() : [];
+  if (!stageHistory.length){
+    stageHistory.push({ at:existing ? existing.createdAt : now, from:null, to:stage, user:'Sistema' });
+  } else if (existing && existing.stage !== stage){
+    stageHistory.push({ at:now, from:existing.stage, to:stage, user:ROLE_LABEL[currentRole] || 'Cajero' });
+  }
+  const delivery = existing && existing.delivery ? existing.delivery : {
+    status:'pendiente', recipient:customer, phone:cust ? cust.phone : '', address:cust ? cust.address : '',
+    zone:'', date:lcfDateOnly(now), window:'', driver:'', notes:'', failedReason:'', rescheduleAt:''
+  };
+  return {
+    id:'PED-' + number, number:number, source:existing ? existing.source : 'pos', status:status,
+    stage:stage, stageHistory:stageHistory, delivery:delivery,
+    customerId:posState.customerId || (existing && existing.customerId) || (cust ? cust.id : ''),
+    customer:customer, cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId:shift ? shift.id : null,
+    assignedTo:existing ? (existing.assignedTo || '') : '', notes:existing ? (existing.notes || '') : '',
+    createdAt:existing ? existing.createdAt : now, closedAt:status === 'open' ? null : now,
+    items:posSerializeLines(),
+    totals:{ gross:t.gross, discounts:t.discount, taxable:t.taxable, iva:t.iva, total:t.total },
+    orderDiscount:posState.orderDiscount ? { type:posState.orderDiscount.type, value:posState.orderDiscount.value, reason:posState.orderDiscount.reason || '' } : null,
+    stockReserved:existing ? !!existing.stockReserved : false,
+    payments:payments || [], refunds:existing ? existing.refunds : [], ivaRate:posState.chargeIva ? 0.16 : 0
+  };
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  if (posState.customerId === undefined){
+    posState.customerId = CUSTOMERS.length ? CUSTOMERS[0].id : '';
+  }
+  posRenderCustomers();
+  pipelineRender();
+  deliveryRender();
+  customersRender();
+  purchasesRender();
+  suppliersRender();
+});
+
 </script>
 </body>
 </html>
