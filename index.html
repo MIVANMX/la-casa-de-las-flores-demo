@@ -216,7 +216,7 @@ td .strong{font-weight:500}
 .pos-customer .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-50);display:block;margin-bottom:2px}
 .pos-customer .nm{font-size:14px;font-weight:500}
 .pos-customer select{width:auto;max-width:180px;padding:7px 9px;font-size:13px}
-.pos-lines{padding:6px 22px;max-height:300px;overflow-y:auto}
+.pos-lines{padding:6px 22px;max-height:360px;overflow-y:auto}
 .cart-line{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(46,46,46,.05)}
 .cart-line:last-child{border-bottom:none}
 .cart-line .cl-name{font-size:14px;font-weight:500;line-height:1.2}
@@ -393,6 +393,7 @@ td .strong{font-weight:500}
 .hero-amount{font-family:var(--font-serif);font-size:52px;line-height:1;color:var(--forest);font-weight:500;letter-spacing:-.01em;margin:6px 0 8px}
 .hero-delta{font-size:13px;color:var(--ink-60);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .delta-up{color:var(--green);font-weight:600;background:rgba(62,142,90,.12);padding:3px 9px;border-radius:999px;font-size:12px}
+.delta-down{color:var(--red);font-weight:600;background:rgba(184,74,68,.12);padding:3px 9px;border-radius:999px;font-size:12px}
 .hero-meta{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:28px}
 .hero-meta>div{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0}
 .hero-meta>div:first-child{padding-top:0}
@@ -487,6 +488,60 @@ td .strong{font-weight:500}
   .hero-amount{font-size:34px}
   .base-grid{grid-template-columns:1fr}
 }
+
+/* ===== TPV v3: modificadores, descuentos, pedidos y caja ===== */
+.mod-group{margin-bottom:16px}
+.mod-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mod-group-head strong{font-size:13px}
+.mod-group-head .muted{font-size:11px}
+.mod-opts{display:flex;flex-wrap:wrap;gap:8px}
+.mod-opt{border:1px solid rgba(46,46,46,.14);background:var(--white);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13px;cursor:pointer;color:var(--ink-70);transition:all .15s ease}
+.mod-opt:hover{border-color:var(--sage)}
+.mod-opt.on{background:var(--sage-10);border-color:var(--sage);color:var(--sage);font-weight:500}
+.mod-opt .delta{font-size:11px;opacity:.8;margin-left:4px}
+.cart-line{grid-template-columns:1fr auto auto auto}
+.cart-tools{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.cart-mod{font-size:10px;color:var(--sage);background:var(--sage-10);border:none;border-radius:6px;padding:3px 7px;cursor:pointer;font-family:inherit}
+.cart-mod:hover{background:var(--sage-12)}
+.cart-line .cl-mods{font-size:11px;color:var(--sage);margin-top:2px}
+.cart-line .cl-note{font-size:11px;color:var(--ink-50);font-style:italic}
+.disc-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--amber-15);color:#a06a10;border-radius:999px;padding:2px 8px;margin-left:6px}
+.pos-total-row{display:flex;justify-content:space-between;align-items:center;padding:6px 22px;font-size:12px;color:var(--ink-60);border-top:1px dashed rgba(46,46,46,.12)}
+.pos-order-tools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px 0}
+.disc-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(46,46,46,.06)}
+.disc-line:last-child{border-bottom:none}
+.fin-tabs{margin-bottom:18px}
+.fin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.fin-kpi{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px}
+.fin-kpi .label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-50)}
+.fin-kpi .value{font-family:var(--font-serif);font-size:23px;color:var(--forest);margin-top:5px}
+.fin-kpi .value.neg{color:var(--red)}
+.fin-kpi .value.pos{color:var(--green)}
+.fin-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(46,46,46,.06);font-size:13px}
+.fin-list-row:first-child{border-top:none}
+.fin-list-row .sub{display:block;font-size:11px;color:var(--ink-50);margin-top:2px}
+.fin-amount{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.fin-amount.neg{color:var(--red)}
+.fin-amount.pos{color:var(--green)}
+.fin-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(46,46,46,.06);font-size:13px}
+.order-row:first-child{border-top:none}
+.order-row .id{font-weight:600;font-family:var(--font-serif)}
+.order-row .who{color:var(--ink-70)}
+.order-row .meta{font-size:11px;color:var(--ink-50)}
+.order-actions{display:flex;gap:4px}
+.layout-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(46,46,46,.06);font-size:13px}
+.layout-row:first-child{border-top:none}
+.layout-row .lname{display:flex;align-items:center;gap:8px;flex:1}
+.layout-row .lname.off{opacity:.45;text-decoration:line-through}
+.mini-btn{width:26px;height:26px;border-radius:7px;border:none;background:var(--cream);color:var(--ink-60);cursor:pointer;display:grid;place-items:center;font-size:13px;line-height:1}
+.mini-btn:hover{background:var(--sage-10);color:var(--sage)}
+.mini-btn.danger:hover{background:var(--red-12);color:var(--red)}
+.refund-line{display:grid;grid-template-columns:1fr 70px 90px;gap:8px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid rgba(46,46,46,.06)}
+.refund-line:first-child{border-top:none}
+.refund-line input{text-align:right;padding:6px 8px}
+.refund-line .amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--forest);font-weight:600}
+#toasts{z-index:300}
 </style>
 </head>
 <body>
@@ -607,14 +662,30 @@ td .strong{font-weight:500}
           <div class="hero-body">
             <div class="hero-main">
               <p class="overline">Vendido hoy</p>
-              <div class="hero-amount">$18,437.50</div>
-              <div class="hero-delta"><span class="delta-up">+9.4%</span> vs. ayer · 23 pedidos cobrados</div>
+              <div class="hero-amount" id="dashSold">$0.00</div>
+              <div class="hero-delta" id="dashDelta">—</div>
             </div>
             <div class="hero-meta">
-              <div><span class="meta-label">Ticket promedio</span><span class="meta-value">$739.80</span></div>
-              <div><span class="meta-label">Margen bruto</span><span class="meta-value">51.7%</span></div>
-              <div><span class="meta-label">En producción</span><span class="meta-value">12</span></div>
+              <div><span class="meta-label">Ticket promedio</span><span class="meta-value" id="dashTicket">$0.00</span></div>
+              <div><span class="meta-label">Margen bruto</span><span class="meta-value" id="dashMargin">0%</span></div>
+              <div><span class="meta-label">En producción</span><span class="meta-value" id="dashProduction">0</span></div>
             </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 section-gap">
+          <div class="card">
+            <div class="card-head" style="margin-bottom:6px">
+              <div><h3>Resumen de ventas · hoy</h3><p class="muted">Brutas, descuentos, devoluciones y netas</p></div>
+              <button class="btn btn-ghost btn-sm" data-goto="10">Ver caja</button>
+            </div>
+            <div id="dashSalesSummary"></div>
+          </div>
+          <div class="card">
+            <div class="card-head" style="margin-bottom:6px">
+              <div><h3>Modificadores más solicitados</h3><p class="muted">Preferencias de los clientes</p></div>
+            </div>
+            <div id="dashModifiers"></div>
           </div>
         </div>
 
@@ -689,20 +760,14 @@ td .strong{font-weight:500}
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th class="right">Total</th><th>Estado</th></tr></thead>
-              <tbody>
-                <tr><td class="strong mono">#PED-1042</td><td>María Fernanda López</td><td>15:00–18:00</td><td class="right mono">$1,867.60</td><td><span class="status"><span class="dot dot-sage"></span>En producción</span></td></tr>
-                <tr><td class="strong mono">#PED-1039</td><td>Roberto Díaz</td><td>16:00–18:00</td><td class="right mono">$1,240.00</td><td><span class="status"><span class="dot dot-amber"></span>En ruta</span></td></tr>
-                <tr><td class="strong mono">#PED-1035</td><td>Ana Sofía Ramírez</td><td>17:00–19:00</td><td class="right mono">$980.40</td><td><span class="status"><span class="dot dot-red"></span>Entrega fallida</span></td></tr>
-                <tr><td class="strong mono">#PED-1044</td><td>Corporativo Jardines</td><td>17:30</td><td class="right mono">$3,450.00</td><td><span class="status"><span class="dot dot-forest"></span>Confirmado</span></td></tr>
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Hora</th><th class="right">Total</th><th>Estado</th></tr></thead>
+              <tbody id="dashOrdersBody">
+                <tr><td colspan="5" class="muted">Cargando pedidos…</td></tr>
               </tbody>
             </table>
           </div>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-            <span class="status"><span class="dot dot-sage"></span>23 entregadas</span>
-            <span class="status"><span class="dot dot-amber"></span>1 en ruta</span>
-            <span class="status"><span class="dot dot-red"></span>1 fallida</span>
-            <span class="muted" style="font-size:12px;margin-left:auto">Actualizado 10:42 a.m.</span>
+          <div id="dashOrdersFoot" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+            <span class="muted" style="font-size:12px">—</span>
           </div>
         </div>
       </section>
@@ -712,12 +777,15 @@ td .strong{font-weight:500}
         <div class="page-head">
           <div>
             <h1>Punto de venta</h1>
-            <p class="sub">Caja #T-118 abierta · Cajero: María Fernanda López</p>
+            <p class="sub" id="posShiftLine">Caja cerrada · abre la caja para cobrar</p>
           </div>
           <div class="actions">
-            <span class="badge b-green">Caja abierta</span>
-            <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Administrar catálogo</button>
-            <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo personalizado</button>
+            <span class="badge b-green" id="posShiftBadge">Caja abierta</span>
+            <button class="btn btn-secondary btn-sm" onclick="posOpenOrders()">Pedidos abiertos <span id="posOpenCount">0</span></button>
+            <button class="btn btn-secondary btn-sm" onclick="posOpenHistory()">Historial</button>
+            <button class="btn btn-secondary btn-sm" onclick="openLayoutEditor()">Editar pantalla</button>
+            <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Catálogo</button>
+            <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo</button>
           </div>
         </div>
 
@@ -728,13 +796,7 @@ td .strong{font-weight:500}
               <input id="posSearch" placeholder="Buscar producto, flor o extra…" oninput="posRenderProducts()">
             </div>
             <div class="pos-tools">
-              <div class="chips" id="posCats" style="margin-bottom:0">
-                <span class="chip active" data-cat="Todos" onclick="posCategory(this)">Todos</span>
-                <span class="chip" data-cat="Ramos" onclick="posCategory(this)">Ramos</span>
-                <span class="chip" data-cat="Arreglos" onclick="posCategory(this)">Arreglos</span>
-                <span class="chip" data-cat="Plantas" onclick="posCategory(this)">Plantas</span>
-                <span class="chip" data-cat="Extras" onclick="posCategory(this)">Extras</span>
-              </div>
+              <div class="chips" id="posCats" style="margin-bottom:0"></div>
               <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="openModal('customItemModal')">+ Concepto libre</button>
             </div>
             <div class="pos-grid-products" id="posProducts"></div>
@@ -745,8 +807,13 @@ td .strong{font-weight:500}
               <div>
                 <h3>Ticket</h3>
                 <p class="muted" id="posItemCount">0 artículos</p>
+                <p class="muted" id="posEditingNote" style="color:var(--rose);font-size:11px"></p>
               </div>
-              <button class="btn btn-ghost btn-sm" onclick="posClear()">Vaciar</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+                <button class="btn btn-ghost btn-sm" onclick="posDiscountOrder()">Descuento</button>
+                <button class="btn btn-ghost btn-sm" onclick="posSaveOpenOrder()">Guardar</button>
+                <button class="btn btn-ghost btn-sm" onclick="posClear()">Vaciar</button>
+              </div>
             </div>
             <div class="pos-customer">
               <div>
@@ -762,10 +829,15 @@ td .strong{font-weight:500}
             <div class="pos-lines" id="posCart"></div>
             <div class="pos-totals">
               <div class="row"><span>Subtotal</span><span class="mono" id="posSubtotal">$0.00</span></div>
-              <div class="row"><span>Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
+              <div class="row"><span id="posDiscountLabel">Descuento</span><span class="mono" id="posDiscount">-$0.00</span></div>
+              <div class="row" id="posOrderDiscountRow" style="display:none"><span>Desc. pedido</span><span class="mono" id="posOrderDiscount">-$0.00</span></div>
               <div class="row"><span>IVA (16%)</span><span class="mono" id="posIva">$0.00</span></div>
               <div class="iva-toggle"><span>Cobrar IVA</span><label class="switch"><input type="checkbox" id="posIvaToggle" checked onchange="posToggleIva()"><span class="track"><span class="thumb"></span></span></label></div>
               <div class="row total"><span>Total</span><span class="pos-total-amount mono" id="posTotal">$0.00</span></div>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="btn btn-ghost btn-sm" onclick="posDiscountOrder()">Descuento al pedido</button>
+                <button class="btn btn-ghost btn-sm" id="posClearOrderDiscount" style="display:none" onclick="posClearOrderDiscount()">Quitar descuento</button>
+              </div>
             </div>
             <div class="pos-pay">
               <p class="pay-label">Método de pago</p>
@@ -1424,69 +1496,27 @@ td .strong{font-weight:500}
         <div class="page-head">
           <div>
             <h1>Finanzas, caja y reportes</h1>
-            <p class="sub">Matriz Tamazula · Turno #T-118 · Hoy, 1 de diciembre</p>
+            <p class="sub" id="finSub">Back Office · Matriz Tamazula</p>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary btn-sm needs-net" onclick="showToast('Reporte financiero exportado (demo)')">Exportar</button>
-            <button class="btn btn-primary btn-sm" onclick="showToast('Turno cerrado y guardado (demo)')">Cerrar turno</button>
+            <button class="btn btn-secondary btn-sm" onclick="finExport()">Exportar</button>
+            <button class="btn btn-secondary btn-sm" id="finCashBtn" onclick="openCashMovement()">Movimiento de caja</button>
+            <button class="btn btn-secondary btn-sm" id="finCountBtn" onclick="openCashCount()">Conteo de caja</button>
+            <button class="btn btn-primary btn-sm" id="finCloseBtn" onclick="openCloseShift()">Cerrar turno</button>
           </div>
         </div>
 
-        <div class="grid grid-3 section-gap">
-          <div class="card">
-            <h3>Turno #T-118</h3>
-            <p class="muted" style="margin-bottom:10px">Abierto 9:00 a.m. · Cajero: María F. López</p>
-            <div class="summary-row"><span>Ventas efectivo</span><span class="mono">$6,200.00</span></div>
-            <div class="summary-row"><span>Ventas tarjeta</span><span class="mono">$8,900.00</span></div>
-            <div class="summary-row"><span>Gift cards</span><span class="mono">$500.00</span></div>
-            <div class="summary-row"><span>Fondo de caja</span><span class="mono">$500.00</span></div>
-            <div class="summary-row total"><span>Ventas del turno</span><span class="mono">$15,600.00</span></div>
-          </div>
-
-          <div class="card">
-            <h3>Arqueo de caja</h3>
-            <p class="muted" style="margin-bottom:8px">Efectivo esperado vs. contado</p>
-            <table class="arqueo">
-              <tbody>
-                <tr><td>Fondo</td><td class="right mono">$500.00</td></tr>
-                <tr><td>Ventas efectivo</td><td class="right mono">$6,200.00</td></tr>
-                <tr><td>Gastos</td><td class="right mono">-$420.00</td></tr>
-                <tr><td><strong>Esperado</strong></td><td class="right mono"><strong>$6,280.00</strong></td></tr>
-                <tr><td>Contado</td><td class="right mono">$6,230.00</td></tr>
-              </tbody>
-            </table>
-            <div class="summary-row total"><span>Diferencia</span><span class="mono diff-neg">-$50.00</span></div>
-            <p class="muted" style="margin-top:8px;font-size:12px">Se solicitará justificación al cerrar el turno.</p>
-          </div>
-
-          <div class="card">
-            <h3>Gastos del día</h3>
-            <p class="muted" style="margin-bottom:10px">Salidas de caja registradas</p>
-            <div class="list-row"><span>Flete de flores</span><span class="mono">$250.00</span></div>
-            <div class="list-row"><span>Insumos de envoltura</span><span class="mono">$120.00</span></div>
-            <div class="list-row"><span>Agua y hielo</span><span class="mono">$50.00</span></div>
-            <div class="summary-row total"><span>Total gastos</span><span class="mono">$420.00</span></div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="showToast('Gasto registrado (demo)')">Registrar gasto</button>
-          </div>
+        <div class="tabs fin-tabs" id="finTabs">
+          <button class="tab active" data-fintab="caja" onclick="finTab('caja')">Turno y caja</button>
+          <button class="tab" data-fintab="resumen" onclick="finTab('resumen')">Resumen de ventas</button>
+          <button class="tab" data-fintab="devoluciones" onclick="finTab('devoluciones')">Devoluciones</button>
+          <button class="tab" data-fintab="turnos" onclick="finTab('turnos')">Historial de turnos</button>
         </div>
 
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-            <div>
-              <h3>Reportes del dueño</h3>
-              <p class="muted">Visión de rentabilidad, no solo de caja</p>
-            </div>
-            <span class="badge b-sage">Margen actual 52.3%</span>
-          </div>
-          <div class="report-grid">
-            <div class="report-btn" onclick="showToast('Reporte: margen por producto (demo)')"><svg class="icon"><use href="#i-chart"/></svg>Margen por producto</div>
-            <div class="report-btn" onclick="showToast('Reporte: ventas por día y ocasión (demo)')"><svg class="icon"><use href="#i-grid"/></svg>Ventas por día/ocasión</div>
-            <div class="report-btn" onclick="showToast('Reporte: ticket promedio (demo)')"><svg class="icon"><use href="#i-cart"/></svg>Ticket promedio</div>
-            <div class="report-btn" onclick="showToast('Reporte: merma (demo)')"><svg class="icon"><use href="#i-leaf"/></svg>Merma y producto más rentable</div>
-            <div class="report-btn" onclick="showToast('Reporte: cumplimiento de entregas (demo)')"><svg class="icon"><use href="#i-truck"/></svg>Cumplimiento de entregas</div>
-            <div class="report-btn" onclick="showToast('Reporte: margen por canal (demo)')"><svg class="icon"><use href="#i-heart"/></svg>Margen por canal</div>
-          </div>
-        </div>
+        <div id="finCaja"></div>
+        <div id="finResumen" hidden></div>
+        <div id="finDevoluciones" hidden></div>
+        <div id="finTurnos" hidden></div>
       </section>
 
     </main>
@@ -1617,6 +1647,156 @@ td .strong{font-weight:500}
     <p class="muted" id="priceModalName" style="margin-bottom:14px"></p>
     <div class="field"><label>Nuevo precio unitario</label><input id="priceModalInput" type="number" min="0" step="0.01"></div>
     <div class="modal-actions"><button class="btn btn-ghost" data-close="priceModal">Cancelar</button><button class="btn btn-primary" onclick="posApplyPrice()">Aplicar precio</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modifierModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Modificadores</h3><button class="icon-btn" style="box-shadow:none" data-close="modifierModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="modifierItemName" style="margin-bottom:14px"></p>
+    <div id="modifierGroups"></div>
+    <div class="field"><label>Nota / dedicatoria</label><textarea id="modifierNote" placeholder="Ej. Para ti, con amor"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="modifierModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="posApplyModifiers()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="discountModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Descuento</h3><button class="icon-btn" style="box-shadow:none" data-close="discountModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="discountTargetLabel" style="margin-bottom:12px"></p>
+    <div class="chips" style="margin-bottom:12px">
+      <span class="chip" onclick="posQuickDiscount('pct',10)">10%</span>
+      <span class="chip" onclick="posQuickDiscount('pct',20)">20%</span>
+      <span class="chip" onclick="posQuickDiscount('amt',50)">$50</span>
+      <span class="chip" onclick="posQuickDiscount('amt',100)">$100</span>
+      <span class="chip" onclick="posQuickDiscount('free')">Libre</span>
+    </div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Tipo</label><select id="discountType"><option value="pct">Porcentaje (%)</option><option value="amt">Monto libre ($)</option></select></div>
+      <div class="field"><label>Valor</label><input id="discountValue" type="number" min="0" step="0.01" placeholder="0"></div>
+    </div>
+    <div class="field"><label>Motivo (opcional)</label><input id="discountReason" placeholder="Ej. Cliente frecuente"></div>
+    <p class="muted" style="font-size:12px;margin-top:-4px">El descuento se aplica antes del IVA y queda registrado en el pedido.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="posClearDiscountTarget()">Quitar descuento</button>
+      <button class="btn btn-ghost" data-close="discountModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="posApplyDiscount()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ordersModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Pedidos abiertos</h3><button class="icon-btn" style="box-shadow:none" data-close="ordersModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:10px">Pedidos guardados sin cobrar. Recupéralos para editarlos o cobrarlos.</p>
+    <div id="openOrdersList"></div>
+  </div>
+</div>
+
+<div class="modal" id="historyModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Historial de ventas</h3><button class="icon-btn" style="box-shadow:none" data-close="historyModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="field"><input id="historySearch" placeholder="Buscar por pedido o cliente…" oninput="posRenderHistory()"></div>
+    <div id="historyList" style="max-height:52vh;overflow:auto"></div>
+  </div>
+</div>
+
+<div class="modal" id="refundModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Devolución</h3><button class="icon-btn" style="box-shadow:none" data-close="refundModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="refundOrderLabel" style="margin-bottom:12px"></p>
+    <div id="refundLines"></div>
+    <div class="grid grid-2" style="gap:12px;margin-top:12px">
+      <div class="field"><label>Método de reembolso</label><select id="refundMethod"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></div>
+      <div class="field"><label>Motivo</label><input id="refundReason" placeholder="Ej. Producto dañado"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;margin-bottom:10px"><input type="checkbox" id="refundRestock" checked style="width:auto">Reingresar stock</label>
+    <div class="summary-row total"><span>Monto a reembolsar</span><span class="mono" id="refundPreview">$0.00</span></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="refundModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="posApplyRefund()">Aplicar devolución</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="layoutModal">
+  <div class="modal-card" style="max-width:560px">
+    <div class="modal-head"><h3>Editar pantalla de venta</h3><button class="icon-btn" style="box-shadow:none" data-close="layoutModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:10px">Reordena u oculta páginas y ordena los productos de cada página.</p>
+    <h3 style="font-size:16px;margin-bottom:6px">Páginas / categorías</h3>
+    <div id="layoutCats"></div>
+    <div class="field" style="margin-top:16px"><label>Productos de la página</label><select id="layoutProdCat" onchange="layoutSelectCat(this.value)"></select></div>
+    <div id="layoutProds"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="layoutReset()">Restaurar orden</button>
+      <button class="btn btn-primary" data-close="layoutModal">Listo</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="openShiftModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Abrir turno</h3><button class="icon-btn" style="box-shadow:none" data-close="openShiftModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">Registra la cantidad inicial para comenzar a cobrar.</p>
+    <div class="field"><label>Cantidad inicial / fondo de caja</label><input id="openShiftFloat" type="number" min="0" step="0.01" value="500"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Cajero</label><input id="openShiftCashier" value="María Fernanda López"></div>
+      <div class="field"><label>Nota</label><input id="openShiftNote" placeholder="Opcional"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="openShiftModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="openShift()">Abrir caja</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="cashMovementModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Movimiento de caja</h3><button class="icon-btn" style="box-shadow:none" data-close="cashMovementModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" style="margin-bottom:14px">Entradas (cambio, depósitos) o salidas (pagos, retiros) de efectivo.</p>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Tipo</label><select id="cashMoveType"><option value="in">Entrada</option><option value="out">Salida</option></select></div>
+      <div class="field"><label>Monto</label><input id="cashMoveAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="field"><label>Motivo</label><input id="cashMoveReason" placeholder="Ej. Pago a proveedor"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="cashMovementModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="addCashMovement()">Registrar movimiento</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="closeShiftModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Cerrar turno</h3><button class="icon-btn" style="box-shadow:none" data-close="closeShiftModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="closeShiftLabel" style="margin-bottom:14px"></p>
+    <div class="summary-row"><span>Efectivo esperado</span><span class="mono" id="closeExpected">$0.00</span></div>
+    <div class="field" style="margin-top:10px"><label>Efectivo contado (real)</label><input id="closeCounted" type="number" min="0" step="0.01" placeholder="0.00" oninput="closeShiftDiff()"></div>
+    <div class="summary-row total"><span>Diferencia</span><span class="mono" id="closeDiff">$0.00</span></div>
+    <div class="field" style="margin-top:10px"><label>Nota / justificación</label><input id="closeNote" placeholder="Opcional si hay diferencia"></div>
+    <p class="muted" style="margin-top:8px;font-size:12px">Si hay diferencia se guardará en el informe del turno.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="closeShiftModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeShift()">Cerrar y guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="cashCountModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Conteo de caja</h3><button class="icon-btn" style="box-shadow:none" data-close="cashCountModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="muted" id="countShiftLabel" style="margin-bottom:14px"></p>
+    <div class="summary-row"><span>Efectivo esperado</span><span class="mono" id="countExpected">$0.00</span></div>
+    <div class="field" style="margin-top:10px"><label>Efectivo contado</label><input id="countCounted" type="number" min="0" step="0.01" placeholder="0.00" oninput="cashCountDiff()"></div>
+    <div class="summary-row total"><span>Diferencia</span><span class="mono" id="countDiff">$0.00</span></div>
+    <div class="field" style="margin-top:10px"><label>Nota</label><input id="countNote" placeholder="Opcional"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="cashCountModal">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCashCount()">Guardar conteo</button>
+    </div>
   </div>
 </div>
 
@@ -1864,6 +2044,177 @@ function invItem(id){ return INVENTORY.find(function(i){ return i.id === id; });
 function invMoney(n){ return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 function invPersist(){ try { localStorage.setItem('lcf_inventory_v1', JSON.stringify(INVENTORY)); } catch(e){} }
 
+/* ===== TPV v3: datos compartidos (órdenes, turnos, modificadores, layout) ===== */
+const MODIFIERS_SEED = [
+  {id:'size', name:'Tamaño', hint:'Elige uno', type:'single', appliesTo:['Ramos','Arreglos','Plantas'], options:[
+    {id:'chico', name:'Chico', price:0},
+    {id:'mediano', name:'Mediano', price:120},
+    {id:'grande', name:'Grande', price:250},
+    {id:'premium', name:'Premium', price:450}
+  ]},
+  {id:'color', name:'Color', hint:'Elige uno', type:'single', appliesTo:['Ramos','Arreglos'], options:[
+    {id:'rojo', name:'Rojo', price:0},
+    {id:'rosa', name:'Rosa', price:0},
+    {id:'blanco', name:'Blanco', price:0},
+    {id:'mixto', name:'Mixto', price:0}
+  ]},
+  {id:'style', name:'Estilo', hint:'Elige uno', type:'single', appliesTo:['Ramos','Arreglos'], options:[
+    {id:'clasico', name:'Clásico', price:0},
+    {id:'moderno', name:'Moderno', price:0}
+  ]},
+  {id:'notes', name:'Instrucciones', hint:'Elige varios', type:'multi', appliesTo:['Ramos','Arreglos','Plantas'], options:[
+    {id:'sin-espinas', name:'Sin espinas', price:0},
+    {id:'extra-follaje', name:'Extra follaje', price:15},
+    {id:'sin-aroma', name:'Sin aroma', price:0}
+  ]}
+];
+
+function lcfLoad(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const val = JSON.parse(raw);
+    return val == null ? fallback : val;
+  } catch(e){ return fallback; }
+}
+function lcfSave(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function lcfRound(n){ return Math.round((Number(n) || 0) * 100) / 100; }
+function lcfNow(){ return new Date().toISOString(); }
+function lcfDayKey(value){
+  const d = value ? new Date(value) : new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function lcfTodayKey(){ return lcfDayKey(); }
+function lcfDaysAgo(n){ const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString(); }
+function lcfHoursAgo(n){ const d = new Date(); d.setHours(d.getHours() - n); return d.toISOString(); }
+function lcfClone(o){ return JSON.parse(JSON.stringify(o)); }
+
+let MODIFIERS = lcfLoad('lcf_modifiers_v1', lcfClone(MODIFIERS_SEED));
+
+function lcfSeedShift(){
+  const opened = new Date(); opened.setHours(opened.getHours() - 5);
+  const closed = new Date(); closed.setHours(closed.getHours() - 1);
+  return { id:'T-118', status:'closed', openedAt:opened.toISOString(), closedAt:closed.toISOString(), openingFloat:500,
+    cashier:'María Fernanda López', movements:[{id:'mv-seed', type:'in', amount:200, reason:'Cambio adicional', at:opened.toISOString()}],
+    counted:null, expected:null, difference:null, report:null, cashCounts:[] };
+}
+let SHIFTS = lcfLoad('lcf_shifts_v1', [lcfSeedShift()]);
+
+function lcfRefundUnit(line, rate){
+  const q = Number(line.qty) || 1;
+  return lcfRound((Number(line.net) || 0) / q + ((Number(line.taxableNet) || 0) / q) * (Number(rate) || 0));
+}
+function lcfOrderTotalsFromItems(items, ivaRate){
+  let gross = 0, discounts = 0, taxable = 0;
+  items.forEach(function(it){
+    gross += Number(it.gross) || 0;
+    discounts += Number(it.discountAmount) || 0;
+    taxable += Number(it.taxableNet) || 0;
+  });
+  const iva = lcfRound(taxable * (Number(ivaRate) || 0));
+  return { gross:lcfRound(gross), discounts:lcfRound(discounts), taxable:lcfRound(taxable), iva:iva, total:lcfRound(gross - discounts + iva) };
+}
+function lcfBuildSeedOrder(number, customer, lines, opts){
+  opts = opts || {};
+  const ivaRate = 0.16;
+  const items = lines.map(function(l){
+    const it = invItem(l.id);
+    if (!it) return null;
+    const qty = l.qty || 1;
+    const gross = lcfRound(it.price * qty);
+    let discount = l.discount || null, discAmt = 0;
+    if (discount && discount.value){
+      discAmt = discount.type === 'pct' ? gross * (discount.value / 100) : Number(discount.value);
+      discAmt = Math.min(gross, Math.max(0, discAmt));
+    }
+    const net = lcfRound(gross - discAmt);
+    return { key:'item-' + it.id + '-' + number, itemId:it.id, name:it.name, desc:it.desc || '', category:it.category,
+      unitPrice:it.price, qty:qty, taxable:!!it.taxable, modifiers:[], note:'', discount:discount,
+      gross:gross, discountAmount:lcfRound(discAmt), net:net, taxableNet: it.taxable ? net : 0 };
+  }).filter(Boolean);
+  const totals = lcfOrderTotalsFromItems(items, ivaRate);
+  const createdAt = opts.createdAt || lcfNow();
+  const status = opts.status || 'paid';
+  const refunds = [];
+  if (opts.refund && items.length){
+    const line = items[0];
+    const qty = Math.min(line.qty, opts.refund.qty || 1);
+    const amount = lcfRound(lcfRefundUnit(line, ivaRate) * qty);
+    refunds.push({ id:'REF-' + number, at:createdAt, method:opts.refund.method || 'efectivo', amount:amount,
+      reason:opts.refund.reason || 'Devolución', lines:[{key:line.key, qty:qty, amount:amount}], restock:false });
+  }
+  return {
+    id:'PED-' + number, number:number, source:'pos', status: refunds.length ? 'partially_refunded' : status,
+    customer:customer, cashier:opts.cashier || 'María Fernanda López', shiftId:opts.shiftId || null,
+    createdAt:createdAt, closedAt: status === 'open' ? null : createdAt, items:items, totals:totals,
+    payments: status === 'open' ? [] : [{method:opts.method || 'efectivo', amount:totals.total}],
+    refunds:refunds, ivaRate:ivaRate
+  };
+}
+function lcfSeedOrders(){
+  return [
+    lcfBuildSeedOrder(1042, 'María Fernanda López', [{id:'ramo', qty:1}, {id:'globo', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(4)}),
+    lcfBuildSeedOrder(1043, 'Roberto Díaz', [{id:'caja', qty:1}], {method:'tarjeta', shiftId:'T-118', createdAt:lcfHoursAgo(3)}),
+    lcfBuildSeedOrder(1044, 'Corporativo Jardines', [{id:'primaveral', qty:1}, {id:'chocolate', qty:1}], {method:'transferencia', shiftId:'T-118', createdAt:lcfHoursAgo(2)}),
+    lcfBuildSeedOrder(1045, 'Laura Gómez', [{id:'tulipanes', qty:1}], {status:'open', shiftId:null}),
+    lcfBuildSeedOrder(1040, 'Luis Hernández', [{id:'ramo', qty:1}, {id:'tarjeta', qty:1}], {method:'efectivo', shiftId:'T-118', createdAt:lcfHoursAgo(3),
+      refund:{qty:1, method:'efectivo', reason:'Tarjeta dañada'}}),
+    lcfBuildSeedOrder(1039, 'Ana Sofía Ramírez', [{id:'primaveral', qty:1}], {method:'tarjeta', createdAt:lcfDaysAgo(1)}),
+    lcfBuildSeedOrder(1038, 'Sofía Torres', [{id:'ramo', qty:1}], {method:'efectivo', createdAt:lcfDaysAgo(1)})
+  ];
+}
+let ORDERS = lcfLoad('lcf_orders_v1', lcfSeedOrders());
+
+function lcfFinalizeSeedShift(){
+  const shift = SHIFTS.find(function(s){ return s.id === 'T-118' && s.expected == null; });
+  if (!shift) return;
+  const orders = ORDERS.filter(function(o){ return o.shiftId === shift.id && o.status !== 'open'; });
+  let cash = 0, refunds = 0, total = 0, tickets = 0;
+  orders.forEach(function(o){
+    (o.payments || []).forEach(function(p){ if (p.method === 'efectivo') cash += Number(p.amount) || 0; });
+    (o.refunds || []).forEach(function(r){ if (r.method === 'efectivo') refunds += Number(r.amount) || 0; });
+    total += Number(o.totals.total) || 0;
+    tickets++;
+  });
+  const cashIn = (shift.movements || []).filter(function(m){ return m.type === 'in'; }).reduce(function(s, m){ return s + (Number(m.amount) || 0); }, 0);
+  const cashOut = (shift.movements || []).filter(function(m){ return m.type === 'out'; }).reduce(function(s, m){ return s + (Number(m.amount) || 0); }, 0);
+  const expected = lcfRound((Number(shift.openingFloat) || 0) + cash - refunds + cashIn - cashOut);
+  shift.expected = expected;
+  shift.counted = expected;
+  shift.difference = 0;
+  shift.cashCounts = shift.cashCounts || [];
+  shift.report = { totalSales:lcfRound(total), cashSales:lcfRound(cash), cashRefunds:lcfRound(refunds),
+    tickets:tickets, expected:expected, counted:expected, difference:0,
+    movements:(shift.movements || []).slice(), cashCounts:[] };
+}
+lcfFinalizeSeedShift();
+
+function lcfSeedLayout(){
+  return { categories:['Todos','Ramos','Arreglos','Plantas','Extras'], hidden:[], productOrder:{} };
+}
+let POS_LAYOUT = lcfLoad('lcf_pos_layout_v1', lcfSeedLayout());
+
+function lcfPersistOrders(){ lcfSave('lcf_orders_v1', ORDERS); }
+function lcfPersistShifts(){ lcfSave('lcf_shifts_v1', SHIFTS); }
+function lcfPersistModifiers(){ lcfSave('lcf_modifiers_v1', MODIFIERS); }
+function lcfPersistLayout(){ lcfSave('lcf_pos_layout_v1', POS_LAYOUT); }
+
+function lcfActiveShift(){ return SHIFTS.find(function(s){ return s.status === 'open'; }) || null; }
+function lcfFindOrder(id){ return ORDERS.find(function(o){ return o.id === id; }) || null; }
+function lcfNextOrderNumber(){
+  let max = 1045;
+  ORDERS.forEach(function(o){ if (Number(o.number) > max) max = Number(o.number); });
+  return max + 1;
+}
+function lcfResetTpvData(){
+  MODIFIERS = lcfClone(MODIFIERS_SEED);
+  SHIFTS = [lcfSeedShift()];
+  ORDERS = lcfSeedOrders();
+  lcfFinalizeSeedShift();
+  POS_LAYOUT = lcfSeedLayout();
+  lcfPersistModifiers(); lcfPersistShifts(); lcfPersistOrders(); lcfPersistLayout();
+}
+
 function inventoryTab(name){
   const art = document.getElementById('invArticulos');
   const lot = document.getElementById('invLotes');
@@ -1944,8 +2295,13 @@ function invEdit(id){
 function invReset(){
   INVENTORY = INV_SEED.map(function(i){ return Object.assign({}, i); });
   invPersist();
+  lcfResetTpvData();
   invRender();
-  showToast('Inventario restaurado al demo');
+  if (typeof posRenderCats === 'function') posRenderCats();
+  if (typeof posRender === 'function') posRender();
+  if (typeof finRender === 'function') finRender();
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Datos demo restaurados: inventario, ventas y caja');
 }
 
 function invSave(){
@@ -2155,8 +2511,33 @@ function quoteConvert(){
     if (q > 0 && e.stock < 999) e.stock = Math.max(0, e.stock - q);
   });
   invPersist();
+  const ivaRate = quoteState.chargeIva ? 0.16 : 0;
+  const qItems = [];
+  function pushQuoteItem(it, qty){
+    if (!it || qty <= 0) return;
+    const gross = lcfRound(it.price * qty);
+    qItems.push({ key:'q-' + it.id + '-' + qItems.length, itemId:it.id, name:it.name, desc:it.desc || '',
+      category:it.category, unitPrice:it.price, qty:qty, taxable:!!it.taxable, modifiers:[],
+      note:(it.category === 'Tarjetas' ? quoteState.message : ''), discount:null,
+      gross:gross, discountAmount:0, net:gross, taxableNet: it.taxable ? gross : 0, custom:false });
+  }
+  pushQuoteItem(base, 1);
+  quoteItemsByCategory('Flores').forEach(function(f){ pushQuoteItem(f, quoteState.flowers[f.id] || 0); });
+  pushQuoteItem(wrap, 1);
+  if (quoteState.card) pushQuoteItem(card, 1);
+  quoteItemsByCategory('Extras').forEach(function(e){ pushQuoteItem(e, quoteState.extras[e.id] || 0); });
+  const number = lcfNextOrderNumber();
+  const shift = lcfActiveShift();
+  ORDERS.push({
+    id:'PED-' + number, number:number, source:'quote', status:'open', customer:'María Fernanda López',
+    cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId: shift ? shift.id : null,
+    createdAt:lcfNow(), closedAt:null, items:qItems,
+    totals:lcfOrderTotalsFromItems(qItems, ivaRate), payments:[], refunds:[], ivaRate:ivaRate, stockReserved:true
+  });
+  lcfPersistOrders();
   invRender();
-  showToast('Pedido creado desde cotización · inventario reservado (demo)');
+  if (typeof dashRender === 'function') dashRender();
+  showToast('Pedido PED-' + number + ' creado desde cotización · inventario reservado');
   showScreen(5);
 }
 
@@ -2176,18 +2557,43 @@ const posState = {
   cat: 'Todos',
   method: 'efectivo',
   chargeIva: true,
-  cart: []
+  cart: [],
+  orderDiscount: null,
+  editingOrderId: null
 };
+let posModifierKey = null;
+let posModifierDraft = { selected:{}, note:'' };
+let posDiscountTarget = null;
+let posRefundOrderId = null;
 
 function posMoney(n){
   return '$' + Number(n || 0).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
+let posKeySeq = 0;
+function posNextLineKey(id){ posKeySeq++; return 'item-' + id + '-' + posKeySeq; }
 function posLineFromItem(item, qty){
-  return {key:'item-' + item.id, itemId:item.id, name:item.name, desc:item.desc, price:item.price, taxable:!!item.taxable, qty:qty || 1, custom:false};
+  return {key:posNextLineKey(item.id), itemId:item.id, name:item.name, desc:item.desc, category:item.category,
+    price:item.price, taxable:!!item.taxable, qty:qty || 1, custom:false, modifiers:[], note:'', discount:null};
 }
 function posSeedCart(){
   return ['ramo','personalizacion','globo','chocolate'].map(function(id){ return invItem(id); }).filter(Boolean).map(function(it){ return posLineFromItem(it, 1); });
 }
+function posModifierTotal(line){
+  return (line.modifiers || []).reduce(function(s, m){ return s + (Number(m.priceDelta) || 0); }, 0) * (Number(line.qty) || 1);
+}
+function posLineGross(line){
+  return lcfRound((Number(line.price) || 0) * (Number(line.qty) || 1) + posModifierTotal(line));
+}
+function posLineDiscountAmount(line){
+  const gross = posLineGross(line);
+  const d = line.discount;
+  if (!d || !Number(d.value)) return 0;
+  const amt = d.type === 'pct' ? gross * (Number(d.value) / 100) : Number(d.value);
+  return lcfRound(Math.min(gross, Math.max(0, amt)));
+}
+function posLineNet(line){ return lcfRound(posLineGross(line) - posLineDiscountAmount(line)); }
+function posLineTaxableNet(line){ return line.taxable ? posLineNet(line) : 0; }
+function posFindLine(key){ return posState.cart.find(function(l){ return l.key === key; }) || null; }
 
 function posRenderProducts(){
   const grid = document.getElementById('posProducts');
@@ -2211,6 +2617,13 @@ function posRenderProducts(){
     if (q && (p.name + ' ' + (p.desc || '')).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
+  const order = cat !== 'Todos' ? (POS_LAYOUT.productOrder[cat] || []) : [];
+  if (order.length){
+    items.sort(function(a, b){
+      const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
+  }
   items.forEach(function(p){
     const stockText = p.stock >= 999 ? 'Servicio' : ('Stock: ' + p.stock);
     const stockClass = p.stock >= 999 ? '' : (p.stock <= 0 ? 'out' : (p.stock <= 5 ? 'low' : ''));
@@ -2236,7 +2649,9 @@ function posCategory(el){
 function posAdd(id){
   const item = invItem(id);
   if (!item){ showToast('Artículo no encontrado en inventario'); return; }
-  const existing = posState.cart.find(function(l){ return l.itemId === id; });
+  const existing = posState.cart.find(function(l){
+    return l.itemId === id && !l.custom && !(l.modifiers || []).length && !l.discount && !l.note;
+  });
   const nextQty = (existing ? existing.qty : 0) + 1;
   if (item.stock < 999 && nextQty > item.stock){
     showToast('Stock insuficiente de ' + item.name + ': hay ' + item.stock + '. Se permite continuar.');
@@ -2263,8 +2678,10 @@ function posQty(key, delta){
 
 function posClear(){
   posState.cart = [];
+  posState.orderDiscount = null;
+  posState.editingOrderId = null;
   posRender();
-  showToast('Ticket vaciado (demo)');
+  showToast('Ticket vaciado');
 }
 
 function posCustomerChange(){
@@ -2275,17 +2692,30 @@ function posCustomerChange(){
 }
 
 function posTotals(){
-  let subtotal = 0, taxable = 0;
+  let gross = 0, lineDiscounts = 0, taxable = 0;
   posState.cart.forEach(function(l){
-    const amount = l.price * l.qty;
-    subtotal += amount;
-    if (l.taxable) taxable += amount;
+    gross += posLineGross(l);
+    lineDiscounts += posLineDiscountAmount(l);
+    taxable += posLineTaxableNet(l);
   });
-  const discount = 0;
-  const base = Math.max(0, subtotal - discount);
-  const iva = posState.chargeIva ? Math.round(taxable * 0.16 * 100) / 100 : 0;
-  const total = base + iva;
-  return {subtotal: subtotal, discount: discount, iva: iva, total: total};
+  gross = lcfRound(gross);
+  lineDiscounts = lcfRound(lineDiscounts);
+  const afterLines = lcfRound(gross - lineDiscounts);
+  let orderDiscount = 0;
+  const od = posState.orderDiscount;
+  if (od && Number(od.value)){
+    orderDiscount = od.type === 'pct' ? afterLines * (Number(od.value) / 100) : Number(od.value);
+    orderDiscount = Math.min(afterLines, Math.max(0, orderDiscount));
+  }
+  orderDiscount = lcfRound(orderDiscount);
+  const discount = lcfRound(lineDiscounts + orderDiscount);
+  const scale = afterLines > 0 ? (1 - orderDiscount / afterLines) : 1;
+  const taxableNet = lcfRound(taxable * scale);
+  const iva = posState.chargeIva ? lcfRound(taxableNet * 0.16) : 0;
+  const base = lcfRound(gross - discount);
+  const total = lcfRound(base + iva);
+  return {gross:gross, subtotal:gross, lineDiscounts:lineDiscounts, orderDiscount:orderDiscount,
+    discount:discount, taxable:taxableNet, iva:iva, base:base, total:total};
 }
 
 function posRender(){
@@ -2295,28 +2725,63 @@ function posRender(){
     cartEl.innerHTML = '<div class="cart-empty">Agrega productos para comenzar</div>';
   } else {
     cartEl.innerHTML = posState.cart.map(function(l){
-      const editBtn = (typeof currentRole !== 'undefined' && currentRole === 'dueno')
+      const canEditPrice = (typeof currentRole !== 'undefined' && currentRole === 'dueno');
+      const editBtn = canEditPrice
         ? '<button class="price-edit" onclick="posEditPrice(\'' + l.key + '\')" title="Editar precio"><svg class="icon"><use href="#i-edit"></use></svg></button>'
         : '';
+      const modBtn = l.custom ? '' : '<button class="cart-mod" onclick="posOpenModifiers(\'' + l.key + '\')">Modificar</button>';
+      const discBtn = '<button class="cart-mod" onclick="posDiscountLine(\'' + l.key + '\')">Desc.</button>';
+      const mods = (l.modifiers || []).map(function(m){ return m.label; }).filter(Boolean);
+      const disc = posLineDiscountAmount(l);
+      const discTag = disc > 0 ? '<span class="disc-chip">-' + posMoney(disc) + '</span>' : '';
       return '<div class="cart-line">'
-        + '<div><div class="cl-name">' + l.name + '</div><div class="cl-meta">' + (l.desc || '') + (l.custom ? ' · libre' : '') + '</div></div>'
+        + '<div><div class="cl-name">' + l.name + discTag + '</div>'
+        + '<div class="cl-meta">' + (l.desc || '') + (l.custom ? ' · libre' : '') + '</div>'
+        + (mods.length ? '<div class="cl-mods">' + mods.join(' · ') + '</div>' : '')
+        + (l.note ? '<div class="cl-note">“' + l.note + '”</div>' : '')
+        + '</div>'
         + '<div class="qty"><button onclick="posQty(\'' + l.key + '\',-1)">−</button><span>' + l.qty + '</span><button onclick="posQty(\'' + l.key + '\',1)">+</button></div>'
-        + '<div class="cl-price"><span>' + posMoney(l.price * l.qty) + '</span>' + editBtn + '</div>'
+        + '<div class="cl-price"><span>' + posMoney(posLineNet(l)) + '</span></div>'
+        + '<div class="cart-tools">' + modBtn + discBtn + editBtn + '</div>'
         + '</div>';
     }).join('');
   }
   const count = posState.cart.reduce(function(s, l){ return s + l.qty; }, 0);
   document.getElementById('posItemCount').textContent = count + (count === 1 ? ' artículo' : ' artículos');
+  const editing = posState.editingOrderId ? lcfFindOrder(posState.editingOrderId) : null;
+  const noteEl = document.getElementById('posEditingNote');
+  if (noteEl) noteEl.textContent = editing ? 'Editando ' + editing.id : '';
   const t = posTotals();
-  document.getElementById('posSubtotal').textContent = posMoney(t.subtotal);
+  document.getElementById('posSubtotal').textContent = posMoney(t.gross);
   document.getElementById('posDiscount').textContent = '-' + posMoney(t.discount);
+  const odRow = document.getElementById('posOrderDiscountRow');
+  if (odRow) odRow.style.display = t.orderDiscount > 0 ? 'flex' : 'none';
+  const odEl = document.getElementById('posOrderDiscount');
+  if (odEl) odEl.textContent = '-' + posMoney(t.orderDiscount);
+  const clearOd = document.getElementById('posClearOrderDiscount');
+  if (clearOd) clearOd.style.display = posState.orderDiscount ? 'inline-flex' : 'none';
+  const discLabel = document.getElementById('posDiscountLabel');
+  if (discLabel) discLabel.textContent = t.orderDiscount > 0 ? 'Descuento (líneas)' : 'Descuento';
   document.getElementById('posIva').textContent = posMoney(t.iva);
   document.getElementById('posTotal').textContent = posMoney(t.total);
   const ivaToggle = document.getElementById('posIvaToggle');
   if (ivaToggle) ivaToggle.checked = posState.chargeIva;
   const btn = document.getElementById('posCobrar');
   btn.textContent = 'Cobrar ' + posMoney(t.total);
-  btn.disabled = posState.cart.length === 0;
+  btn.disabled = posState.cart.length === 0 || !lcfActiveShift();
+  const shiftBadge = document.getElementById('posShiftBadge');
+  if (shiftBadge){
+    const sh = lcfActiveShift();
+    shiftBadge.textContent = sh ? 'Caja abierta · ' + sh.id : 'Caja cerrada';
+    shiftBadge.className = 'badge ' + (sh ? 'b-green' : 'b-red');
+  }
+  const shiftLine = document.getElementById('posShiftLine');
+  if (shiftLine){
+    const sh = lcfActiveShift();
+    shiftLine.textContent = sh ? 'Caja ' + sh.id + ' abierta · Cajero: ' + sh.cashier : 'Caja cerrada · abre la caja para cobrar';
+  }
+  const openEl = document.getElementById('posOpenCount');
+  if (openEl) openEl.textContent = ORDERS.filter(function(o){ return o.status === 'open'; }).length;
   posRenderPay();
 }
 
@@ -2388,10 +2853,14 @@ function posAddCustom(){
     itemId: null,
     name: name,
     desc: 'Concepto libre',
+    category: 'Extras',
     price: price,
     taxable: document.getElementById('customTax').checked,
     qty: qty,
-    custom: true
+    custom: true,
+    modifiers: [],
+    note: '',
+    discount: null
   });
   document.getElementById('customName').value = '';
   document.getElementById('customPrice').value = '';
@@ -2424,29 +2893,944 @@ function posApplyPrice(){
   showToast('Precio actualizado en el ticket');
 }
 
+function posPaymentsFromUI(){
+  const total = posTotals().total;
+  const method = posState.method;
+  if (method === 'efectivo'){
+    const el = document.getElementById('posCash');
+    const received = el ? (parseFloat(el.value) || 0) : total;
+    if (received + 0.001 < total) return {payments:null, error:'El efectivo recibido es menor al total'};
+    return {payments:[{method:'efectivo', amount:total, received:received}], error:null};
+  }
+  if (method === 'mixto'){
+    const cash = parseFloat((document.getElementById('posMixCash') || {}).value) || 0;
+    const card = parseFloat((document.getElementById('posMixCard') || {}).value) || 0;
+    if (Math.abs(cash + card - total) > 0.01) return {payments:null, error:'El pago mixto no cuadra con el total (' + posMoney(total) + ')'};
+    const payments = [];
+    if (cash > 0) payments.push({method:'efectivo', amount:lcfRound(cash)});
+    if (card > 0) payments.push({method:'tarjeta', amount:lcfRound(card)});
+    return {payments:payments, error:null};
+  }
+  return {payments:[{method:method, amount:total}], error:null};
+}
+
+function posSerializeLines(){
+  const t = posTotals();
+  const items = posState.cart.map(function(l){
+    return {
+      key:l.key, itemId:l.itemId, name:l.name, desc:l.desc || '', category:l.category || 'Extras',
+      unitPrice:l.price, qty:l.qty, taxable:!!l.taxable, modifiers:l.modifiers || [], note:l.note || '',
+      discount:l.discount || null, gross:posLineGross(l), discountAmount:posLineDiscountAmount(l),
+      net:posLineNet(l), taxableNet:posLineTaxableNet(l), custom:!!l.custom, edited:!!l.edited
+    };
+  });
+  if (t.orderDiscount > 0){
+    const sumNet = items.reduce(function(s, i){ return s + i.net; }, 0) || 1;
+    items.forEach(function(i){
+      const extra = lcfRound(t.orderDiscount * (i.net / sumNet));
+      i.discountAmount = lcfRound(i.discountAmount + extra);
+      i.net = lcfRound(Math.max(0, i.net - extra));
+      i.taxableNet = i.taxable ? i.net : 0;
+    });
+  }
+  return items;
+}
+
+function posBuildOrder(status, payments){
+  const t = posTotals();
+  const existing = posState.editingOrderId ? lcfFindOrder(posState.editingOrderId) : null;
+  const number = existing ? existing.number : lcfNextOrderNumber();
+  const now = lcfNow();
+  const shift = lcfActiveShift();
+  const customer = (document.getElementById('posCustomerName').textContent || 'Público general').trim();
+  return {
+    id:'PED-' + number, number:number, source:existing ? existing.source : 'pos', status:status,
+    customer:customer, cashier:ROLE_LABEL[currentRole] || 'Cajero', shiftId:shift ? shift.id : null,
+    createdAt:existing ? existing.createdAt : now, closedAt:status === 'open' ? null : now,
+    items:posSerializeLines(),
+    totals:{ gross:t.gross, discounts:t.discount, taxable:t.taxable, iva:t.iva, total:t.total },
+    orderDiscount:posState.orderDiscount ? { type:posState.orderDiscount.type, value:posState.orderDiscount.value, reason:posState.orderDiscount.reason || '' } : null,
+    stockReserved:existing ? !!existing.stockReserved : false,
+    payments:payments || [], refunds:existing ? existing.refunds : [], ivaRate:posState.chargeIva ? 0.16 : 0
+  };
+}
+
+function posStoreOrder(order){
+  const idx = ORDERS.findIndex(function(o){ return o.id === order.id; });
+  if (idx >= 0) ORDERS[idx] = order; else ORDERS.push(order);
+  lcfPersistOrders();
+}
+
+function posSaveOpenOrder(){
+  if (!posState.cart.length){ showToast('Agrega productos antes de guardar'); return; }
+  const order = posBuildOrder('open', []);
+  posStoreOrder(order);
+  posState.cart = [];
+  posState.orderDiscount = null;
+  posState.editingOrderId = null;
+  posRender();
+  showToast('Pedido ' + order.id + ' guardado como abierto');
+}
+
+function posResumeOrder(id){
+  const order = lcfFindOrder(id);
+  if (!order || order.status !== 'open'){ showToast('Pedido no disponible'); return; }
+  posState.cart = order.items.map(function(i){
+    return { key:i.key, itemId:i.itemId, name:i.name, desc:i.desc, category:i.category || 'Extras',
+      price:i.unitPrice, taxable:!!i.taxable, qty:i.qty, custom:!!i.custom, edited:!!i.edited,
+      modifiers:(i.modifiers || []).slice(), note:i.note || '', discount:i.discount || null };
+  });
+  posState.editingOrderId = order.id;
+  posState.orderDiscount = order.orderDiscount ? { type:order.orderDiscount.type, value:order.orderDiscount.value, reason:order.orderDiscount.reason || '' } : null;
+  closeModal('ordersModal');
+  posRender();
+  showScreen(2);
+  showToast('Editando ' + order.id);
+}
+
+function posOpenOrders(){ posRenderOpenOrders(); openModal('ordersModal'); }
+function posRenderOpenOrders(){
+  const box = document.getElementById('openOrdersList');
+  if (!box) return;
+  const open = ORDERS.filter(function(o){ return o.status === 'open'; });
+  box.innerHTML = open.length ? open.map(function(o){
+    return '<div class="order-row">'
+      + '<div><div class="id">' + o.id + '</div><div class="who">' + o.customer + '</div>'
+      + '<div class="meta">' + o.items.length + ' líneas · ' + posMoney(o.totals.total) + ' · ' + new Date(o.createdAt).toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'}) + '</div></div>'
+      + '<div class="order-actions"><button class="btn btn-secondary btn-sm" onclick="posResumeOrder(\'' + o.id + '\')">Recuperar</button></div>'
+      + '</div>';
+  }).join('') : '<div class="empty"><strong>Sin pedidos abiertos</strong>Guarda un ticket con el botón “Guardar”.</div>';
+}
+
+function posOpenHistory(){ posRenderHistory(); openModal('historyModal'); }
+function posRenderHistory(){
+  const box = document.getElementById('historyList');
+  if (!box) return;
+  const q = ((document.getElementById('historySearch') || {}).value || '').trim().toLowerCase();
+  const list = ORDERS.filter(function(o){
+    if (o.status === 'open') return false;
+    if (!q) return true;
+    return (o.id + ' ' + o.customer).toLowerCase().indexOf(q) !== -1;
+  }).sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+  const statusLabel = { paid:'Pagado', partially_refunded:'Devolución parcial', refunded:'Devuelto' };
+  box.innerHTML = list.length ? list.map(function(o){
+    const badge = o.status === 'paid' ? 'b-green' : (o.status === 'refunded' ? 'b-red' : 'b-amber');
+    return '<div class="order-row">'
+      + '<div><div class="id">' + o.id + ' <span class="badge ' + badge + '" style="font-size:10px">' + (statusLabel[o.status] || o.status) + '</span></div>'
+      + '<div class="who">' + o.customer + '</div>'
+      + '<div class="meta">' + new Date(o.createdAt).toLocaleString('es-MX', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) + ' · ' + (o.payments || []).map(function(p){ return p.method; }).join(' + ') + '</div></div>'
+      + '<div style="display:flex;align-items:center;gap:8px"><span class="fin-amount">' + posMoney(o.totals.total) + '</span>'
+      + '<button class="btn btn-ghost btn-sm" onclick="posOpenRefund(\'' + o.id + '\')">Devolver</button></div>'
+      + '</div>';
+  }).join('') : '<div class="empty"><strong>Sin ventas</strong>Aún no hay tickets cobrados.</div>';
+}
+
+function posOpenRefund(id){
+  const order = lcfFindOrder(id);
+  if (!order || order.status === 'open'){ showToast('Pedido no válido para devolución'); return; }
+  posRefundOrderId = id;
+  const label = document.getElementById('refundOrderLabel');
+  if (label) label.textContent = order.id + ' · ' + order.customer + ' · ' + posMoney(order.totals.total);
+  document.getElementById('refundMethod').value = (order.payments[0] && order.payments[0].method) || 'efectivo';
+  document.getElementById('refundReason').value = '';
+  document.getElementById('refundRestock').checked = true;
+  posRenderRefundLines();
+  closeModal('historyModal');
+  openModal('refundModal');
+}
+function posRefundedQty(order, key){
+  let q = 0;
+  (order.refunds || []).forEach(function(r){
+    (r.lines || []).forEach(function(l){ if (l.key === key) q += Number(l.qty) || 0; });
+  });
+  return q;
+}
+function posRenderRefundLines(){
+  const order = lcfFindOrder(posRefundOrderId);
+  const box = document.getElementById('refundLines');
+  if (!order || !box) return;
+  box.innerHTML = order.items.map(function(i){
+    const done = posRefundedQty(order, i.key);
+    const left = Math.max(0, i.qty - done);
+    return '<div class="refund-line">'
+      + '<div><div class="strong">' + i.name + '</div><div class="meta" style="font-size:11px;color:var(--ink-50)">' + posMoney(lcfRefundUnit(i, order.ivaRate)) + ' c/u · devuelto ' + done + '/' + i.qty + '</div></div>'
+      + '<input type="number" min="0" max="' + left + '" value="0" data-refund-key="' + i.key + '" oninput="posRefundPreview()">'
+      + '<div class="amt" id="refund-amt-' + i.key + '">$0.00</div>'
+      + '</div>';
+  }).join('');
+  posRefundPreview();
+}
+function posRefundPreview(){
+  const order = lcfFindOrder(posRefundOrderId);
+  if (!order){
+    const el = document.getElementById('refundPreview');
+    if (el) el.textContent = posMoney(0);
+    return;
+  }
+  let total = 0;
+  order.items.forEach(function(i){
+    const input = document.querySelector('[data-refund-key="' + i.key + '"]');
+    const done = posRefundedQty(order, i.key);
+    const left = Math.max(0, i.qty - done);
+    let qty = input ? (parseInt(input.value, 10) || 0) : 0;
+    qty = Math.max(0, Math.min(left, qty));
+    if (input && Number(input.value) !== qty) input.value = qty;
+    const amt = lcfRound(lcfRefundUnit(i, order.ivaRate) * qty);
+    const amtEl = document.getElementById('refund-amt-' + i.key);
+    if (amtEl) amtEl.textContent = posMoney(amt);
+    total += amt;
+  });
+  const out = document.getElementById('refundPreview');
+  if (out) out.textContent = posMoney(total);
+}
+function posApplyRefund(){
+  const order = lcfFindOrder(posRefundOrderId);
+  if (!order){ closeModal('refundModal'); return; }
+  const method = document.getElementById('refundMethod').value;
+  const reason = (document.getElementById('refundReason').value || '').trim() || 'Devolución';
+  const restock = document.getElementById('refundRestock').checked;
+  const lines = [];
+  order.items.forEach(function(i){
+    const input = document.querySelector('[data-refund-key="' + i.key + '"]');
+    const done = posRefundedQty(order, i.key);
+    const left = Math.max(0, i.qty - done);
+    let qty = input ? (parseInt(input.value, 10) || 0) : 0;
+    qty = Math.max(0, Math.min(left, qty));
+    if (qty > 0){
+      lines.push({key:i.key, qty:qty, amount:lcfRound(lcfRefundUnit(i, order.ivaRate) * qty),
+        itemId:i.itemId, restock:restock});
+    }
+  });
+  if (!lines.length){ showToast('Indica al menos una cantidad a devolver'); return; }
+  const amount = lcfRound(lines.reduce(function(s, l){ return s + l.amount; }, 0));
+  order.refunds = order.refunds || [];
+  order.refunds.push({ id:'REF-' + Date.now(), at:lcfNow(), method:method, amount:amount, reason:reason, lines:lines, restock:restock });
+  const totalQty = order.items.reduce(function(s, i){ return s + i.qty; }, 0);
+  const refundedQty = order.items.reduce(function(s, i){ return s + posRefundedQty(order, i.key); }, 0);
+  order.status = refundedQty >= totalQty ? 'refunded' : 'partially_refunded';
+  if (restock){
+    lines.forEach(function(l){
+      if (!l.itemId) return;
+      const it = invItem(l.itemId);
+      if (it && it.stock < 999) it.stock += l.qty;
+    });
+    invPersist();
+  }
+  lcfPersistOrders();
+  invRender();
+  closeModal('refundModal');
+  showToast('Devolución de ' + posMoney(amount) + ' registrada (' + method + ')');
+  if (typeof finRender === 'function') finRender();
+  if (typeof dashRender === 'function') dashRender();
+  posRenderHistory();
+}
+
 function posCharge(){
   const t = posTotals();
   if (!posState.cart.length){ showToast('Agrega al menos un producto para cobrar'); return; }
-  posState.cart.forEach(function(l){
-    if (l.itemId){
-      const it = invItem(l.itemId);
-      if (it && it.stock < 999) it.stock = Math.max(0, it.stock - l.qty);
-    }
-  });
+  if (!lcfActiveShift()){ showToast('No hay turno abierto. Abre la caja en Finanzas.'); openModal('openShiftModal'); return; }
+  const pay = posPaymentsFromUI();
+  if (pay.error){ showToast(pay.error); return; }
+  const order = posBuildOrder('paid', pay.payments);
+  posStoreOrder(order);
+  if (!order.stockReserved){
+    posState.cart.forEach(function(l){
+      if (l.itemId){
+        const it = invItem(l.itemId);
+        if (it && it.stock < 999) it.stock = Math.max(0, it.stock - l.qty);
+      }
+    });
+  }
   invPersist();
   invRender();
-  showToast('Venta cobrada por ' + posMoney(t.total) + ' · inventario y caja actualizados (demo)');
+  showToast('Venta ' + order.id + ' cobrada por ' + posMoney(t.total));
   posState.cart = [];
   posState.method = 'efectivo';
   posState.chargeIva = true;
+  posState.orderDiscount = null;
+  posState.editingOrderId = null;
   document.querySelectorAll('#posMethods button').forEach(function(b){ b.classList.toggle('on', b.dataset.method === 'efectivo'); });
   posRender();
+  if (typeof finRender === 'function') finRender();
+  if (typeof dashRender === 'function') dashRender();
+}
+
+/* ===== Modificadores ===== */
+function posModifierGroupsFor(line){
+  return MODIFIERS.filter(function(g){ return (g.appliesTo || []).indexOf(line.category) !== -1; });
+}
+function posOpenModifiers(key){
+  const line = posFindLine(key);
+  if (!line || line.custom){ return; }
+  const groups = posModifierGroupsFor(line);
+  if (!groups.length){ showToast('Este artículo no tiene modificadores configurados'); return; }
+  posModifierKey = key;
+  posModifierDraft = { selected:{}, note:line.note || '' };
+  (line.modifiers || []).forEach(function(m){
+    if (!posModifierDraft.selected[m.groupId]) posModifierDraft.selected[m.groupId] = [];
+    posModifierDraft.selected[m.groupId].push(m.optionId);
+  });
+  document.getElementById('modifierItemName').textContent = line.name + ' · ' + posMoney(line.price) + ' c/u';
+  document.getElementById('modifierNote').value = line.note || '';
+  posRenderModifierGroups(groups);
+  openModal('modifierModal');
+}
+function posRenderModifierGroups(groups){
+  const box = document.getElementById('modifierGroups');
+  if (!box) return;
+  box.innerHTML = groups.map(function(g){
+    const selected = posModifierDraft.selected[g.id] || [];
+    return '<div class="mod-group">'
+      + '<div class="mod-group-head"><strong>' + g.name + '</strong><span class="muted">' + (g.type === 'multi' ? 'Varios' : 'Uno') + '</span></div>'
+      + '<div class="mod-opts">' + g.options.map(function(o){
+          const on = selected.indexOf(o.id) !== -1;
+          return '<button type="button" class="mod-opt ' + (on ? 'on' : '') + '" onclick="posToggleModifier(\'' + g.id + '\',\'' + o.id + '\',' + (g.type === 'multi') + ')">'
+            + o.name + (o.price ? '<span class="delta">+' + posMoney(o.price) + '</span>' : '') + '</button>';
+        }).join('') + '</div></div>';
+  }).join('');
+}
+function posToggleModifier(groupId, optionId, multi){
+  const g = MODIFIERS.find(function(x){ return x.id === groupId; });
+  if (!g) return;
+  let sel = posModifierDraft.selected[groupId] || [];
+  if (multi){
+    if (sel.indexOf(optionId) !== -1) sel = sel.filter(function(x){ return x !== optionId; });
+    else sel.push(optionId);
+  } else {
+    sel = sel[0] === optionId ? [] : [optionId];
+  }
+  posModifierDraft.selected[groupId] = sel;
+  const line = posFindLine(posModifierKey);
+  posRenderModifierGroups(posModifierGroupsFor(line || { category:'Extras' }));
+}
+function posApplyModifiers(){
+  const line = posFindLine(posModifierKey);
+  if (!line){ closeModal('modifierModal'); return; }
+  const mods = [];
+  Object.keys(posModifierDraft.selected).forEach(function(gid){
+    const g = MODIFIERS.find(function(x){ return x.id === gid; });
+    if (!g) return;
+    (posModifierDraft.selected[gid] || []).forEach(function(oid){
+      const o = g.options.find(function(x){ return x.id === oid; });
+      if (o) mods.push({ groupId:g.id, groupName:g.name, optionId:o.id, label:g.name + ': ' + o.name, priceDelta:Number(o.price) || 0 });
+    });
+  });
+  line.modifiers = mods;
+  line.note = (document.getElementById('modifierNote').value || '').trim();
+  closeModal('modifierModal');
+  posRender();
+  showToast('Modificadores aplicados a ' + line.name);
+}
+
+/* ===== Descuentos ===== */
+function posDiscountOrder(){
+  posDiscountTarget = 'order';
+  document.getElementById('discountTargetLabel').textContent = 'Descuento para todo el pedido';
+  const od = posState.orderDiscount;
+  document.getElementById('discountType').value = od ? od.type : 'pct';
+  document.getElementById('discountValue').value = od ? od.value : '';
+  document.getElementById('discountReason').value = od ? (od.reason || '') : '';
+  openModal('discountModal');
+}
+function posDiscountLine(key){
+  const line = posFindLine(key);
+  if (!line) return;
+  posDiscountTarget = key;
+  document.getElementById('discountTargetLabel').textContent = 'Descuento para ' + line.name;
+  const d = line.discount;
+  document.getElementById('discountType').value = d ? d.type : 'pct';
+  document.getElementById('discountValue').value = d ? d.value : '';
+  document.getElementById('discountReason').value = d ? (d.reason || '') : '';
+  openModal('discountModal');
+}
+function posQuickDiscount(type, value){
+  const typeEl = document.getElementById('discountType');
+  const valueEl = document.getElementById('discountValue');
+  if (type === 'free'){
+    typeEl.value = 'amt';
+    valueEl.value = '';
+    valueEl.focus();
+    return;
+  }
+  typeEl.value = type;
+  valueEl.value = value;
+  const reasonEl = document.getElementById('discountReason');
+  if (reasonEl) reasonEl.focus();
+}
+function posApplyDiscount(){
+  const type = document.getElementById('discountType').value;
+  const value = parseFloat(document.getElementById('discountValue').value) || 0;
+  const reason = (document.getElementById('discountReason').value || '').trim();
+  if (value <= 0){ showToast('Indica un valor de descuento mayor a 0'); return; }
+  if (type === 'pct' && value > 100){ showToast('El porcentaje no puede exceder 100%'); return; }
+  const discount = { type:type, value:value, reason:reason };
+  if (posDiscountTarget === 'order') posState.orderDiscount = discount;
+  else { const line = posFindLine(posDiscountTarget); if (line) line.discount = discount; }
+  closeModal('discountModal');
+  posRender();
+  showToast('Descuento aplicado');
+}
+function posClearDiscountTarget(){
+  if (posDiscountTarget === 'order') posState.orderDiscount = null;
+  else { const line = posFindLine(posDiscountTarget); if (line) line.discount = null; }
+  closeModal('discountModal');
+  posRender();
+  showToast('Descuento eliminado');
+}
+function posClearOrderDiscount(){ posState.orderDiscount = null; posRender(); }
+
+/* ===== Layout del POS ===== */
+function posEnsureLayout(){
+  const required = ['Todos'];
+  INVENTORY.forEach(function(i){
+    if (i.active && i.pos){ const c = i.posCat || i.category; if (required.indexOf(c) === -1) required.push(c); }
+  });
+  const cats = (POS_LAYOUT.categories || []).slice();
+  required.forEach(function(c){ if (cats.indexOf(c) === -1) cats.push(c); });
+  if (cats.indexOf('Todos') === -1) cats.unshift('Todos');
+  POS_LAYOUT.categories = cats;
+  POS_LAYOUT.hidden = POS_LAYOUT.hidden || [];
+  POS_LAYOUT.productOrder = POS_LAYOUT.productOrder || {};
+  if (POS_LAYOUT.hidden.indexOf(posState.cat) !== -1) posState.cat = 'Todos';
+  if (cats.indexOf(posState.cat) === -1) posState.cat = 'Todos';
+}
+function posRenderCats(){
+  posEnsureLayout();
+  const box = document.getElementById('posCats');
+  if (!box) return;
+  box.innerHTML = POS_LAYOUT.categories.filter(function(c){ return POS_LAYOUT.hidden.indexOf(c) === -1; })
+    .map(function(c){ return '<span class="chip ' + (posState.cat === c ? 'active' : '') + '" data-cat="' + c + '" onclick="posCategory(this)">' + c + '</span>'; }).join('');
+}
+let layoutEditCat = 'Ramos';
+function openLayoutEditor(){
+  posEnsureLayout();
+  if (!POS_LAYOUT.categories.includes(layoutEditCat) || layoutEditCat === 'Todos') layoutEditCat = POS_LAYOUT.categories[1] || 'Ramos';
+  layoutRenderCats();
+  const sel = document.getElementById('layoutProdCat');
+  if (sel){
+    sel.innerHTML = POS_LAYOUT.categories.filter(function(c){ return c !== 'Todos'; }).map(function(c){ return '<option>' + c + '</option>'; }).join('');
+    sel.value = layoutEditCat;
+  }
+  layoutRenderProds();
+  openModal('layoutModal');
+}
+function layoutRenderCats(){
+  const box = document.getElementById('layoutCats');
+  if (!box) return;
+  box.innerHTML = POS_LAYOUT.categories.map(function(c, idx){
+    const hidden = POS_LAYOUT.hidden.indexOf(c) !== -1;
+    return '<div class="layout-row">'
+      + '<div class="lname ' + (hidden ? 'off' : '') + '">' + c + '</div>'
+      + '<button class="mini-btn" onclick="layoutMoveCat(' + idx + ',-1)" title="Subir">↑</button>'
+      + '<button class="mini-btn" onclick="layoutMoveCat(' + idx + ',1)" title="Bajar">↓</button>'
+      + '<button class="mini-btn ' + (hidden ? '' : 'danger') + '" onclick="layoutToggleCat(\'' + c + '\')" title="' + (hidden ? 'Mostrar' : 'Ocultar') + '">' + (hidden ? '+' : '×') + '</button>'
+      + '</div>';
+  }).join('');
+}
+function layoutMoveCat(idx, dir){
+  const arr = POS_LAYOUT.categories;
+  const to = idx + dir;
+  if (to < 0 || to >= arr.length) return;
+  const tmp = arr[idx]; arr[idx] = arr[to]; arr[to] = tmp;
+  lcfPersistLayout();
+  layoutRenderCats();
+  posRenderCats();
+  posRenderProducts();
+}
+function layoutToggleCat(c){
+  const i = POS_LAYOUT.hidden.indexOf(c);
+  if (i === -1) POS_LAYOUT.hidden.push(c); else POS_LAYOUT.hidden.splice(i, 1);
+  if (POS_LAYOUT.hidden.indexOf(posState.cat) !== -1) posState.cat = 'Todos';
+  lcfPersistLayout();
+  layoutRenderCats();
+  posRenderCats();
+  posRenderProducts();
+}
+function layoutCatItems(cat){
+  const items = INVENTORY.filter(function(p){
+    if (!p.active || !p.pos) return false;
+    return (p.posCat || p.category) === cat;
+  });
+  const order = POS_LAYOUT.productOrder[cat] || [];
+  items.sort(function(a, b){
+    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+  });
+  return items;
+}
+function layoutSelectCat(cat){
+  layoutEditCat = cat;
+  const sel = document.getElementById('layoutProdCat');
+  if (sel) sel.value = cat;
+  layoutRenderProds();
+}
+function layoutRenderProds(){
+  const box = document.getElementById('layoutProds');
+  if (!box) return;
+  const items = layoutCatItems(layoutEditCat);
+  box.innerHTML = items.length ? items.map(function(p, idx){
+    return '<div class="layout-row"><div class="lname">' + p.name + '</div>'
+      + '<button class="mini-btn" onclick="layoutMoveProduct(' + idx + ',-1)" title="Subir">↑</button>'
+      + '<button class="mini-btn" onclick="layoutMoveProduct(' + idx + ',1)" title="Bajar">↓</button></div>';
+  }).join('') : '<p class="muted" style="font-size:12px">Sin productos en esta página.</p>';
+}
+function layoutMoveProduct(idx, dir){
+  const items = layoutCatItems(layoutEditCat);
+  const to = idx + dir;
+  if (to < 0 || to >= items.length) return;
+  const ids = items.map(function(i){ return i.id; });
+  const tmp = ids[idx]; ids[idx] = ids[to]; ids[to] = tmp;
+  POS_LAYOUT.productOrder[layoutEditCat] = ids;
+  lcfPersistLayout();
+  layoutRenderProds();
+  posRenderProducts();
+}
+function layoutReset(){
+  POS_LAYOUT.categories = ['Todos','Ramos','Arreglos','Plantas','Extras'];
+  POS_LAYOUT.hidden = [];
+  POS_LAYOUT.productOrder = {};
+  lcfPersistLayout();
+  layoutEditCat = 'Ramos';
+  openLayoutEditor();
+  posRenderCats();
+  posRenderProducts();
+  showToast('Orden de la pantalla restaurado');
+}
+
+/* ===== Caja y turnos ===== */
+function lcfShiftOrders(shiftId){
+  return ORDERS.filter(function(o){ return o.shiftId === shiftId && o.status !== 'open'; });
+}
+function lcfShiftPayments(shiftId, method){
+  let sum = 0;
+  lcfShiftOrders(shiftId).forEach(function(o){ (o.payments || []).forEach(function(p){ if (p.method === method) sum += Number(p.amount) || 0; }); });
+  return lcfRound(sum);
+}
+function lcfShiftRefunds(shiftId, method){
+  let sum = 0;
+  lcfShiftOrders(shiftId).forEach(function(o){ (o.refunds || []).forEach(function(r){ if (r.method === method) sum += Number(r.amount) || 0; }); });
+  return lcfRound(sum);
+}
+function lcfShiftMovements(shift, type){
+  return lcfRound((shift.movements || []).filter(function(m){ return m.type === type; })
+    .reduce(function(s, m){ return s + (Number(m.amount) || 0); }, 0));
+}
+function lcfShiftExpected(shift){
+  if (!shift) return 0;
+  return lcfRound((Number(shift.openingFloat) || 0) + lcfShiftPayments(shift.id, 'efectivo')
+    - lcfShiftRefunds(shift.id, 'efectivo') + lcfShiftMovements(shift, 'in') - lcfShiftMovements(shift, 'out'));
+}
+function lcfShiftTotalSales(shift){
+  return lcfRound(lcfShiftOrders(shift.id).reduce(function(s, o){ return s + (Number(o.totals.total) || 0); }, 0));
+}
+function lcfShiftTotalRefunds(shift){
+  return lcfRound(lcfShiftOrders(shift.id).reduce(function(s, o){
+    return s + (o.refunds || []).reduce(function(x, r){ return x + (Number(r.amount) || 0); }, 0);
+  }, 0));
+}
+function lcfSalesSummary(list){
+  let gross = 0, discounts = 0, iva = 0, refunds = 0, tickets = 0, cost = 0;
+  const byMethod = { efectivo:0, tarjeta:0, transferencia:0, gift:0, mixto:0 };
+  list.forEach(function(o){
+    gross += Number(o.totals.gross) || 0;
+    discounts += Number(o.totals.discounts) || 0;
+    iva += Number(o.totals.iva) || 0;
+    tickets++;
+    (o.payments || []).forEach(function(p){ byMethod[p.method] = (byMethod[p.method] || 0) + (Number(p.amount) || 0); });
+    (o.refunds || []).forEach(function(r){ refunds += Number(r.amount) || 0; });
+    (o.items || []).forEach(function(i){
+      const it = i.itemId ? invItem(i.itemId) : null;
+      if (it) cost += (Number(it.cost) || 0) * (Number(i.qty) || 0);
+    });
+  });
+  gross = lcfRound(gross); discounts = lcfRound(discounts); refunds = lcfRound(refunds);
+  const net = lcfRound(gross - discounts - refunds);
+  return { gross:gross, discounts:discounts, refunds:refunds, net:net, iva:lcfRound(iva), tickets:tickets,
+    avg: tickets ? lcfRound(net / tickets) : 0, cost:lcfRound(cost),
+    margin: gross > 0 ? Math.round(((gross - cost) / gross) * 1000) / 10 : 0, byMethod:byMethod };
+}
+function lcfOrdersForDay(dayKey){
+  return ORDERS.filter(function(o){ return o.status !== 'open' && lcfDayKey(o.createdAt) === dayKey; });
+}
+function finDate(iso){
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('es-MX', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+function finTab(name){
+  document.querySelectorAll('#finTabs .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.fintab === name); });
+  const ids = { caja:'finCaja', resumen:'finResumen', devoluciones:'finDevoluciones', turnos:'finTurnos' };
+  Object.keys(ids).forEach(function(k){ const el = document.getElementById(ids[k]); if (el) el.hidden = k !== name; });
+}
+function finRender(){
+  const shift = lcfActiveShift();
+  const sub = document.getElementById('finSub');
+  if (sub) sub.textContent = 'Back Office · ' + (shift ? 'Caja ' + shift.id + ' abierta' : 'Caja cerrada · abre con la cantidad inicial');
+  const btnClose = document.getElementById('finCloseBtn');
+  if (btnClose){ btnClose.textContent = shift ? 'Cerrar turno' : 'Abrir caja'; btnClose.onclick = shift ? openCloseShift : function(){ openModal('openShiftModal'); }; }
+  const btnCash = document.getElementById('finCashBtn');
+  if (btnCash){ btnCash.disabled = !shift; btnCash.style.opacity = shift ? '1' : '.5'; }
+  const btnCount = document.getElementById('finCountBtn');
+  if (btnCount){ btnCount.disabled = !shift; btnCount.style.opacity = shift ? '1' : '.5'; }
+  finRenderCaja(shift);
+  finRenderResumen();
+  finRenderDevoluciones();
+  finRenderTurnos();
+}
+function finRenderCaja(shift){
+  const box = document.getElementById('finCaja');
+  if (!box) return;
+  if (!shift){
+    box.innerHTML = '<div class="card empty"><strong>Caja cerrada</strong>Abre la caja registrando la cantidad inicial para empezar a cobrar.<br><button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="openModal(\'openShiftModal\')">Abrir caja</button></div>';
+    return;
+  }
+  const cashSales = lcfShiftPayments(shift.id, 'efectivo');
+  const cardSales = lcfShiftPayments(shift.id, 'tarjeta');
+  const transferSales = lcfShiftPayments(shift.id, 'transferencia');
+  const giftSales = lcfShiftPayments(shift.id, 'gift');
+  const cashRefunds = lcfShiftRefunds(shift.id, 'efectivo');
+  const refundsTotal = lcfShiftTotalRefunds(shift);
+  const cashIn = lcfShiftMovements(shift, 'in');
+  const cashOut = lcfShiftMovements(shift, 'out');
+  const expected = lcfShiftExpected(shift);
+  const movements = (shift.movements || []).slice().sort(function(a, b){ return new Date(b.at) - new Date(a.at); });
+  const counts = (shift.cashCounts || []).slice().sort(function(a, b){ return new Date(b.at) - new Date(a.at); });
+  box.innerHTML = ''
+    + '<div class="fin-kpis">'
+    + '<div class="fin-kpi"><div class="label">Turno</div><div class="value" style="font-size:19px">' + shift.id + ' · abierto</div></div>'
+    + '<div class="fin-kpi"><div class="label">Fondo inicial</div><div class="value">' + posMoney(shift.openingFloat) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Ventas efectivo</div><div class="value">' + posMoney(cashSales) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Reembolsos efectivo</div><div class="value neg">-' + posMoney(cashRefunds) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Efectivo esperado</div><div class="value">' + posMoney(expected) + '</div></div>'
+    + '</div>'
+    + '<div class="grid grid-2" style="align-items:start">'
+    + '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>Movimientos de efectivo</h3><button class="btn btn-secondary btn-sm" onclick="openCashMovement()">+ Movimiento</button></div>'
+    + (movements.length ? movements.map(function(m){
+        const sign = m.type === 'in' ? '+' : '-';
+        return '<div class="fin-list-row"><div><strong>' + (m.type === 'in' ? 'Entrada' : 'Salida') + '</strong><span class="sub">' + (m.reason || 'Sin motivo') + ' · ' + finDate(m.at) + '</span></div>'
+          + '<span class="fin-amount ' + (m.type === 'in' ? 'pos' : 'neg') + '">' + sign + posMoney(m.amount) + '</span></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">Sin movimientos registrados.</p>')
+    + '<div class="summary-row" style="margin-top:10px"><span>Entradas</span><span class="mono">+' + posMoney(cashIn) + '</span></div>'
+    + '<div class="summary-row"><span>Salidas</span><span class="mono">-' + posMoney(cashOut) + '</span></div>'
+    + '</div>'
+    + '<div class="card"><h3>Resumen del turno</h3><p class="muted" style="margin-bottom:8px">Ventas y reembolsos por método</p>'
+    + '<div class="summary-row"><span>Efectivo</span><span class="mono">' + posMoney(cashSales) + '</span></div>'
+    + '<div class="summary-row"><span>Tarjeta</span><span class="mono">' + posMoney(cardSales) + '</span></div>'
+    + '<div class="summary-row"><span>Transferencia</span><span class="mono">' + posMoney(transferSales) + '</span></div>'
+    + '<div class="summary-row"><span>Gift card</span><span class="mono">' + posMoney(giftSales) + '</span></div>'
+    + '<div class="summary-row"><span>Reembolsos totales</span><span class="mono">-' + posMoney(refundsTotal) + '</span></div>'
+    + '<div class="summary-row total"><span>Ventas netas del turno</span><span class="mono">' + posMoney(lcfRound(lcfShiftTotalSales(shift) - refundsTotal)) + '</span></div>'
+    + '<button class="btn btn-primary btn-sm btn-block" style="margin-top:12px" onclick="openCloseShift()">Cerrar turno y arquear</button>'
+    + '</div></div>'
+    + '<div class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h3>Conteos de caja</h3><button class="btn btn-secondary btn-sm" onclick="openCashCount()">+ Conteo</button></div>'
+    + (counts.length ? counts.map(function(c){
+        const diff = Number(c.difference) || 0;
+        return '<div class="fin-list-row"><div><strong>' + posMoney(c.counted) + ' contado</strong>'
+          + '<span class="sub">Esperado ' + posMoney(c.expected) + ' · ' + finDate(c.at) + (c.note ? ' · ' + c.note : '') + '</span></div>'
+          + '<span class="fin-amount ' + (Math.abs(diff) < 0.01 ? '' : (diff < 0 ? 'neg' : 'pos')) + '">' + (diff > 0 ? '+' : '') + posMoney(diff) + '</span></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">Aún no hay conteos parciales. Usa “Conteo de caja” para arquear sin cerrar el turno.</p>')
+    + '</div>';
+}
+function finRenderResumen(){
+  const box = document.getElementById('finResumen');
+  if (!box) return;
+  const s = lcfSalesSummary(lcfOrdersForDay(lcfTodayKey()));
+  const orders = lcfOrdersForDay(lcfTodayKey()).sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+  box.innerHTML = ''
+    + '<div class="fin-kpis">'
+    + '<div class="fin-kpi"><div class="label">Ventas brutas</div><div class="value">' + posMoney(s.gross) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Descuentos</div><div class="value neg">-' + posMoney(s.discounts) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Devoluciones</div><div class="value neg">-' + posMoney(s.refunds) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Ventas netas</div><div class="value pos">' + posMoney(s.net) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">IVA</div><div class="value">' + posMoney(s.iva) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Tickets</div><div class="value">' + s.tickets + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Ticket promedio</div><div class="value">' + posMoney(s.avg) + '</div></div>'
+    + '<div class="fin-kpi"><div class="label">Margen bruto</div><div class="value">' + s.margin + '%</div></div>'
+    + '</div>'
+    + '<div class="grid grid-2" style="align-items:start">'
+    + '<div class="card"><h3>Métodos de pago</h3>'
+    + ['efectivo','tarjeta','transferencia','gift','mixto'].map(function(m){
+        return '<div class="fin-list-row"><span>' + m.charAt(0).toUpperCase() + m.slice(1) + '</span><span class="fin-amount">' + posMoney(s.byMethod[m] || 0) + '</span></div>';
+      }).join('')
+    + '</div>'
+    + '<div class="card"><h3>Últimos tickets</h3>'
+    + (orders.length ? orders.slice(0, 8).map(function(o){
+        return '<div class="fin-list-row"><div><strong>' + o.id + '</strong><span class="sub">' + o.customer + ' · ' + finDate(o.createdAt) + '</span></div><span class="fin-amount">' + posMoney(o.totals.total) + '</span></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">Sin ventas registradas hoy.</p>')
+    + '</div></div>';
+}
+function finRenderDevoluciones(){
+  const box = document.getElementById('finDevoluciones');
+  if (!box) return;
+  const rows = [];
+  ORDERS.slice().sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); }).forEach(function(o){
+    (o.refunds || []).forEach(function(r){ rows.push({ order:o, refund:r }); });
+  });
+  box.innerHTML = '<div class="card"><h3>Devoluciones registradas</h3><p class="muted" style="margin-bottom:8px">Reembolsos totales y parciales</p>'
+    + (rows.length ? rows.map(function(x){
+        return '<div class="fin-list-row"><div><strong>' + x.order.id + '</strong> · ' + x.order.customer
+          + '<span class="sub">' + x.refund.reason + ' · ' + x.refund.method + ' · ' + finDate(x.refund.at) + (x.refund.restock ? ' · stock reingresado' : '') + '</span></div>'
+          + '<span class="fin-amount neg">-' + posMoney(x.refund.amount) + '</span></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">Aún no hay devoluciones.</p>')
+    + '</div>';
+}
+function finRenderTurnos(){
+  const box = document.getElementById('finTurnos');
+  if (!box) return;
+  const list = SHIFTS.slice().sort(function(a, b){ return new Date(b.openedAt) - new Date(a.openedAt); });
+  box.innerHTML = '<div class="card"><h3>Historial de turnos</h3><p class="muted" style="margin-bottom:8px">Informes de cierre guardados para auditoría</p>'
+    + (list.length ? list.map(function(sh){
+        const closed = sh.status === 'closed';
+        const exp = closed ? sh.expected : lcfShiftExpected(sh);
+        const diff = closed ? sh.difference : null;
+        const badge = !closed ? '<span class="badge b-sage">Abierto</span>'
+          : (Math.abs(diff) < 0.01 ? '<span class="badge b-green">Cuadra</span>' : '<span class="badge b-red">Diferencia ' + posMoney(diff) + '</span>');
+        return '<div class="fin-list-row"><div><strong>' + sh.id + '</strong> · ' + finDate(sh.openedAt) + (closed ? ' → ' + finDate(sh.closedAt) : '')
+          + '<span class="sub">Fondo ' + posMoney(sh.openingFloat) + ' · Esperado ' + posMoney(exp) + (closed ? ' · Contado ' + posMoney(sh.counted) : '') + '</span></div>'
+          + '<div style="text-align:right">' + badge + '<div class="sub">Ventas ' + posMoney(lcfShiftTotalSales(sh)) + '</div></div></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">Sin turnos registrados.</p>')
+    + '</div>';
+}
+function finExport(){ showToast('Reporte de caja exportado (demo)'); }
+function openCashMovement(){
+  if (!lcfActiveShift()){ showToast('Abre un turno primero'); openModal('openShiftModal'); return; }
+  document.getElementById('cashMoveType').value = 'in';
+  document.getElementById('cashMoveAmount').value = '';
+  document.getElementById('cashMoveReason').value = '';
+  openModal('cashMovementModal');
+}
+function addCashMovement(){
+  const shift = lcfActiveShift();
+  if (!shift){ showToast('No hay turno abierto'); return; }
+  const type = document.getElementById('cashMoveType').value;
+  const amount = parseFloat(document.getElementById('cashMoveAmount').value) || 0;
+  const reason = (document.getElementById('cashMoveReason').value || '').trim();
+  if (amount <= 0){ showToast('Indica un monto mayor a 0'); return; }
+  shift.movements = shift.movements || [];
+  shift.movements.push({ id:'mv-' + Date.now(), type:type, amount:lcfRound(amount), reason:reason || (type === 'in' ? 'Entrada de efectivo' : 'Salida de efectivo'), at:lcfNow() });
+  lcfPersistShifts();
+  closeModal('cashMovementModal');
+  finRender();
+  showToast((type === 'in' ? 'Entrada' : 'Salida') + ' de ' + posMoney(amount) + ' registrada');
+}
+function finNextShiftId(){
+  let max = 117;
+  SHIFTS.forEach(function(s){ const n = parseInt(String(s.id).replace(/\D/g, ''), 10); if (n > max) max = n; });
+  return 'T-' + (max + 1);
+}
+function openShift(){
+  const float = parseFloat(document.getElementById('openShiftFloat').value) || 0;
+  if (float < 0){ showToast('El fondo no puede ser negativo'); return; }
+  if (lcfActiveShift()){ showToast('Ya hay un turno abierto'); closeModal('openShiftModal'); return; }
+  const cashier = ((document.getElementById('openShiftCashier') || {}).value || '').trim() || ROLE_LABEL[currentRole] || 'Cajero';
+  const note = ((document.getElementById('openShiftNote') || {}).value || '').trim();
+  SHIFTS.push({ id:finNextShiftId(), status:'open', openedAt:lcfNow(), closedAt:null, openingFloat:lcfRound(float),
+    cashier:cashier, openingNote:note, movements:[], cashCounts:[], counted:null, expected:null, difference:null, report:null });
+  lcfPersistShifts();
+  closeModal('openShiftModal');
+  finRender();
+  posRender();
+  dashRender();
+  showToast('Caja abierta con ' + posMoney(float) + ' · turno ' + lcfActiveShift().id);
+}
+function openCloseShift(){
+  const shift = lcfActiveShift();
+  if (!shift){ showToast('No hay turno abierto'); return; }
+  const expected = lcfShiftExpected(shift);
+  document.getElementById('closeShiftLabel').textContent = 'Turno ' + shift.id + ' · ' + shift.cashier + ' · abierto ' + finDate(shift.openedAt);
+  document.getElementById('closeExpected').textContent = posMoney(expected);
+  const counts = (shift.cashCounts || []).slice().sort(function(a, b){ return new Date(b.at) - new Date(a.at); });
+  const last = counts[0];
+  const input = document.getElementById('closeCounted');
+  input.value = (last ? Number(last.counted) : expected).toFixed(2);
+  const note = document.getElementById('closeNote');
+  if (note) note.value = '';
+  closeShiftDiff();
+  openModal('closeShiftModal');
+}
+function openCashCount(){
+  const shift = lcfActiveShift();
+  if (!shift){ showToast('Abre un turno primero'); openModal('openShiftModal'); return; }
+  const expected = lcfShiftExpected(shift);
+  const label = document.getElementById('countShiftLabel');
+  if (label) label.textContent = 'Turno ' + shift.id + ' · ' + shift.cashier + ' · abierto ' + finDate(shift.openedAt);
+  const expEl = document.getElementById('countExpected');
+  if (expEl) expEl.textContent = posMoney(expected);
+  const counts = (shift.cashCounts || []).slice().sort(function(a, b){ return new Date(b.at) - new Date(a.at); });
+  const last = counts[0];
+  const input = document.getElementById('countCounted');
+  if (input) input.value = (last ? Number(last.counted) : expected).toFixed(2);
+  const note = document.getElementById('countNote');
+  if (note) note.value = '';
+  cashCountDiff();
+  openModal('cashCountModal');
+}
+function cashCountDiff(){
+  const shift = lcfActiveShift();
+  const expected = shift ? lcfShiftExpected(shift) : 0;
+  const counted = parseFloat(document.getElementById('countCounted').value) || 0;
+  const diff = lcfRound(counted - expected);
+  const el = document.getElementById('countDiff');
+  if (el){
+    el.textContent = posMoney(diff);
+    el.className = 'mono ' + (Math.abs(diff) < 0.01 ? '' : (diff < 0 ? 'diff-neg' : 'diff-pos'));
+  }
+}
+function saveCashCount(){
+  const shift = lcfActiveShift();
+  if (!shift){ showToast('No hay turno abierto'); return; }
+  const counted = parseFloat(document.getElementById('countCounted').value);
+  if (isNaN(counted) || counted < 0){ showToast('Captura el efectivo contado'); return; }
+  const expected = lcfShiftExpected(shift);
+  const difference = lcfRound(counted - expected);
+  const note = ((document.getElementById('countNote') || {}).value || '').trim();
+  shift.cashCounts = shift.cashCounts || [];
+  shift.cashCounts.push({ id:'cnt-' + Date.now(), at:lcfNow(), counted:lcfRound(counted), expected:expected, difference:difference, note:note });
+  lcfPersistShifts();
+  closeModal('cashCountModal');
+  finRender();
+  showToast('Conteo guardado · diferencia ' + posMoney(difference));
+}
+function closeShiftDiff(){
+  const shift = lcfActiveShift();
+  const expected = shift ? lcfShiftExpected(shift) : 0;
+  const counted = parseFloat(document.getElementById('closeCounted').value) || 0;
+  const diff = lcfRound(counted - expected);
+  const el = document.getElementById('closeDiff');
+  if (el){
+    el.textContent = posMoney(diff);
+    el.className = 'mono ' + (Math.abs(diff) < 0.01 ? '' : (diff < 0 ? 'diff-neg' : 'diff-pos'));
+  }
+}
+function closeShift(){
+  const shift = lcfActiveShift();
+  if (!shift){ showToast('No hay turno abierto'); return; }
+  const counted = parseFloat(document.getElementById('closeCounted').value);
+  if (isNaN(counted) || counted < 0){ showToast('Captura el efectivo contado'); return; }
+  const expected = lcfShiftExpected(shift);
+  const difference = lcfRound(counted - expected);
+  const note = ((document.getElementById('closeNote') || {}).value || '').trim();
+  const orders = lcfShiftOrders(shift.id);
+  shift.cashCounts = shift.cashCounts || [];
+  shift.cashCounts.push({ id:'cnt-close-' + Date.now(), at:lcfNow(), counted:lcfRound(counted), expected:expected, difference:difference, note:note || 'Cierre de turno', final:true });
+  shift.report = {
+    totalSales:lcfShiftTotalSales(shift),
+    cashSales:lcfShiftPayments(shift.id, 'efectivo'),
+    cardSales:lcfShiftPayments(shift.id, 'tarjeta'),
+    transferSales:lcfShiftPayments(shift.id, 'transferencia'),
+    giftSales:lcfShiftPayments(shift.id, 'gift'),
+    refunds:lcfShiftTotalRefunds(shift),
+    cashRefunds:lcfShiftRefunds(shift.id, 'efectivo'),
+    cashIn:lcfShiftMovements(shift, 'in'),
+    cashOut:lcfShiftMovements(shift, 'out'),
+    tickets:orders.length,
+    expected:expected,
+    counted:lcfRound(counted),
+    difference:difference,
+    note:note,
+    movements:(shift.movements || []).slice(),
+    cashCounts:shift.cashCounts.slice()
+  };
+  shift.status = 'closed';
+  shift.closedAt = lcfNow();
+  shift.counted = lcfRound(counted);
+  shift.expected = expected;
+  shift.difference = difference;
+  shift.closeNote = note;
+  lcfPersistShifts();
+  closeModal('closeShiftModal');
+  finRender();
+  posRender();
+  dashRender();
+  showToast('Turno ' + shift.id + ' cerrado · diferencia ' + posMoney(difference));
+}
+
+/* ===== Dashboard ===== */
+function lcfModifierRanking(list){
+  const map = {};
+  list.forEach(function(o){
+    (o.items || []).forEach(function(i){
+      (i.modifiers || []).forEach(function(m){
+        map[m.label] = (map[m.label] || 0) + (Number(i.qty) || 0);
+      });
+    });
+  });
+  return Object.keys(map).map(function(k){ return { label:k, count:map[k] }; }).sort(function(a, b){ return b.count - a.count; }).slice(0, 6);
+}
+function dashRender(){
+  const today = lcfOrdersForDay(lcfTodayKey());
+  const s = lcfSalesSummary(today);
+  const yesterday = lcfSalesSummary(lcfOrdersForDay(lcfDayKey(lcfDaysAgo(1))));
+  const sold = document.getElementById('dashSold');
+  if (sold) sold.textContent = posMoney(s.net);
+  const delta = document.getElementById('dashDelta');
+  if (delta){
+    let text = '—';
+    if (yesterday.net > 0){
+      const pct = Math.round(((s.net - yesterday.net) / yesterday.net) * 1000) / 10;
+      const cls = pct >= 0 ? 'delta-up' : 'delta-down';
+      text = '<span class="' + cls + '">' + (pct >= 0 ? '+' : '') + pct + '%</span> vs. ayer';
+    } else if (s.net > 0){
+      text = 'Sin ventas de referencia ayer';
+    }
+    delta.innerHTML = text + ' · ' + s.tickets + ' pedidos cobrados';
+  }
+  const ticket = document.getElementById('dashTicket');
+  if (ticket) ticket.textContent = posMoney(s.avg);
+  const margin = document.getElementById('dashMargin');
+  if (margin) margin.textContent = s.margin + '%';
+  const prod = document.getElementById('dashProduction');
+  if (prod) prod.textContent = ORDERS.filter(function(o){ return o.status === 'open'; }).length;
+
+  const summary = document.getElementById('dashSalesSummary');
+  if (summary){
+    summary.innerHTML = ''
+      + '<div class="summary-row"><span>Ventas brutas</span><span class="mono">' + posMoney(s.gross) + '</span></div>'
+      + '<div class="summary-row"><span>Descuentos</span><span class="mono">-' + posMoney(s.discounts) + '</span></div>'
+      + '<div class="summary-row"><span>Devoluciones</span><span class="mono">-' + posMoney(s.refunds) + '</span></div>'
+      + '<div class="summary-row total"><span>Ventas netas</span><span class="mono">' + posMoney(s.net) + '</span></div>'
+      + '<div class="summary-row"><span>IVA</span><span class="mono">' + posMoney(s.iva) + '</span></div>'
+      + '<div class="summary-row"><span>Tickets</span><span class="mono">' + s.tickets + '</span></div>';
+  }
+
+  const mods = document.getElementById('dashModifiers');
+  if (mods){
+    const ranking = lcfModifierRanking(today);
+    const max = ranking.length ? ranking[0].count : 1;
+    mods.innerHTML = ranking.length ? '<div class="pulse">' + ranking.map(function(r){
+      return '<div class="pulse-row"><div class="pulse-top"><span>' + r.label + '</span><strong>' + r.count + '</strong></div>'
+        + '<div class="pulse-bar"><span style="width:' + Math.round((r.count / max) * 100) + '%;background:var(--sage)"></span></div></div>';
+    }).join('') + '</div>' : '<p class="muted" style="font-size:13px">Los modificadores aparecerán cuando se registren ventas con opciones (tamaño, color, instrucciones).</p>';
+  }
+
+  const body = document.getElementById('dashOrdersBody');
+  if (body){
+    const list = today.slice().sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); }).slice(0, 5);
+    body.innerHTML = list.length ? list.map(function(o){
+      const label = o.status === 'paid' ? 'Pagado' : (o.status === 'refunded' ? 'Devuelto' : 'Devolución parcial');
+      const dot = o.status === 'paid' ? 'dot-sage' : (o.status === 'refunded' ? 'dot-red' : 'dot-amber');
+      return '<tr><td class="strong mono">' + o.id + '</td><td>' + o.customer + '</td>'
+        + '<td class="mono">' + new Date(o.createdAt).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</td>'
+        + '<td class="right mono">' + posMoney(o.totals.total) + '</td>'
+        + '<td><span class="status"><span class="dot ' + dot + '"></span>' + label + '</span></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="muted">Sin pedidos cobrados hoy.</td></tr>';
+    const foot = document.getElementById('dashOrdersFoot');
+    if (foot){
+      const paid = today.filter(function(o){ return o.status === 'paid'; }).length;
+      const refunded = today.filter(function(o){ return o.status !== 'paid'; }).length;
+      foot.innerHTML = '<span class="status"><span class="dot dot-sage"></span>' + paid + ' pagados</span>'
+        + '<span class="status"><span class="dot dot-amber"></span>' + refunded + ' con devolución</span>'
+        + '<span class="muted" style="font-size:12px;margin-left:auto">Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) + '</span>';
+    }
+  }
 }
 
 document.addEventListener('DOMContentLoaded', function(){
   posState.cart = posSeedCart();
+  posRenderCats();
   posRenderProducts();
   posRender();
+  finRender();
+  dashRender();
 });
 </script>
 </body>
