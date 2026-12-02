@@ -499,7 +499,10 @@ td .strong{font-weight:500}
 .mod-opt:hover{border-color:var(--sage)}
 .mod-opt.on{background:var(--sage-10);border-color:var(--sage);color:var(--sage);font-weight:500}
 .mod-opt .delta{font-size:11px;opacity:.8;margin-left:4px}
-.cart-line{grid-template-columns:1fr auto auto auto}
+.cart-line{grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px}
+.cart-line>div:first-child{min-width:0}
+.cart-line .cl-name{overflow-wrap:anywhere}
+.pos-lines{overflow-x:hidden}
 .cart-tools{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .cart-mod{font-size:10px;color:var(--sage);background:var(--sage-10);border:none;border-radius:6px;padding:3px 7px;cursor:pointer;font-family:inherit}
 .cart-mod:hover{background:var(--sage-12)}
@@ -541,6 +544,16 @@ td .strong{font-weight:500}
 .refund-line:first-child{border-top:none}
 .refund-line input{text-align:right;padding:6px 8px}
 .refund-line .amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--forest);font-weight:600}
+.pos-subbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pos-cashbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px;margin-bottom:18px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.pos-cashbar.closed{border-color:rgba(184,74,68,.28);background:rgba(184,74,68,.04)}
+.pos-cashbar .cb-status{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;min-width:170px}
+.pos-cashbar .cb-status .dot-lg{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.pos-cashbar .cb-status .meta{display:block;font-size:11px;font-weight:400;color:var(--ink-50);margin-top:1px}
+.pos-cashbar .cb-amounts{font-size:12px;color:var(--ink-60);display:flex;gap:18px;flex-wrap:wrap}
+.pos-cashbar .cb-amounts strong{color:var(--forest);font-variant-numeric:tabular-nums}
+.pos-cashbar .cb-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pos-cashbar .cb-actions .btn{white-space:nowrap}
 #toasts{z-index:300}
 </style>
 </head>
@@ -779,15 +792,17 @@ td .strong{font-weight:500}
             <h1>Punto de venta</h1>
             <p class="sub" id="posShiftLine">Caja cerrada · abre la caja para cobrar</p>
           </div>
-          <div class="actions">
-            <span class="badge b-green" id="posShiftBadge">Caja abierta</span>
-            <button class="btn btn-secondary btn-sm" onclick="posOpenOrders()">Pedidos abiertos <span id="posOpenCount">0</span></button>
-            <button class="btn btn-secondary btn-sm" onclick="posOpenHistory()">Historial</button>
-            <button class="btn btn-secondary btn-sm" onclick="openLayoutEditor()">Editar pantalla</button>
-            <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Catálogo</button>
-            <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo</button>
-          </div>
         </div>
+
+        <div class="pos-subbar">
+          <button class="btn btn-secondary btn-sm" onclick="posOpenOrders()">Pedidos abiertos <span id="posOpenCount">0</span></button>
+          <button class="btn btn-secondary btn-sm" onclick="posOpenHistory()">Historial</button>
+          <button class="btn btn-secondary btn-sm" onclick="openLayoutEditor()">Editar pantalla</button>
+          <button class="btn btn-secondary btn-sm" onclick="showScreen(4);inventoryTab('articulos')">Catálogo</button>
+          <button class="btn btn-secondary btn-sm" data-goto="3">Arreglo</button>
+        </div>
+
+        <div id="posCashBar" class="pos-cashbar"></div>
 
         <div class="pos-wrap">
           <div class="card pos-catalog">
@@ -1737,6 +1752,22 @@ td .strong{font-weight:500}
   </div>
 </div>
 
+<div class="modal" id="shiftGateModal">
+  <div class="modal-card" style="max-width:470px">
+    <div class="modal-head"><h3>Caja cerrada</h3></div>
+    <p class="muted" style="margin-bottom:14px">Para vender necesitas abrir la caja. Registra la cantidad inicial para comenzar.</p>
+    <div class="field"><label>Cantidad inicial / fondo de caja</label><input id="gateFloat" type="number" min="0" step="0.01" value="500"></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Cajero</label><input id="gateCashier" value="María Fernanda López"></div>
+      <div class="field"><label>Nota</label><input id="gateNote" placeholder="Opcional"></div>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between">
+      <button class="btn btn-ghost" onclick="closeShiftGate(); showScreen(1)">Volver al dashboard</button>
+      <button class="btn btn-primary" onclick="openShiftFromGate()">Abrir caja y comenzar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="openShiftModal">
   <div class="modal-card">
     <div class="modal-head"><h3>Abrir turno</h3><button class="icon-btn" style="box-shadow:none" data-close="openShiftModal"><svg class="icon"><use href="#i-x"/></svg></button></div>
@@ -1826,6 +1857,9 @@ function showScreen(n){
   const title = document.getElementById('screenTitle');
   if (title) title.textContent = SCREEN_TITLES[n] || '';
   window.scrollTo({top:0, behavior:'smooth'});
+  if (n === 2 && typeof lcfActiveShift === 'function' && !lcfActiveShift()){
+    setTimeout(function(){ if (currentScreen === 2 && !lcfActiveShift()) openShiftGate(); }, 40);
+  }
 }
 
 function setRole(role, silent){
@@ -1950,7 +1984,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Modales: cierre por backdrop y botones */
   document.querySelectorAll('.modal').forEach(m => {
-    m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    m.addEventListener('click', e => { if (e.target === m && m.id !== 'shiftGateModal') closeModal(m.id); });
   });
   document.querySelectorAll('[data-close]').forEach(b => {
     b.addEventListener('click', () => closeModal(b.dataset.close));
@@ -2769,12 +2803,6 @@ function posRender(){
   const btn = document.getElementById('posCobrar');
   btn.textContent = 'Cobrar ' + posMoney(t.total);
   btn.disabled = posState.cart.length === 0 || !lcfActiveShift();
-  const shiftBadge = document.getElementById('posShiftBadge');
-  if (shiftBadge){
-    const sh = lcfActiveShift();
-    shiftBadge.textContent = sh ? 'Caja abierta · ' + sh.id : 'Caja cerrada';
-    shiftBadge.className = 'badge ' + (sh ? 'b-green' : 'b-red');
-  }
   const shiftLine = document.getElementById('posShiftLine');
   if (shiftLine){
     const sh = lcfActiveShift();
@@ -2782,7 +2810,32 @@ function posRender(){
   }
   const openEl = document.getElementById('posOpenCount');
   if (openEl) openEl.textContent = ORDERS.filter(function(o){ return o.status === 'open'; }).length;
+  posRenderCashBar();
   posRenderPay();
+}
+
+function posRenderCashBar(){
+  const bar = document.getElementById('posCashBar');
+  if (!bar) return;
+  const sh = lcfActiveShift();
+  if (!sh){
+    bar.className = 'pos-cashbar closed';
+    bar.innerHTML = '<div class="cb-status"><span class="dot-lg" style="background:var(--red)"></span>'
+      + '<span><strong>Caja cerrada</strong><span class="meta">Abre la caja para poder vender</span></span></div>'
+      + '<div class="cb-actions"><button class="btn btn-primary btn-sm" onclick="openShiftGate()">Abrir caja</button></div>';
+    return;
+  }
+  const expected = lcfShiftExpected(sh);
+  bar.className = 'pos-cashbar';
+  bar.innerHTML = '<div class="cb-status"><span class="dot-lg" style="background:var(--green)"></span>'
+    + '<span><strong>Caja abierta · ' + sh.id + '</strong><span class="meta">Cajero: ' + sh.cashier + '</span></span></div>'
+    + '<div class="cb-amounts"><span>Fondo <strong>' + posMoney(sh.openingFloat) + '</strong></span>'
+    + '<span>Efectivo esperado <strong>' + posMoney(expected) + '</strong></span></div>'
+    + '<div class="cb-actions">'
+    + '<button class="btn btn-secondary btn-sm" onclick="openCashCount()">Conteo</button>'
+    + '<button class="btn btn-secondary btn-sm" onclick="openCashMovement()">Movimiento</button>'
+    + '<button class="btn btn-ghost btn-sm" onclick="openCloseShift()">Cerrar turno</button>'
+    + '</div>';
 }
 
 function posToggleIva(){
@@ -3128,7 +3181,7 @@ function posApplyRefund(){
 function posCharge(){
   const t = posTotals();
   if (!posState.cart.length){ showToast('Agrega al menos un producto para cobrar'); return; }
-  if (!lcfActiveShift()){ showToast('No hay turno abierto. Abre la caja en Finanzas.'); openModal('openShiftModal'); return; }
+  if (!lcfActiveShift()){ showToast('Abre la caja para poder cobrar'); openShiftGate(); return; }
   const pay = posPaymentsFromUI();
   if (pay.error){ showToast(pay.error); return; }
   const order = posBuildOrder('paid', pay.payments);
@@ -3617,20 +3670,51 @@ function finNextShiftId(){
   SHIFTS.forEach(function(s){ const n = parseInt(String(s.id).replace(/\D/g, ''), 10); if (n > max) max = n; });
   return 'T-' + (max + 1);
 }
-function openShift(){
-  const float = parseFloat(document.getElementById('openShiftFloat').value) || 0;
-  if (float < 0){ showToast('El fondo no puede ser negativo'); return; }
-  if (lcfActiveShift()){ showToast('Ya hay un turno abierto'); closeModal('openShiftModal'); return; }
-  const cashier = ((document.getElementById('openShiftCashier') || {}).value || '').trim() || ROLE_LABEL[currentRole] || 'Cajero';
-  const note = ((document.getElementById('openShiftNote') || {}).value || '').trim();
-  SHIFTS.push({ id:finNextShiftId(), status:'open', openedAt:lcfNow(), closedAt:null, openingFloat:lcfRound(float),
-    cashier:cashier, openingNote:note, movements:[], cashCounts:[], counted:null, expected:null, difference:null, report:null });
+function createShift(float, cashier, note){
+  if (lcfActiveShift()){ showToast('Ya hay un turno abierto'); return null; }
+  const shift = { id:finNextShiftId(), status:'open', openedAt:lcfNow(), closedAt:null, openingFloat:lcfRound(float),
+    cashier:cashier || ROLE_LABEL[currentRole] || 'Cajero', openingNote:note || '',
+    movements:[], cashCounts:[], counted:null, expected:null, difference:null, report:null };
+  SHIFTS.push(shift);
   lcfPersistShifts();
-  closeModal('openShiftModal');
   finRender();
   posRender();
   dashRender();
-  showToast('Caja abierta con ' + posMoney(float) + ' · turno ' + lcfActiveShift().id);
+  return shift;
+}
+function openShift(){
+  const float = parseFloat(document.getElementById('openShiftFloat').value) || 0;
+  if (float < 0){ showToast('El fondo no puede ser negativo'); return; }
+  const cashier = ((document.getElementById('openShiftCashier') || {}).value || '').trim() || ROLE_LABEL[currentRole] || 'Cajero';
+  const note = ((document.getElementById('openShiftNote') || {}).value || '').trim();
+  const shift = createShift(float, cashier, note);
+  closeModal('openShiftModal');
+  if (!shift) return;
+  showToast('Caja abierta con ' + posMoney(float) + ' · turno ' + shift.id);
+}
+function openShiftGate(){
+  if (currentScreen !== 2 || lcfActiveShift()) return;
+  const f = document.getElementById('gateFloat');
+  if (f) f.value = '500';
+  const c = document.getElementById('gateCashier');
+  if (c) c.value = 'María Fernanda López';
+  const n = document.getElementById('gateNote');
+  if (n) n.value = '';
+  openModal('shiftGateModal');
+}
+function closeShiftGate(){ closeModal('shiftGateModal'); }
+function openShiftFromGate(){
+  const float = parseFloat((document.getElementById('gateFloat') || {}).value) || 0;
+  if (float < 0){ showToast('El fondo no puede ser negativo'); return; }
+  const cashier = ((document.getElementById('gateCashier') || {}).value || '').trim() || ROLE_LABEL[currentRole] || 'Cajero';
+  const note = ((document.getElementById('gateNote') || {}).value || '').trim();
+  const shift = createShift(float, cashier, note);
+  if (!shift) return;
+  closeShiftGate();
+  posRender();
+  const search = document.getElementById('posSearch');
+  if (search) setTimeout(function(){ search.focus(); }, 60);
+  showToast('Caja abierta con ' + posMoney(float) + ' · turno ' + shift.id);
 }
 function openCloseShift(){
   const shift = lcfActiveShift();
@@ -3742,6 +3826,9 @@ function closeShift(){
   posRender();
   dashRender();
   showToast('Turno ' + shift.id + ' cerrado · diferencia ' + posMoney(difference));
+  if (currentScreen === 2){
+    setTimeout(function(){ if (currentScreen === 2 && !lcfActiveShift()) openShiftGate(); }, 120);
+  }
 }
 
 /* ===== Dashboard ===== */
